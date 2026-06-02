@@ -25,5 +25,10 @@
 - SimA ran end-to-end on a trained CIFAR-10 DDPM target and outperformed the one-query Loss baseline, but only weakly: SimA AUC 56.72 versus Loss AUC 52.09.
 - This is not yet a strong core-claim reproduction, so the next job attacks EMA weights and increases training/model scale.
 
+### [2026-06-02 14:40] - method_runs
+- EMA-weight run on a 1k/1k scaled CIFAR-10 target completed successfully with SimA AUC 100.00 and one query.
+- The run is too saturated for a final core-claim benchmark because the one-query Loss baseline also reached AUC 99.998.
+- Next iteration keeps EMA scoring but returns to a larger 2.5k/2.5k member split to seek a non-trivial SimA-over-baseline comparison.
+
 ## Stop Justification
 - Not stopped.

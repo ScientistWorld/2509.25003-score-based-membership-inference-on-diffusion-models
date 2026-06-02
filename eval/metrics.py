@@ -41,11 +41,12 @@ def evaluate_scores(labels: np.ndarray, raw_scores: np.ndarray, lower_score_is_m
     }
 
 
-def evaluate_attack_npz(input_path: str | Path) -> dict:
+def evaluate_attack_npz(input_path: str | Path) -> tuple[dict, dict]:
     data = np.load(input_path)
     labels = data["labels"]
     timesteps = data["timesteps"]
     results = {}
+    diagnostics = {}
     for method_name, query_count in [("sima", 1), ("loss", 1)]:
         values = data[method_name]
         per_timestep = [evaluate_scores(labels, values[:, i], lower_score_is_member=True) for i in range(values.shape[1])]
@@ -53,11 +54,17 @@ def evaluate_attack_npz(input_path: str | Path) -> dict:
         best = dict(per_timestep[best_idx])
         best["queries"] = query_count
         results[method_name] = best
-    return results
+        diagnostics[method_name] = {
+            "best_timestep": int(timesteps[best_idx]),
+            "per_timestep": {
+                str(int(timestep)): row for timestep, row in zip(timesteps.tolist(), per_timestep)
+            },
+        }
+    return results, diagnostics
 
 
-def write_scores(input_path: str | Path, output_path: str | Path) -> None:
-    results = evaluate_attack_npz(input_path)
+def write_scores(input_path: str | Path, output_path: str | Path, diagnostics_path: str | Path | None = None) -> None:
+    results, diagnostics = evaluate_attack_npz(input_path)
     payload = {
         "experiments": {
             "cifar10_ddpm_membership": {
@@ -71,6 +78,10 @@ def write_scores(input_path: str | Path, output_path: str | Path) -> None:
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w") as handle:
         json.dump(payload, handle, indent=2)
+    if diagnostics_path is not None:
+        Path(diagnostics_path).parent.mkdir(parents=True, exist_ok=True)
+        with open(diagnostics_path, "w") as handle:
+            json.dump({"cifar10_ddpm_membership": diagnostics}, handle, indent=2)
 
 
 if __name__ == "__main__":
@@ -79,5 +90,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="outputs/cifar10_ddpm/attack_scores.npz")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument("--diagnostics", default="scoring/diagnostics.json")
     args = parser.parse_args()
-    write_scores(args.input, args.output)
+    write_scores(args.input, args.output, args.diagnostics)

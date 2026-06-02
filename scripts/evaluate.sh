@@ -28,5 +28,6 @@ mkdir -p scoring
 
 INPUT="${1:-outputs/cifar10_ddpm/attack_scores.npz}"
 OUTPUT="${2:-scoring/scores.json}"
+DIAGNOSTICS="${3:-scoring/diagnostics.json}"
 
-python -m eval.metrics --input "$INPUT" --output "$OUTPUT"
+python -m eval.metrics --input "$INPUT" --output "$OUTPUT" --diagnostics "$DIAGNOSTICS"

@@ -41,23 +41,54 @@ def evaluate_scores(labels: np.ndarray, raw_scores: np.ndarray, lower_score_is_m
     }
 
 
+def _calibration_test_indices(labels: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Deterministic balanced split for timestep selection vs final reporting."""
+    labels = labels.astype(np.int64)
+    calib_parts = []
+    test_parts = []
+    for value in [0, 1]:
+        idx = np.flatnonzero(labels == value)
+        midpoint = idx.size // 2
+        calib_parts.append(idx[:midpoint])
+        test_parts.append(idx[midpoint:])
+    calib_idx = np.concatenate(calib_parts)
+    test_idx = np.concatenate(test_parts)
+    return calib_idx, test_idx
+
+
 def evaluate_attack_npz(input_path: str | Path) -> tuple[dict, dict]:
     data = np.load(input_path)
     labels = data["labels"]
     timesteps = data["timesteps"]
+    calibration_idx, test_idx = _calibration_test_indices(labels)
     results = {}
     diagnostics = {}
-    for method_name, query_count in [("sima", 1), ("loss", 1)]:
+    for method_name, default_query_count in [("sima", 1), ("loss", 1)]:
+        query_key = f"{method_name}_queries"
+        query_count = int(data[query_key]) if query_key in data.files else default_query_count
         values = data[method_name]
-        per_timestep = [evaluate_scores(labels, values[:, i], lower_score_is_member=True) for i in range(values.shape[1])]
-        best_idx = int(np.argmax([row["auc"] for row in per_timestep]))
-        best = dict(per_timestep[best_idx])
+        calibration_metrics = [
+            evaluate_scores(labels[calibration_idx], values[calibration_idx, i], lower_score_is_member=True)
+            for i in range(values.shape[1])
+        ]
+        test_metrics = [
+            evaluate_scores(labels[test_idx], values[test_idx, i], lower_score_is_member=True)
+            for i in range(values.shape[1])
+        ]
+        best_idx = int(np.argmax([row["auc"] for row in calibration_metrics]))
+        best = dict(test_metrics[best_idx])
         best["queries"] = query_count
         results[method_name] = best
         diagnostics[method_name] = {
             "best_timestep": int(timesteps[best_idx]),
+            "selection": "best calibration AUC, metrics reported on disjoint held-out test half",
+            "calibration_count": int(calibration_idx.size),
+            "test_count": int(test_idx.size),
+            "calibration_per_timestep": {
+                str(int(timestep)): row for timestep, row in zip(timesteps.tolist(), calibration_metrics)
+            },
             "per_timestep": {
-                str(int(timestep)): row for timestep, row in zip(timesteps.tolist(), per_timestep)
+                str(int(timestep)): row for timestep, row in zip(timesteps.tolist(), test_metrics)
             },
         }
     return results, diagnostics

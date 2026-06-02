@@ -56,3 +56,5 @@ Delete this comment block and fill in your actual experiments below.
 
 ## cifar10_ddpm_membership
 Tests the central privacy question on a small-image diffusion benchmark: can a method distinguish images used to train the target generative model from disjoint held-out images drawn from the same dataset? The experiment measures both overall separability and performance at a strict low-false-positive operating point, while also tracking query cost so improvements do not come only from repeated model access.
+
+The packaged evaluator uses a deterministic calibration/test split inside the score artifact so that model-access choices such as timestep selection are made before final metrics are reported.

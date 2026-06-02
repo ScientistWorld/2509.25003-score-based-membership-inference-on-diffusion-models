@@ -130,6 +130,8 @@ def main() -> None:
         timesteps=np.asarray(attack_steps, dtype=np.int64),
         sima=np.concatenate([x.numpy() for x in sima], axis=0),
         loss=np.concatenate([x.numpy() for x in loss_base], axis=0),
+        sima_queries=np.asarray(1, dtype=np.int64),
+        loss_queries=np.asarray(1, dtype=np.int64),
     )
     with open(out_dir / "metadata.json", "w") as handle:
         json.dump(

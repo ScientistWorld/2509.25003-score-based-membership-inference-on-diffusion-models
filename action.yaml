@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Reproduced the core SimA claim on a scaled CIFAR-10 DDPM benchmark. Validation passes; SimA beats the one-query Loss baseline while preserving the one-query constraint."
+notes: "Continued audit fixed oracle timestep selection by using calibration/test halves. Validation passes; SimA still beats the one-query Loss baseline while preserving the one-query constraint."

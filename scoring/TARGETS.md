@@ -49,9 +49,9 @@ Delete this comment block and fill in your actual targets below.
 Tests whether a membership inference method separates training members from held-out images for a CIFAR-10 DDPM target model.
 - **Metric**: `auc` (higher is better)
 - **Also reported**: `asr`, `tpr_at_1_fpr`
-- **Run**: `bash scripts/evaluate.sh`
+- **Run**: `bash scripts/evaluate.sh`; timestep selection is calibrated on a deterministic balanced calibration half and final metrics are reported on the disjoint test half.
 
 ## Constraint: cifar10_ddpm_membership
 Tests whether the attack remains efficient rather than gaining accuracy through many repeated denoiser queries.
 - **Metric**: `queries` (lower is better)
-- **Run**: `bash scripts/evaluate.sh`
+- **Run**: `bash scripts/evaluate.sh`; query counts should be included in the method artifact when a method uses non-default access.

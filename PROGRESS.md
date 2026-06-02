@@ -5,6 +5,7 @@
 - Paper analysis complete for the core score-based membership inference claim.
 - Packaged a CIFAR-10 DDPM reproduction path that trains an epsilon-parameterized diffusion model on a member split and emits membership score artifacts.
 - Evaluation code is method-agnostic and reads `outputs/cifar10_ddpm/attack_scores.npz`.
+- Continued-audit fix: timestep selection now uses a deterministic balanced calibration half, with final metrics reported only on the disjoint test half.
 - The first GPU job executed the actual SimA computation end-to-end and produced reusable scores.
 
 ## Results
@@ -15,9 +16,9 @@
 - EMA run, 1k members / 1k non-members, 40k training steps, 1k evaluation members and 1k non-members:
   - SimA: AUC 100.00, ASR 100.00, TPR@1%FPR 100.00, one query.
   - Loss baseline: AUC 99.998, ASR 99.85, TPR@1%FPR 100.00, one query.
-- Final core-claim run, 2.5k members / 2.5k non-members, 40k training steps, 1k evaluation members and 1k non-members:
-  - SimA: AUC 96.91, ASR 91.55, TPR@1%FPR 48.20, one query.
-  - Loss baseline: AUC 90.41, ASR 84.00, TPR@1%FPR 14.50, one query.
+- Final core-claim run, 2.5k members / 2.5k non-members, 40k training steps, 1k evaluation members and 1k non-members, rescored after the continued-audit calibration/test split fix:
+  - SimA: AUC 96.74, ASR 91.90, TPR@1%FPR 44.60, one query.
+  - Loss baseline: AUC 90.69, ASR 84.40, TPR@1%FPR 10.20, one query.
 - Paper Table 1 reports CIFAR-10 DDPM SimA AUC 90.45 and Loss AUC 84.73 on the full released target. The final scaled run reproduces the core claim qualitatively: SimA is a one-query attack, separates members from non-members strongly, and improves over the one-query Loss baseline, especially at low FPR.
 
 ## Remaining
@@ -29,6 +30,7 @@
 
 - The upstream SimA repository does not include public DDPM checkpoints or split files; its DDPM download links are blank and several scripts use private absolute paths.
 - Full ImageNet Guided Diffusion and LDM experiments are heavier than needed for a first faithful reproduction.
+- Continued audit found that the first evaluator selected the best timestep using final evaluation labels. This has been fixed by splitting score artifacts into calibration and test halves before metric reporting.
 
 ## Deviations from Paper
 
@@ -36,3 +38,4 @@
 - The first job evaluates 512 members and 512 non-members to keep attack scoring fast. The split and procedure remain balanced and non-overlapping.
 - The 1k/1k EMA job intentionally increased memorization to verify the attack path, but it made the baseline too strong for a meaningful final benchmark.
 - The final run keeps the stronger model and EMA attack while returning to the 2.5k/2.5k split to reduce saturation. This changes only data/model scale, not the training or attack procedure.
+- The evaluator now reports held-out test metrics after calibration-based timestep selection. This is stricter than the previous stored score computation and avoids oracle timestep selection on final labels.

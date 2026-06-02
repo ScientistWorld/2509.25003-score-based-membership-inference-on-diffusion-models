@@ -15,6 +15,8 @@ The primary packaged target is the CIFAR-10 DDPM membership experiment from the 
 
 ## Evaluation Protocol
 
-Evaluate on a balanced split of CIFAR-10 training images: a member subset used to fit the target DDPM and a disjoint held-out subset from the same source distribution. Candidate methods write per-image membership scores to `outputs/cifar10_ddpm/attack_scores.npz` with labels and timestep-indexed score arrays. Run `bash scripts/evaluate.sh` to compute threshold metrics and write `scoring/scores.json`.
+Evaluate on a balanced split of CIFAR-10 training images: a member subset used to fit the target DDPM and a disjoint held-out subset from the same source distribution. Candidate methods write per-image membership scores to `outputs/cifar10_ddpm/attack_scores.npz` with labels, timestep-indexed score arrays, and query counts when available. Run `bash scripts/evaluate.sh` to compute threshold metrics and write `scoring/scores.json`.
+
+The evaluator deterministically splits the score artifact into balanced calibration and held-out test halves. It selects the reporting timestep on calibration AUC, then reports AUC, ASR, and TPR@1%FPR only on the disjoint test half. This avoids using final test labels to choose the timestep.
 
 For fair comparison, keep the dataset, split seed, image resolution, target model family, and member/non-member evaluation counts fixed unless explicitly reporting a scaled variant. Evaluation code must read method outputs and must not regenerate the attack internally.

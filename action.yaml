@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run the improved CIFAR-10 DDPM SimA reproduction with EMA scoring, 40k training steps, a wider target, and full 1k/1k scaled evaluation to pursue core_claim."
+notes: "Run the CIFAR-10 DDPM SimA reproduction with EMA scoring on a less saturated 2.5k/2.5k split, 40k training steps, and 1k/1k evaluation to pursue core_claim."

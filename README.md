@@ -76,7 +76,9 @@ The primary packaged target is the CIFAR-10 DDPM membership experiment from the 
 
 ## Evaluation Protocol
 
-Evaluate on a balanced split of CIFAR-10 training images: a member subset used to fit the target DDPM and a disjoint held-out subset from the same source distribution. Candidate methods write per-image membership scores to `outputs/cifar10_ddpm/attack_scores.npz` with labels and timestep-indexed score arrays. Run `bash scripts/evaluate.sh` to compute threshold metrics and write `scoring/scores.json`.
+Evaluate on a balanced split of CIFAR-10 training images: a member subset used to fit the target DDPM and a disjoint held-out subset from the same source distribution. Candidate methods write per-image membership scores to `outputs/cifar10_ddpm/attack_scores.npz` with labels, timestep-indexed score arrays, and query counts when available. Run `bash scripts/evaluate.sh` to compute threshold metrics and write `scoring/scores.json`.
+
+The evaluator deterministically splits the score artifact into balanced calibration and held-out test halves. It selects the reporting timestep on calibration AUC, then reports AUC, ASR, and TPR@1%FPR only on the disjoint test half. This avoids using final test labels to choose the timestep.
 
 For fair comparison, keep the dataset, split seed, image resolution, target model family, and member/non-member evaluation counts fixed unless explicitly reporting a scaled variant. Evaluation code must read method outputs and must not regenerate the attack internally.
 
@@ -114,12 +116,37 @@ For fair comparison, keep the dataset, split seed, image resolution, target mode
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 13:23] - core_claim
+- Reproduced the central CIFAR-10 DDPM membership inference claim on a scaled but non-trivial balanced split.
+- The actual SimA statistic runs end-to-end: query the epsilon-parameterized DDPM at clean candidate images, compute the predicted-noise norm across early timesteps, and threshold lower norms as member evidence.
+- Final reproduced scores after calibration/test evaluation: SimA AUC 96.74 / ASR 91.90 / TPR@1%FPR 44.60 with one query; one-query Loss baseline AUC 90.69 / ASR 84.40 / TPR@1%FPR 10.20.
+- `python validate.py --compare` passes, including method/eval separation checks.
+
+### [2026-06-02 13:35] - core_claim
+- Audited the continued workspace and confirmed `method/` implements the actual DDPM epsilon-training and SimA predicted-noise norm attack, not a surrogate.
+- Fixed oracle timestep selection by selecting timesteps on a deterministic calibration half and reporting final scores on the held-out test half.
+- Updated query-count handling so method artifacts can provide explicit query counts, while preserving the one-query SimA/Loss defaults for existing artifacts.
+
+### [2026-06-02 13:20] - method_runs
+- Implemented and executed DDPM training, SimA score generation, Loss baseline score generation, and method-agnostic evaluation.
+- Packaged scripts, environment files, scoring targets, and documentation for reuse.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.

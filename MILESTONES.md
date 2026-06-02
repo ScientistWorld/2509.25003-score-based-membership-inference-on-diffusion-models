@@ -20,4 +20,4 @@
 - Packaged scripts, environment files, scoring targets, and documentation for reuse.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. Higher milestones would require broader target families or additional datasets beyond the core CIFAR-10 DDPM result.
+- Completed at milestone `core_claim`.

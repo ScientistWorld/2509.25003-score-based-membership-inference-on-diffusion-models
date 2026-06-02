@@ -41,7 +41,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--channels", type=int, default=64)
     parser.add_argument("--ema-decay", type=float, default=0.999)
     parser.add_argument("--timesteps", type=int, default=1000)
-    parser.add_argument("--attack-timesteps", default="10,20,30,40,60,80,100,150,200,250,300")
+    parser.add_argument("--attack-timesteps", default=",".join(str(t) for t in range(301)))
     parser.add_argument("--seed", type=int, default=2025)
     return parser.parse_args()
 

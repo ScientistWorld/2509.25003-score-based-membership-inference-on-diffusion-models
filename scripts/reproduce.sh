@@ -24,8 +24,8 @@ bash scripts/method.sh \
   --output-dir outputs/cifar10_ddpm_full \
   --member-count 25000 \
   --nonmember-count 25000 \
-  --eval-count 3000 \
-  --train-steps 40000 \
+  --eval-count 5000 \
+  --train-steps 80000 \
   --batch-size 128 \
   --channels 64 \
   --ema-decay 0.999
@@ -36,8 +36,8 @@ bash scripts/method.sh \
   --output-dir outputs/cifar100_ddpm \
   --member-count 25000 \
   --nonmember-count 25000 \
-  --eval-count 3000 \
-  --train-steps 40000 \
+  --eval-count 5000 \
+  --train-steps 80000 \
   --batch-size 128 \
   --channels 64 \
   --ema-decay 0.999

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run stricter paper-scale CIFAR-10 split and add CIFAR-100 DDPM SimA/Loss membership experiment for a core_claim_plus attempt."
+notes: "Continuation audit restored core_claim; run paper-scale CIFAR-10 and CIFAR-100 DDPM SimA/Loss with t=0:300 sweep and 80k training steps for a core_claim_plus attempt."

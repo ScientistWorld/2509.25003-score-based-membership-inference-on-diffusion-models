@@ -12,3 +12,7 @@
 - Completed a scaled CIFAR-10 DDPM reproduction with deterministic calibration/test timestep selection.
 - SimA reached AUC 96.74, ASR 91.90, TPR@1%FPR 44.60 with one query, versus one-query Loss at AUC 90.69, ASR 84.40, TPR@1%FPR 10.20.
 - The result supports the paper's central claim that predicted-noise norm scoring is an effective single-query membership inference attack on DDPMs.
+
+### [2026-06-02 13:45] - core_claim
+- Continuation audit confirmed the implementation is the paper's actual SimA statistic rather than a surrogate.
+- Expanded the next job to use the paper's full `t=0:300` timestep sweep, paper-scale 25k/25k CIFAR-10 and CIFAR-100 splits, and 80k target-training steps per dataset.

@@ -141,12 +141,32 @@ For fair comparison, keep the dataset, split seed, image resolution, target mode
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 24m | **GPU**: 0.6h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 13:32] - method_runs
+- Implemented the paper's SimA computation for an epsilon-parameterized DDPM target and executed it end-to-end on a CIFAR-10 membership split.
+- Packaged a one-query Loss baseline and method-agnostic evaluator.
+
+### [2026-06-02 13:32] - core_claim
+- Completed a scaled CIFAR-10 DDPM reproduction with deterministic calibration/test timestep selection.
+- SimA reached AUC 96.74, ASR 91.90, TPR@1%FPR 44.60 with one query, versus one-query Loss at AUC 90.69, ASR 84.40, TPR@1%FPR 10.20.
+- The result supports the paper's central claim that predicted-noise norm scoring is an effective single-query membership inference attack on DDPMs.
+
+### [2026-06-02 13:45] - core_claim
+- Continuation audit confirmed the implementation is the paper's actual SimA statistic rather than a surrogate.
+- Expanded the next job to use the paper's full `t=0:300` timestep sweep, paper-scale 25k/25k CIFAR-10 and CIFAR-100 splits, and 80k target-training steps per dataset.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
-
-## Stop Justification
-- Completed at milestone `method_runs`.
+**Current: core_claim**

@@ -1,14 +1,16 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+- **Paper ID:** 2509.25003
+- **Title:** Score-Based Membership Inference on Diffusion Models
+- **Domain:** Generative Modeling / Privacy / Computer Vision
+- **TL;DR:** The paper shows that a diffusion denoiser's predicted-noise norm is a simple, efficient membership signal for pixel-space diffusion models.
 
 ## Short Summary
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+The paper studies membership inference attacks against image diffusion models. Its proposed SimA attack queries the denoiser at a candidate image and early diffusion timestep, then uses the predicted-noise norm as a membership score. The paper reports strong performance on DDPM and Guided Diffusion benchmarks with only one query per image. It also finds that latent diffusion models are much less vulnerable to the same family of attacks, pointing to the latent autoencoder as an important privacy bottleneck.
 
 ## Key Results
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+- On CIFAR-10 DDPM, SimA reports 90.45 AUC, 83.62 ASR, and 35.86 TPR@1%FPR with one query.
+- On ImageNet Guided Diffusion, SimA reports 89.77 AUC and 85.73 ASR.
+- On ImageNet LDM, SimA drops to 56.14 AUC, supporting the paper's claim that latent diffusion is harder to attack with score-based MIAs.

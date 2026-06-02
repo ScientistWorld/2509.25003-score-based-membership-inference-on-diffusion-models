@@ -54,6 +54,5 @@ Bad examples:
 Delete this comment block and fill in your actual experiments below.
 -->
 
-<!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
-
-<!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
+## cifar10_ddpm_membership
+Tests the central privacy question on a small-image diffusion benchmark: can a method distinguish images used to train the target generative model from disjoint held-out images drawn from the same dataset? The experiment measures both overall separability and performance at a strict low-false-positive operating point, while also tracking query cost so improvements do not come only from repeated model access.

@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python -m method.run_ddpm_sima "$@"
+bash scripts/evaluate.sh outputs/cifar10_ddpm/attack_scores.npz scoring/scores.json

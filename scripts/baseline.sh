@@ -17,4 +17,12 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+if [ "${1:-loss}" != "loss" ]; then
+  echo "Only the one-query Loss baseline is packaged; run scripts/method.sh to generate its scores." >&2
+  exit 2
+fi
+
+if [ ! -f outputs/cifar10_ddpm/attack_scores.npz ]; then
+  python -m method.run_ddpm_sima
+fi
+bash scripts/evaluate.sh outputs/cifar10_ddpm/attack_scores.npz scoring/scores.json

@@ -26,5 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+INPUT="${1:-outputs/cifar10_ddpm/attack_scores.npz}"
+OUTPUT="${2:-scoring/scores.json}"
+
+python -m eval.metrics --input "$INPUT" --output "$OUTPUT"

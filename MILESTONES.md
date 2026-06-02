@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 12:40] - none
+- Read the paper and identified the core SimA computation: one-query predicted-noise norm membership scoring over early diffusion timesteps.
+- Implemented a runnable CIFAR-10 DDPM target, SimA scoring, one-query Loss baseline scoring, and method-agnostic evaluator.
+- Prepared the first GPU job; no method run has completed yet, so the milestone remains `none`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

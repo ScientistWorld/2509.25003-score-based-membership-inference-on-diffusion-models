@@ -13,8 +13,12 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/method.sh \
+  --data-root data/downloads/cifar-10 \
+  --output-dir outputs/cifar10_ddpm \
+  --member-count 2500 \
+  --nonmember-count 2500 \
+  --eval-count 512 \
+  --train-steps 12000 \
+  --batch-size 128 \
+  --channels 48

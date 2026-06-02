@@ -6,12 +6,12 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can an attacker infer whether a candidate image was used to train an image diffusion model, using limited access to the model's denoising behavior? The benchmark asks for membership decisions on balanced member and held-out image splits drawn from the same visual distribution.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Membership inference measures privacy leakage from generative image models. A successful attack reveals that deployed diffusion models can expose information about specific training examples, which matters for privacy, copyright, and model inversion risk.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution separates training members from held-out non-members with high ROC AUC, high threshold attack success rate, high true-positive rate at a strict 1% false-positive operating point, and low query cost.

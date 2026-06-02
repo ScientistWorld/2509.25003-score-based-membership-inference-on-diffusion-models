@@ -45,6 +45,13 @@ Cover quality should match standalone model (no hidden scene embedded).
 Delete this comment block and fill in your actual targets below.
 -->
 
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
+## Primary: cifar10_ddpm_membership
+Tests whether a membership inference method separates training members from held-out images for a CIFAR-10 DDPM target model.
+- **Metric**: `auc` (higher is better)
+- **Also reported**: `asr`, `tpr_at_1_fpr`
+- **Run**: `bash scripts/evaluate.sh`
 
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+## Constraint: cifar10_ddpm_membership
+Tests whether the attack remains efficient rather than gaining accuracy through many repeated denoiser queries.
+- **Metric**: `queries` (lower is better)
+- **Run**: `bash scripts/evaluate.sh`

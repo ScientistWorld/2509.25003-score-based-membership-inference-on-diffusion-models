@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -30,5 +30,10 @@
 - The run is too saturated for a final core-claim benchmark because the one-query Loss baseline also reached AUC 99.998.
 - Next iteration keeps EMA scoring but returns to a larger 2.5k/2.5k member split to seek a non-trivial SimA-over-baseline comparison.
 
+### [2026-06-02 15:35] - core_claim
+- EMA-weight run on the 2.5k/2.5k CIFAR-10 split completed successfully with a non-saturated one-query baseline.
+- SimA reproduced the paper's central effect on the scaled DDPM target: AUC 96.91, ASR 91.55, TPR@1%FPR 48.20, one query.
+- The one-query Loss baseline remained strong but clearly lower: AUC 90.41, ASR 84.00, TPR@1%FPR 14.50.
+
 ## Stop Justification
-- Not stopped.
+- Reached `core_claim` with a reusable environment, validated scores, method code, baseline scoring, documentation, and final reproduction script. Full paper-scale CIFAR-10 and ImageNet/LDM experiments remain out of scope because the released checkpoints/splits are unavailable and the reproduced scaled setting already demonstrates the central claim.

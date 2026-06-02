@@ -16,9 +16,10 @@ cd /home/user
 bash scripts/method.sh \
   --data-root data/downloads/cifar-10 \
   --output-dir outputs/cifar10_ddpm \
-  --member-count 2500 \
-  --nonmember-count 2500 \
-  --eval-count 512 \
-  --train-steps 12000 \
+  --member-count 1000 \
+  --nonmember-count 1000 \
+  --eval-count 1000 \
+  --train-steps 40000 \
   --batch-size 128 \
-  --channels 48
+  --channels 64 \
+  --ema-decay 0.999

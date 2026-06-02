@@ -6,14 +6,12 @@
           "auc": 56.71844482421875,
           "asr": 55.6640625,
           "tpr_at_1_fpr": 2.34375,
-          "best_timestep": 80,
           "queries": 1
         },
         "Loss": {
           "auc": 52.08587646484375,
           "asr": 53.41796875,
           "tpr_at_1_fpr": 1.5625,
-          "best_timestep": 150,
           "queries": 1
         }
       }

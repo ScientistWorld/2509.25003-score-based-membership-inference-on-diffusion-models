@@ -5,16 +5,20 @@
 - Paper analysis complete for the core score-based membership inference claim.
 - Packaged a CIFAR-10 DDPM reproduction path that trains an epsilon-parameterized diffusion model on a member split and emits membership score artifacts.
 - Evaluation code is method-agnostic and reads `outputs/cifar10_ddpm/attack_scores.npz`.
+- The first GPU job executed the actual SimA computation end-to-end and produced reusable scores.
 
 ## Results
 
-- No reproduced compute results yet. First GPU job is prepared to train the DDPM target and evaluate SimA plus the one-query Loss baseline.
+- First scaled CIFAR-10 DDPM run, 2.5k members / 2.5k non-members, 12k training steps, 512 evaluation members and 512 non-members:
+  - SimA: AUC 56.72, ASR 55.66, TPR@1%FPR 2.34, best timestep 80, one query.
+  - Loss baseline: AUC 52.09, ASR 53.42, TPR@1%FPR 1.56, best timestep 150, one query.
+- Paper Table 1 reports CIFAR-10 DDPM SimA AUC 90.45 and Loss AUC 84.73 on the full released target. The current scaled run verifies execution and a small SimA advantage, but it is too weak to claim `core_claim`.
 
 ## Remaining
 
-- Run `scripts/run.sh` on a GPU node.
-- Inspect `scoring/scores.json` after the job and compare against `scoring/reference.json`.
-- If the attack is too weak, increase member split size, model capacity, or training steps while preserving the DDPM training and SimA procedure.
+- Run the next GPU job with EMA checkpoint scoring, 1k members / 1k non-members, 40k training steps, and a wider target model.
+- Inspect whether SimA separates members from non-members clearly enough to support the core claim, including the one-query constraint.
+- If the attack remains weak, diagnose training loss/checkpoint behavior and either continue training from checkpoint or adjust scale while preserving the DDPM and SimA procedure.
 
 ## Issues
 
@@ -25,3 +29,4 @@
 
 - Paper Table 1 uses full 25k/25k CIFAR-10 splits and published DDPM checkpoints/splits. This workspace trains a smaller DDPM target on a deterministic 2.5k/2.5k CIFAR-10 split for the first job because the released checkpoint/split link is unavailable. The algorithm is unchanged: epsilon-parameterized DDPM training on members, then SimA predicted-noise norm membership scoring over early timesteps.
 - The first job evaluates 512 members and 512 non-members to keep attack scoring fast. The split and procedure remain balanced and non-overlapping.
+- The next job scales to 1k/1k with 1k evaluation samples per class and more training steps to encourage target memorization within the GPU budget. This changes only data/model scale, not the training or attack procedure.

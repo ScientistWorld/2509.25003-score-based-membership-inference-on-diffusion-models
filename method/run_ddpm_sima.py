@@ -19,6 +19,14 @@ def seed_all(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
+@torch.no_grad()
+def update_ema(ema_model: torch.nn.Module, model: torch.nn.Module, decay: float) -> None:
+    ema_state = ema_model.state_dict()
+    model_state = model.state_dict()
+    for name, value in model_state.items():
+        ema_state[name].mul_(decay).add_(value, alpha=1.0 - decay)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", default="data/downloads/cifar-10")
@@ -30,6 +38,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--channels", type=int, default=48)
+    parser.add_argument("--ema-decay", type=float, default=0.999)
     parser.add_argument("--timesteps", type=int, default=1000)
     parser.add_argument("--attack-timesteps", default="10,20,30,40,60,80,100,150,200,250,300")
     parser.add_argument("--seed", type=int, default=2025)
@@ -59,6 +68,12 @@ def main() -> None:
     )
 
     model = TinyUNet(channels=args.channels).to(device)
+    ema_model = TinyUNet(channels=args.channels).to(device)
+    ema_model.load_state_dict(model.state_dict())
+    ema_model.eval()
+    for param in ema_model.parameters():
+        param.requires_grad_(False)
+
     diffusion = DDPM(timesteps=args.timesteps, device=device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
 
@@ -76,12 +91,15 @@ def main() -> None:
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
+        if args.ema_decay > 0.0:
+            update_ema(ema_model, model, args.ema_decay)
         if step % 500 == 0 or step == 1:
             print(json.dumps({"step": step, "loss": float(loss.detach().cpu())}), flush=True)
 
     torch.save(
         {
             "model": model.state_dict(),
+            "ema_model": ema_model.state_dict(),
             "args": vars(args),
             "member_idx": member_idx,
             "nonmember_idx": nonmember_idx,
@@ -96,14 +114,15 @@ def main() -> None:
     eval_tensor = torch.from_numpy(eval_images).to(device) * 2.0 - 1.0
     labels = np.concatenate([np.ones(len(member_eval), dtype=np.int64), np.zeros(len(nonmember_eval), dtype=np.int64)])
 
-    model.eval()
+    eval_model = ema_model if args.ema_decay > 0.0 else model
+    eval_model.eval()
     sima = []
     loss_base = []
     eval_loader = DataLoader(torch.utils.data.TensorDataset(eval_tensor.cpu()), batch_size=args.batch_size)
     for (batch,) in eval_loader:
         batch = batch.to(device)
-        sima.append(sima_scores(model, batch, attack_steps, p=4.0))
-        loss_base.append(loss_scores(model, diffusion, batch, attack_steps, p=2.0))
+        sima.append(sima_scores(eval_model, batch, attack_steps, p=4.0))
+        loss_base.append(loss_scores(eval_model, diffusion, batch, attack_steps, p=2.0))
 
     np.savez(
         out_dir / "attack_scores.npz",
@@ -120,6 +139,8 @@ def main() -> None:
                 "nonmember_count": args.nonmember_count,
                 "eval_count_per_class": int(min(args.eval_count, len(member_idx), len(nonmember_idx))),
                 "train_steps": args.train_steps,
+                "channels": args.channels,
+                "ema_decay": args.ema_decay,
                 "attack_timesteps": attack_steps,
                 "device": str(device),
             },

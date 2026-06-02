@@ -51,7 +51,6 @@ def evaluate_attack_npz(input_path: str | Path) -> dict:
         per_timestep = [evaluate_scores(labels, values[:, i], lower_score_is_member=True) for i in range(values.shape[1])]
         best_idx = int(np.argmax([row["auc"] for row in per_timestep]))
         best = dict(per_timestep[best_idx])
-        best["best_timestep"] = int(timesteps[best_idx])
         best["queries"] = query_count
         results[method_name] = best
     return results

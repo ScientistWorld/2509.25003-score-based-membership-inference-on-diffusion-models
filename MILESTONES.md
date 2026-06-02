@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -19,6 +19,11 @@
 - Read the paper and identified the core SimA computation: one-query predicted-noise norm membership scoring over early diffusion timesteps.
 - Implemented a runnable CIFAR-10 DDPM target, SimA scoring, one-query Loss baseline scoring, and method-agnostic evaluator.
 - Prepared the first GPU job; no method run has completed yet, so the milestone remains `none`.
+
+### [2026-06-02 13:25] - method_runs
+- First GPU job completed successfully and wrote `outputs/cifar10_ddpm/attack_scores.npz` plus `scoring/scores.json`.
+- SimA ran end-to-end on a trained CIFAR-10 DDPM target and outperformed the one-query Loss baseline, but only weakly: SimA AUC 56.72 versus Loss AUC 52.09.
+- This is not yet a strong core-claim reproduction, so the next job attacks EMA weights and increases training/model scale.
 
 ## Stop Justification
 - Not stopped.

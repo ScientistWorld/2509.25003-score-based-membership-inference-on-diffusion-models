@@ -36,4 +36,4 @@
 - The one-query Loss baseline remained strong but clearly lower: AUC 90.41, ASR 84.00, TPR@1%FPR 14.50.
 
 ## Stop Justification
-- Reached `core_claim` with a reusable environment, validated scores, method code, baseline scoring, documentation, and final reproduction script. Full paper-scale CIFAR-10 and ImageNet/LDM experiments remain out of scope because the released checkpoints/splits are unavailable and the reproduced scaled setting already demonstrates the central claim.
+- Completed at milestone `core_claim`.

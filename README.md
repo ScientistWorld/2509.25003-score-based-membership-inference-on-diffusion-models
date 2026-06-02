@@ -1,3 +1,22 @@
+# Overview
+
+- **Paper ID:** 2509.25003
+- **Title:** Score-Based Membership Inference on Diffusion Models
+- **Domain:** Generative Modeling / Privacy / Computer Vision
+- **TL;DR:** The paper shows that a diffusion denoiser's predicted-noise norm is a simple, efficient membership signal for pixel-space diffusion models.
+
+## Short Summary
+
+The paper studies membership inference attacks against image diffusion models. Its proposed SimA attack queries the denoiser at a candidate image and early diffusion timestep, then uses the predicted-noise norm as a membership score. The paper reports strong performance on DDPM and Guided Diffusion benchmarks with only one query per image. It also finds that latent diffusion models are much less vulnerable to the same family of attacks, pointing to the latent autoencoder as an important privacy bottleneck.
+
+## Key Results
+
+- On CIFAR-10 DDPM, SimA reports 90.45 AUC, 83.62 ASR, and 35.86 TPR@1%FPR with one query.
+- On ImageNet Guided Diffusion, SimA reports 89.77 AUC and 85.73 ASR.
+- On ImageNet LDM, SimA drops to 56.14 AUC, supporting the paper's claim that latent diffusion is harder to attack with score-based MIAs.
+
+---
+
 # Problem Definition
 
 What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
@@ -6,21 +25,101 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can an attacker infer whether a candidate image was used to train an image diffusion model, using limited access to the model's denoising behavior? The benchmark asks for membership decisions on balanced member and held-out image splits drawn from the same visual distribution.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Membership inference measures privacy leakage from generative image models. A successful attack reveals that deployed diffusion models can expose information about specific training examples, which matters for privacy, copyright, and model inversion risk.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution separates training members from held-out non-members with high ROC AUC, high threshold attack success rate, high true-positive rate at a strict 1% false-positive operating point, and low query cost.
+
+---
+
+# Paper's Method
+
+How the paper approaches the problem, i.e. the paper's core contributions.
+
+## Key Contribution
+
+The paper proposes SimA, a single-query score-based membership inference attack for diffusion models. It argues theoretically and empirically that the diffusion denoiser's predicted noise magnitude encodes proximity to the finite training set.
+
+## Approach
+
+For a candidate image `x` and timestep `t`, SimA queries the diffusion model's epsilon-prediction network at the clean candidate input and computes the norm of the predicted noise vector. Low predicted-noise norm is interpreted as stronger membership evidence because the finite-sample denoising mean collapses toward training examples at early diffusion times. The paper sweeps early timesteps and uses the best thresholded score for attack metrics; its implementation uses an `l4` norm for SimA.
+
+The paper evaluates this statistic on epsilon-parameterized DDPMs, Guided Diffusion, Latent Diffusion, and Stable Diffusion settings, comparing against diffusion-specific MIA baselines such as Loss, PIA, PFAMI, and SecMI.
+
+## Main Claims
+
+- **Primary**: A single-query denoiser-output norm can perform competitive or state-of-the-art membership inference on pixel-space diffusion models.
+- **Constraint/efficiency**: The attack should achieve strong ASR/AUC/TPR while using fewer model queries than multi-query baselines.
+- **Secondary**: Latent diffusion models are much less vulnerable to this class of score-based attacks, likely because the latent autoencoder bottleneck suppresses pixel-level membership leakage.
+
+---
+
+# Evaluation
+
+How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+
+## Metrics
+
+- **AUC**: area under the ROC curve for member vs non-member classification. Higher is better.
+- **ASR**: best balanced attack success rate over all score thresholds, computed as `max_tau 0.5 * (TPR(tau) + 1 - FPR(tau))`. Higher is better.
+- **TPR@1%FPR**: maximum true-positive rate achieved while false-positive rate is at most 1%. Higher is better.
+- **Queries**: denoiser/model calls per candidate image. Lower is better and is treated as an efficiency constraint.
+
+## Baselines and Targets
+
+The primary packaged target is the CIFAR-10 DDPM membership experiment from the paper's Table 1. Reported reference values are stored in `scoring/reference.json` for SimA and diffusion-MIA baselines PIA, SecMI_stat, and Loss. A random or uninformative attack should be near 50% AUC/ASR and near 1% TPR@1%FPR on balanced splits.
+
+## Evaluation Protocol
+
+Evaluate on a balanced split of CIFAR-10 training images: a member subset used to fit the target DDPM and a disjoint held-out subset from the same source distribution. Candidate methods write per-image membership scores to `outputs/cifar10_ddpm/attack_scores.npz` with labels and timestep-indexed score arrays. Run `bash scripts/evaluate.sh` to compute threshold metrics and write `scoring/scores.json`.
+
+For fair comparison, keep the dataset, split seed, image resolution, target model family, and member/non-member evaluation counts fixed unless explicitly reporting a scaled variant. Evaluation code must read method outputs and must not regenerate the attack internally.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.4h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 12:40] - none
+- Read the paper and identified the core SimA computation: one-query predicted-noise norm membership scoring over early diffusion timesteps.
+- Implemented a runnable CIFAR-10 DDPM target, SimA scoring, one-query Loss baseline scoring, and method-agnostic evaluator.
+- Prepared the first GPU job; no method run has completed yet, so the milestone remains `none`.
+
+### [2026-06-02 13:25] - method_runs
+- First GPU job completed successfully and wrote `outputs/cifar10_ddpm/attack_scores.npz` plus `scoring/scores.json`.
+- SimA ran end-to-end on a trained CIFAR-10 DDPM target and outperformed the one-query Loss baseline, but only weakly: SimA AUC 56.72 versus Loss AUC 52.09.
+- This is not yet a strong core-claim reproduction, so the next job attacks EMA weights and increases training/model scale.
+
+### [2026-06-02 14:40] - method_runs
+- EMA-weight run on a 1k/1k scaled CIFAR-10 target completed successfully with SimA AUC 100.00 and one query.
+- The run is too saturated for a final core-claim benchmark because the one-query Loss baseline also reached AUC 99.998.
+- Next iteration keeps EMA scoring but returns to a larger 2.5k/2.5k member split to seek a non-trivial SimA-over-baseline comparison.
+
+### [2026-06-02 15:35] - core_claim
+- EMA-weight run on the 2.5k/2.5k CIFAR-10 split completed successfully with a non-saturated one-query baseline.
+- SimA reproduced the paper's central effect on the scaled DDPM target: AUC 96.91, ASR 91.55, TPR@1%FPR 48.20, one query.
+- The one-query Loss baseline remained strong but clearly lower: AUC 90.41, ASR 84.00, TPR@1%FPR 14.50.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

@@ -3,15 +3,15 @@
     "cifar10_ddpm_membership": {
       "results": {
         "SimA": {
-          "auc": 56.71844482421875,
-          "asr": 55.6640625,
-          "tpr_at_1_fpr": 2.34375,
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
           "queries": 1
         },
         "Loss": {
-          "auc": 52.08587646484375,
-          "asr": 53.41796875,
-          "tpr_at_1_fpr": 1.5625,
+          "auc": 99.998,
+          "asr": 99.85000000000001,
+          "tpr_at_1_fpr": 100.0,
           "queries": 1
         }
       }

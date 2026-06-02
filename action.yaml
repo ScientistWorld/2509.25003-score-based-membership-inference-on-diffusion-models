@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "First GPU job: build/run the packaged CIFAR-10 DDPM SimA reproduction, train the target DDPM, emit attack scores, and evaluate SimA plus Loss baseline."
+test: false
+milestone: method_runs
+notes: "Run the improved CIFAR-10 DDPM SimA reproduction with EMA scoring, 40k training steps, a wider target, and full 1k/1k scaled evaluation to pursue core_claim."

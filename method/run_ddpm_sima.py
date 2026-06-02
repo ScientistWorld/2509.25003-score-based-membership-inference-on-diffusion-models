@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from data.cifar import CIFAR10ArrayDataset, load_cifar10_train, make_member_split
+from data.cifar import CIFAR10ArrayDataset, load_cifar_train, make_member_split
 from method.ddpm import DDPM, loss_scores, sima_scores
 from method.model import TinyUNet
 
@@ -29,6 +29,7 @@ def update_ema(ema_model: torch.nn.Module, model: torch.nn.Module, decay: float)
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", choices=["cifar10", "cifar100"], default="cifar10")
     parser.add_argument("--data-root", default="data/downloads/cifar-10")
     parser.add_argument("--output-dir", default="outputs/cifar10_ddpm")
     parser.add_argument("--member-count", type=int, default=2500)
@@ -52,7 +53,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    images, _ = load_cifar10_train(args.data_root)
+    images, _ = load_cifar_train(args.data_root, args.dataset)
     member_idx, nonmember_idx = make_member_split(
         len(images), args.member_count, args.nonmember_count, args.seed
     )
@@ -126,6 +127,7 @@ def main() -> None:
 
     np.savez(
         out_dir / "attack_scores.npz",
+        experiment=np.asarray(f"{args.dataset}_ddpm_membership"),
         labels=labels,
         timesteps=np.asarray(attack_steps, dtype=np.int64),
         sima=np.concatenate([x.numpy() for x in sima], axis=0),
@@ -136,7 +138,8 @@ def main() -> None:
     with open(out_dir / "metadata.json", "w") as handle:
         json.dump(
             {
-                "dataset": "CIFAR-10 train split",
+                "dataset": f"{args.dataset.upper()} train split",
+                "experiment": f"{args.dataset}_ddpm_membership",
                 "member_count": args.member_count,
                 "nonmember_count": args.nonmember_count,
                 "eval_count_per_class": int(min(args.eval_count, len(member_idx), len(nonmember_idx))),

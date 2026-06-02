@@ -7,8 +7,15 @@ import torch
 from torch.utils.data import Dataset
 
 
-def _candidate_roots(root: str | Path) -> list[Path]:
+def _candidate_roots(root: str | Path, dataset: str = "cifar10") -> list[Path]:
     root = Path(root)
+    if dataset == "cifar100":
+        return [
+            root,
+            root / "cifar-100-python",
+            root / "cifar-100",
+            root / "CIFAR100",
+        ]
     return [
         root,
         root / "cifar-10-batches-py",
@@ -17,22 +24,33 @@ def _candidate_roots(root: str | Path) -> list[Path]:
     ]
 
 
-def find_cifar10_root(root: str | Path) -> Path:
-    for candidate in _candidate_roots(root):
-        if (candidate / "data_batch_1").exists() and (candidate / "test_batch").exists():
+def find_cifar_root(root: str | Path, dataset: str = "cifar10") -> Path:
+    dataset = dataset.lower().replace("-", "")
+    for candidate in _candidate_roots(root, dataset):
+        if dataset == "cifar100" and (candidate / "train").exists() and (candidate / "test").exists():
             return candidate
-    archive = Path(root) / "cifar-10-python.tar.gz"
+        if dataset == "cifar10" and (candidate / "data_batch_1").exists() and (candidate / "test_batch").exists():
+            return candidate
+    archive_name = "cifar-100-python.tar.gz" if dataset == "cifar100" else "cifar-10-python.tar.gz"
+    archive = Path(root) / archive_name
     if archive.exists():
         with tarfile.open(archive, "r:gz") as tar:
             tar.extractall(Path(root))
-        extracted = Path(root) / "cifar-10-batches-py"
-        if (extracted / "data_batch_1").exists():
+        extracted = Path(root) / ("cifar-100-python" if dataset == "cifar100" else "cifar-10-batches-py")
+        if dataset == "cifar100" and (extracted / "train").exists():
             return extracted
-    raise FileNotFoundError(f"Could not find CIFAR-10 batches under {root}")
+        if dataset == "cifar10" and (extracted / "data_batch_1").exists():
+            return extracted
+    pretty = "CIFAR-100" if dataset == "cifar100" else "CIFAR-10"
+    raise FileNotFoundError(f"Could not find {pretty} batches under {root}")
+
+
+def find_cifar10_root(root: str | Path) -> Path:
+    return find_cifar_root(root, "cifar10")
 
 
 def load_cifar10_train(root: str | Path) -> tuple[np.ndarray, np.ndarray]:
-    cifar_root = find_cifar10_root(root)
+    cifar_root = find_cifar_root(root, "cifar10")
     images, labels = [], []
     for idx in range(1, 6):
         with open(cifar_root / f"data_batch_{idx}", "rb") as handle:
@@ -42,6 +60,24 @@ def load_cifar10_train(root: str | Path) -> tuple[np.ndarray, np.ndarray]:
     x = np.concatenate(images, axis=0).astype(np.float32) / 255.0
     y = np.asarray(labels, dtype=np.int64)
     return x, y
+
+
+def load_cifar100_train(root: str | Path) -> tuple[np.ndarray, np.ndarray]:
+    cifar_root = find_cifar_root(root, "cifar100")
+    with open(cifar_root / "train", "rb") as handle:
+        batch = pickle.load(handle, encoding="latin1")
+    x = batch["data"].reshape(-1, 3, 32, 32).astype(np.float32) / 255.0
+    y = np.asarray(batch.get("fine_labels", batch.get("labels")), dtype=np.int64)
+    return x, y
+
+
+def load_cifar_train(root: str | Path, dataset: str) -> tuple[np.ndarray, np.ndarray]:
+    dataset = dataset.lower().replace("-", "")
+    if dataset == "cifar10":
+        return load_cifar10_train(root)
+    if dataset == "cifar100":
+        return load_cifar100_train(root)
+    raise ValueError(f"Unsupported CIFAR dataset: {dataset}")
 
 
 def make_member_split(n_total: int, member_count: int, nonmember_count: int, seed: int) -> tuple[np.ndarray, np.ndarray]:

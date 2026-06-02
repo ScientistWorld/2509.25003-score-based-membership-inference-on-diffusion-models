@@ -7,6 +7,7 @@
 - Evaluation code is method-agnostic and reads `outputs/cifar10_ddpm/attack_scores.npz`.
 - Continued-audit fix: timestep selection now uses a deterministic balanced calibration half, with final metrics reported only on the disjoint test half.
 - The first GPU job executed the actual SimA computation end-to-end and produced reusable scores.
+- The current verified milestone is `core_claim`; the next submission expands the same procedure to paper-scale CIFAR-10 split sizes and CIFAR-100.
 
 ## Results
 
@@ -23,7 +24,8 @@
 
 ## Remaining
 
-- Higher milestones would require broader experiments: larger/full CIFAR-10 splits, additional target checkpoints, or ImageNet/LDM-style target families.
+- Next submitted job: rerun CIFAR-10 at the paper's 25k/25k balanced split size and add the paper's CIFAR-100 DDPM membership setting.
+- Higher milestones beyond that would require additional target checkpoints, STL10-U/CelebA DDPM settings, or ImageNet/LDM-style target families.
 - The public upstream repository did not provide the paper's DDPM checkpoint or exact split files, so this packaged gym uses a reproducible scaled CIFAR-10 DDPM target trained inside the environment.
 
 ## Issues
@@ -39,3 +41,4 @@
 - The 1k/1k EMA job intentionally increased memorization to verify the attack path, but it made the baseline too strong for a meaningful final benchmark.
 - The final run keeps the stronger model and EMA attack while returning to the 2.5k/2.5k split to reduce saturation. This changes only data/model scale, not the training or attack procedure.
 - The evaluator now reports held-out test metrics after calibration-based timestep selection. This is stricter than the previous stored score computation and avoids oracle timestep selection on final labels.
+- The next job uses the full 25k/25k CIFAR-10 and CIFAR-100 split sizes from Table 1, while still training a reproducible local target model because the paper's exact released checkpoints/splits are unavailable.

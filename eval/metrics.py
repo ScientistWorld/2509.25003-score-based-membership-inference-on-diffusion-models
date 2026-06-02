@@ -17,7 +17,7 @@ def roc_curve(labels: np.ndarray, member_scores: np.ndarray) -> tuple[np.ndarray
 
 
 def auc_trapezoid(fpr: np.ndarray, tpr: np.ndarray) -> float:
-    return float(np.trapz(tpr, fpr))
+    return float(np.trapezoid(tpr, fpr))
 
 
 def best_asr(fpr: np.ndarray, tpr: np.ndarray) -> float:
@@ -56,10 +56,13 @@ def _calibration_test_indices(labels: np.ndarray) -> tuple[np.ndarray, np.ndarra
     return calib_idx, test_idx
 
 
-def evaluate_attack_npz(input_path: str | Path) -> tuple[dict, dict]:
+def evaluate_attack_npz(input_path: str | Path) -> tuple[str, dict, dict]:
     data = np.load(input_path)
     labels = data["labels"]
     timesteps = data["timesteps"]
+    experiment_name = "cifar10_ddpm_membership"
+    if "experiment" in data.files:
+        experiment_name = str(np.asarray(data["experiment"]).item())
     calibration_idx, test_idx = _calibration_test_indices(labels)
     results = {}
     diagnostics = {}
@@ -91,28 +94,40 @@ def evaluate_attack_npz(input_path: str | Path) -> tuple[dict, dict]:
                 str(int(timestep)): row for timestep, row in zip(timesteps.tolist(), test_metrics)
             },
         }
-    return results, diagnostics
+    return experiment_name, results, diagnostics
 
 
 def write_scores(input_path: str | Path, output_path: str | Path, diagnostics_path: str | Path | None = None) -> None:
-    results, diagnostics = evaluate_attack_npz(input_path)
-    payload = {
-        "experiments": {
-            "cifar10_ddpm_membership": {
-                "results": {
-                    "SimA": results["sima"],
-                    "Loss": results["loss"],
-                }
-            }
+    experiment_name, results, diagnostics = evaluate_attack_npz(input_path)
+    output_path = Path(output_path)
+    if output_path.exists():
+        with open(output_path) as handle:
+            payload = json.load(handle)
+    else:
+        payload = {"experiments": {}}
+    payload.setdefault("experiments", {})[experiment_name] = {
+        "results": {
+            "SimA": results["sima"],
+            "Loss": results["loss"],
         }
     }
-    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+    if diagnostics_path is not None:
+        diagnostics_path = Path(diagnostics_path)
+        if diagnostics_path.exists():
+            with open(diagnostics_path) as handle:
+                diagnostics_payload = json.load(handle)
+        else:
+            diagnostics_payload = {}
+        diagnostics_payload[experiment_name] = diagnostics
+    else:
+        diagnostics_payload = None
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w") as handle:
         json.dump(payload, handle, indent=2)
-    if diagnostics_path is not None:
-        Path(diagnostics_path).parent.mkdir(parents=True, exist_ok=True)
+    if diagnostics_path is not None and diagnostics_payload is not None:
+        diagnostics_path.parent.mkdir(parents=True, exist_ok=True)
         with open(diagnostics_path, "w") as handle:
-            json.dump({"cifar10_ddpm_membership": diagnostics}, handle, indent=2)
+            json.dump(diagnostics_payload, handle, indent=2)
 
 
 if __name__ == "__main__":

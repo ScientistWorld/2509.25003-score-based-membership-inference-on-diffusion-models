@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "First GPU job: build/run the packaged CIFAR-10 DDPM SimA reproduction, train the target DDPM, emit attack scores, and evaluate SimA plus Loss baseline."

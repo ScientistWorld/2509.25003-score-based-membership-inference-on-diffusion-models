@@ -3,6 +3,9 @@ from pathlib import Path
 
 import numpy as np
 
+RESERVED_KEYS = {"labels", "timesteps", "experiment"}
+DISPLAY_NAMES = {"sima": "SimA", "loss": "Loss"}
+
 
 def roc_curve(labels: np.ndarray, member_scores: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     order = np.argsort(-member_scores)
@@ -56,6 +59,22 @@ def _calibration_test_indices(labels: np.ndarray) -> tuple[np.ndarray, np.ndarra
     return calib_idx, test_idx
 
 
+def discover_method_keys(data: np.lib.npyio.NpzFile) -> list[str]:
+    labels = data["labels"]
+    method_keys = []
+    for key in data.files:
+        if key in RESERVED_KEYS or key.endswith("_queries"):
+            continue
+        values = data[key]
+        if np.issubdtype(values.dtype, np.number) and values.shape[:1] == labels.shape[:1] and values.ndim >= 1:
+            method_keys.append(key)
+    return sorted(method_keys)
+
+
+def display_name(method_key: str) -> str:
+    return DISPLAY_NAMES.get(method_key, method_key)
+
+
 def evaluate_attack_npz(input_path: str | Path) -> tuple[str, dict, dict]:
     data = np.load(input_path)
     labels = data["labels"]
@@ -66,10 +85,12 @@ def evaluate_attack_npz(input_path: str | Path) -> tuple[str, dict, dict]:
     calibration_idx, test_idx = _calibration_test_indices(labels)
     results = {}
     diagnostics = {}
-    for method_name, default_query_count in [("sima", 1), ("loss", 1)]:
-        query_key = f"{method_name}_queries"
-        query_count = int(data[query_key]) if query_key in data.files else default_query_count
-        values = data[method_name]
+    for method_key in discover_method_keys(data):
+        query_key = f"{method_key}_queries"
+        query_count = int(data[query_key]) if query_key in data.files else 1
+        values = data[method_key]
+        if values.ndim == 1:
+            values = values[:, None]
         calibration_metrics = [
             evaluate_scores(labels[calibration_idx], values[calibration_idx, i], lower_score_is_member=True)
             for i in range(values.shape[1])
@@ -81,8 +102,10 @@ def evaluate_attack_npz(input_path: str | Path) -> tuple[str, dict, dict]:
         best_idx = int(np.argmax([row["auc"] for row in calibration_metrics]))
         best = dict(test_metrics[best_idx])
         best["queries"] = query_count
-        results[method_name] = best
-        diagnostics[method_name] = {
+        name = display_name(method_key)
+        results[name] = best
+        diagnostics[name] = {
+            "method_key": method_key,
             "best_timestep": int(timesteps[best_idx]),
             "selection": "best calibration AUC, metrics reported on disjoint held-out test half",
             "calibration_count": int(calibration_idx.size),
@@ -106,10 +129,7 @@ def write_scores(input_path: str | Path, output_path: str | Path, diagnostics_pa
     else:
         payload = {"experiments": {}}
     payload.setdefault("experiments", {})[experiment_name] = {
-        "results": {
-            "SimA": results["sima"],
-            "Loss": results["loss"],
-        }
+        "results": results
     }
     if diagnostics_path is not None:
         diagnostics_path = Path(diagnostics_path)

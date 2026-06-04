@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaging audit complete; CIFAR fetch URLs verified and download.sh now resolves the clone root from its own path."
+notes: "Verified scaled SimA reproduction and generalized the standalone evaluator to score future numeric attack artifacts without method imports."

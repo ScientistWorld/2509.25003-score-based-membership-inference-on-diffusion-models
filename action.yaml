@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: test now applies train-selected score columns instead of reselecting on held-out labels; reference metrics now include required descriptions. Notes: see DESIGN_NOTES.md for runtime concerns."
+notes: "Run train/test split scoring over the frozen scaled CIFAR-10 and CIFAR-100 final artifacts."

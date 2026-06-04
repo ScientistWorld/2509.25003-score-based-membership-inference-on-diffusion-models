@@ -13,30 +13,10 @@ set -e
 
 cd /home/user
 
-rm -f scoring/scores.json scoring/diagnostics.json
+rm -f scoring/scores_train.json scoring/scores_test.json
+rm -f scoring/diagnostics_train.json scoring/diagnostics_test.json
 
-bash scripts/method.sh \
-  --dataset cifar10 \
-  --data-root data/downloads/cifar-10 \
-  --output-dir outputs/cifar10_ddpm_scaled \
-  --experiment-name cifar10_ddpm_membership \
-  --member-count 2500 \
-  --nonmember-count 2500 \
-  --eval-count 1000 \
-  --train-steps 40000 \
-  --batch-size 128 \
-  --channels 64 \
-  --ema-decay 0.999
+FINAL_ARTIFACTS="outputs/*_scaled/attack_scores.npz"
 
-bash scripts/method.sh \
-  --dataset cifar100 \
-  --data-root data/downloads/cifar-100 \
-  --output-dir outputs/cifar100_ddpm_scaled \
-  --experiment-name cifar100_ddpm_membership \
-  --member-count 2500 \
-  --nonmember-count 2500 \
-  --eval-count 1000 \
-  --train-steps 40000 \
-  --batch-size 128 \
-  --channels 64 \
-  --ema-decay 0.999
+bash scripts/evaluate_train.sh "$FINAL_ARTIFACTS"
+bash scripts/evaluate_test.sh "$FINAL_ARTIFACTS"

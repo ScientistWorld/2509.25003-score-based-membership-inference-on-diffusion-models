@@ -3,15 +3,15 @@
     "cifar10_ddpm_membership": {
       "results": {
         "SimA": {
-          "auc": 51.99616,
-          "asr": 51.6,
-          "tpr_at_1_fpr": 1.72,
+          "auc": 96.6688,
+          "asr": 91.69999999999999,
+          "tpr_at_1_fpr": 43.8,
           "queries": 1
         },
         "Loss": {
-          "auc": 50.775648,
-          "asr": 51.66,
-          "tpr_at_1_fpr": 1.6400000000000001,
+          "auc": 90.82279999999999,
+          "asr": 84.50000000000001,
+          "tpr_at_1_fpr": 13.4,
           "queries": 1
         }
       }
@@ -19,15 +19,15 @@
     "cifar100_ddpm_membership": {
       "results": {
         "SimA": {
-          "auc": 50.61936,
-          "asr": 51.46000000000001,
-          "tpr_at_1_fpr": 1.3599999999999999,
+          "auc": 93.7816,
+          "asr": 87.3,
+          "tpr_at_1_fpr": 21.0,
           "queries": 1
         },
         "Loss": {
-          "auc": 51.102495999999995,
-          "asr": 51.72000000000001,
-          "tpr_at_1_fpr": 0.8,
+          "auc": 86.38279999999999,
+          "asr": 79.6,
+          "tpr_at_1_fpr": 9.8,
           "queries": 1
         }
       }

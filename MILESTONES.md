@@ -31,3 +31,7 @@
 - CIFAR-10 scaled target: SimA AUC 96.67, ASR 91.70, TPR@1%FPR 43.80 with one query; one-query Loss baseline AUC 90.82.
 - CIFAR-100 scaled target: SimA AUC 93.78, ASR 87.30, TPR@1%FPR 21.00 with one query; one-query Loss baseline AUC 86.38.
 - This extends the core claim to an additional scaled dataset while preserving the paper's DDPM training procedure and SimA scoring computation.
+
+### [2026-06-04 09:15] - core_claim_plus
+- Final verification passed: scoring, train/test split wiring, download URLs, import separation, and method-agnostic documentation were checked.
+- Removed generated job logs, trajectory files, and CUDA cache files from git tracking; these remain ignored for future runs.

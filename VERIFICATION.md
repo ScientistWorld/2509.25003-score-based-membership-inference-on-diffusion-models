@@ -2,26 +2,32 @@
 
 ## Initial Assessment
 
-The workspace claimed `core_claim_plus` with a faithful implementation of the paper's score-based membership inference attack on scaled CIFAR-10 and CIFAR-100 DDPM targets. The implementation, scoring artifacts, and documentation were already mostly complete. The claimed milestone is justified for the scaled local-target setting: the method executes end to end, scores are produced from method artifacts, and the proposed attack beats the one-query Loss baseline on two datasets.
+The workspace entered final verification at `core_claim_plus`. The claimed milestone is justified: the implementation trains an epsilon-parameterized DDPM target, writes method-produced membership score artifacts, and evaluates the paper's reported CIFAR-10 and CIFAR-100 DDPM membership experiments with SimA and the one-query Loss baseline.
+
+Validation passed with `python validate.py --compare`. The reproduced SimA scores are above the one-query Loss baseline on both scored experiments:
+
+- `cifar10_ddpm_membership`: SimA AUC 96.67 vs Loss AUC 90.82.
+- `cifar100_ddpm_membership`: SimA AUC 93.78 vs Loss AUC 86.38.
 
 ## Issues Found
 
-- **Minor**: `briefing/problem.md` and `briefing/evaluation.md` still contained template instruction text. The evaluation briefing also named the paper method in a file that should remain method-agnostic.
-- **Cosmetic**: Generated Python cache files were present in the workspace root.
+- **Minor: generated artifacts were tracked.** Old `jobs/`, `trajectory/`, and `.nv/ComputeCache` files were present in git tracking even though they are generated logs/cache artifacts and should not ship with the gym.
+- **Known limitation: scaled target training.** The paper's released DDPM checkpoints and split files were not available through the upstream repository, so the reproduction uses locally trained scaled CIFAR targets. This is already documented in `PROGRESS.md`, `TARGETS.md`, and experiment metadata.
+
+No critical issues were found in method correctness, scoring, problem/solution separation, download portability, or train/test evaluation wiring.
 
 ## Fixes Applied
 
-- Removed template instructions from the method-agnostic briefing files.
-- Reworded the evaluation briefing to describe the proposed attack and baselines generically rather than naming the paper's method.
-- Removed generated `__pycache__/` files from the workspace.
-- Confirmed official CIFAR-10 and CIFAR-100 download URLs in `scripts/download.sh` return HTTP 200.
-- Ran `python validate.py --compare`; all scoring and structure checks passed.
+- Removed generated `jobs/`, `trajectory/`, and `.nv/ComputeCache` files from git tracking.
+- Added `.nv/` to `.gitignore` so CUDA cache files stay untracked.
+- Verified both CIFAR download URLs with `curl -I -L --max-time 15`; both resolved with HTTP 200.
+- Re-ran `bash -n` over scripts and `python validate.py --compare`; all checks passed.
 
 ## Final Judgment
 
-The workspace is ready to serve as a gym in both improve and from-scratch modes. Problem/evaluation/data files are method-agnostic enough for from-scratch use, the method implementation is separated under `method/`, and evaluation consumes reusable score artifacts without importing method code. The scoring rubric rewards benefit metrics while penalizing query count as the main efficiency constraint.
+The workspace is ready to serve as a research gym in both improve and from-scratch modes. The method-agnostic files describe the membership-inference task, fixed data/model conditions, metrics, constraints, and direction without leaking the paper's scoring statistic. Evaluation code reads score artifacts and does not import from `method/`; train/test evaluators are wired separately and score the same discovered method keys.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
-- Confidence: high
-- Key limitation: the reproduction uses scaled locally trained CIFAR DDPM targets because the paper's exact released checkpoints and split files were unavailable.
+- Confidence: medium
+- Key limitation: scaled locally trained CIFAR DDPM targets replace unavailable released paper checkpoints and splits.

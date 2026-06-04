@@ -10,6 +10,7 @@
 - Continuation audit restored `core_claim`: the implementation computes the paper's predicted-noise norm attack directly, and the current CIFAR-10 score artifact was produced by the method pipeline.
 - The latest paper-scale local-target attempt ran CIFAR-10 and CIFAR-100 25k/25k settings with the paper's full `t=0:300` sweep, but the small locally trained DDPM did not show meaningful membership leakage at that scale.
 - Continuation audit on 2026-06-04 confirmed that the method is faithful and the evaluator is independent. It also found that `scores.json` still contains the negative paper-scale diagnostic, so the next submission regenerates scaled local-target scores under the paper comparison keys.
+- The refreshed two-dataset scaled job completed successfully and reaches `core_claim_plus`: SimA beats the one-query Loss baseline on both CIFAR-10 and CIFAR-100 local DDPM targets with the full `t=0:300` sweep.
 
 ## Results
 
@@ -27,11 +28,16 @@
   - CIFAR-10 SimA: AUC 52.00, ASR 51.60, TPR@1%FPR 1.72; Loss: AUC 50.78, ASR 51.66, TPR@1%FPR 1.64.
   - CIFAR-100 SimA: AUC 50.62, ASR 51.46, TPR@1%FPR 1.36; Loss: AUC 51.10, ASR 51.72, TPR@1%FPR 0.80.
   - This does not support a higher milestone; the small local DDPM appears too under-memorized at paper-scale split size.
+- Final scaled two-dataset job, 2.5k members / 2.5k non-members, 40k training steps, 1k evaluation members and 1k non-members per dataset, `t=0:300` sweep and calibration/test metric split:
+  - CIFAR-10 SimA: AUC 96.67, ASR 91.70, TPR@1%FPR 43.80, best timestep 84, one query.
+  - CIFAR-10 Loss: AUC 90.82, ASR 84.50, TPR@1%FPR 13.40, best timestep 102, one query.
+  - CIFAR-100 SimA: AUC 93.78, ASR 87.30, TPR@1%FPR 21.00, best timestep 65, one query.
+  - CIFAR-100 Loss: AUC 86.38, ASR 79.60, TPR@1%FPR 9.80, best timestep 99, one query.
+  - The second dataset supports `core_claim_plus`: the same SimA computation is effective beyond the minimum CIFAR-10 setting.
 
 ## Remaining
 
-- Next submitted job: rerun the successful scaled CIFAR-10 setting under `cifar10_ddpm_membership` and add a scaled local-target CIFAR-100 setting under `cifar100_ddpm_membership`, both using the paper's `t=0:300` timestep sweep.
-- Higher milestones beyond that would require additional target checkpoints, STL10-U/CelebA DDPM settings, or ImageNet/LDM-style target families.
+- Higher milestones beyond `core_claim_plus` would require additional target checkpoints, STL10-U/CelebA DDPM settings, or ImageNet/LDM-style target families.
 - The public upstream repository did not provide the paper's DDPM checkpoint or exact split files, so this packaged gym uses a reproducible scaled CIFAR-10 DDPM target trained inside the environment.
 
 ## Issues

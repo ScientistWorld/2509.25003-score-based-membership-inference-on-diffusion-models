@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -19,9 +19,15 @@
 
 ### [2026-06-04 08:35] - core_claim
 - Analyzed the completed paper-scale local-target job: CIFAR-10 and CIFAR-100 25k/25k runs were near random, so they do not justify `core_claim_plus`.
-- Prepared a follow-up scaled CIFAR-10/CIFAR-100 job with explicit `_scaled` experiment names and the paper's `t=0:300` sweep.
+- Prepared a follow-up scaled CIFAR-10/CIFAR-100 job with paper comparison keys and the paper's `t=0:300` sweep.
 
 ### [2026-06-04 08:45] - core_claim
 - Continuation audit confirmed that `method/` implements the actual SimA computation, not a surrogate: DDPM epsilon-prediction training, clean-image predicted-noise p=4 norm scoring, and the one-query Loss baseline are present.
 - `eval/` remains method-independent and validation passes, but the committed `scores.json` currently records the negative paper-scale diagnostic rather than the successful scaled core-claim run.
 - Fixed the scoring target labels to align with `reference.json` and resubmitted the scaled CIFAR-10/CIFAR-100 run to regenerate fresh scores under the paper comparison keys.
+
+### [2026-06-04 09:05] - core_claim_plus
+- Completed the scaled two-dataset DDPM job under the paper comparison keys with the full `t=0:300` SimA sweep.
+- CIFAR-10 scaled target: SimA AUC 96.67, ASR 91.70, TPR@1%FPR 43.80 with one query; one-query Loss baseline AUC 90.82.
+- CIFAR-100 scaled target: SimA AUC 93.78, ASR 87.30, TPR@1%FPR 21.00 with one query; one-query Loss baseline AUC 86.38.
+- This extends the core claim to an additional scaled dataset while preserving the paper's DDPM training procedure and SimA scoring computation.

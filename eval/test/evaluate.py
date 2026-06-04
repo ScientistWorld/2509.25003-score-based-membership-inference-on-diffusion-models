@@ -100,7 +100,72 @@ def load_method_filter(path: str | Path | None) -> dict[str, set[str]]:
     return filters
 
 
-def evaluate_attack_npz(input_path: str | Path, method_filter: dict[str, set[str]]) -> tuple[str, dict, dict]:
+def load_train_selections(path: str | Path | None) -> tuple[dict[tuple[str, str, str], int], dict[tuple[str, str], int]]:
+    """Read train-slice selected columns keyed by artifact and by unique method."""
+    if path is None:
+        return {}, {}
+    diagnostics_path = Path(path)
+    if not diagnostics_path.exists():
+        return {}, {}
+    with open(diagnostics_path) as handle:
+        payload = json.load(handle)
+
+    by_artifact = {}
+    candidates: dict[tuple[str, str], set[int]] = {}
+    for experiment_name, experiment in payload.items():
+        for artifact_path, artifact_diagnostics in experiment.get("artifacts", {}).items():
+            for method_name, method_diagnostics in artifact_diagnostics.items():
+                if "selected_column" not in method_diagnostics:
+                    continue
+                selected_column = int(method_diagnostics["selected_column"])
+                by_artifact[(experiment_name, artifact_path, method_name)] = selected_column
+                candidates.setdefault((experiment_name, method_name), set()).add(selected_column)
+
+    unique_by_method = {
+        key: next(iter(values))
+        for key, values in candidates.items()
+        if len(values) == 1
+    }
+    return by_artifact, unique_by_method
+
+
+def selected_column_for_method(
+    experiment_name: str,
+    input_path: str | Path,
+    method_name: str,
+    column_count: int,
+    selections_by_artifact: dict[tuple[str, str, str], int],
+    selections_by_method: dict[tuple[str, str], int],
+) -> int:
+    if column_count == 1:
+        return 0
+
+    artifact_key = (experiment_name, str(input_path), method_name)
+    method_key = (experiment_name, method_name)
+    if artifact_key in selections_by_artifact:
+        selected_column = selections_by_artifact[artifact_key]
+    elif method_key in selections_by_method:
+        selected_column = selections_by_method[method_key]
+    else:
+        raise ValueError(
+            f"No train-selected column found for {experiment_name}/{method_name} in {input_path}. "
+            "Run scripts/evaluate_train.sh first and pass its diagnostics to scripts/evaluate_test.sh."
+        )
+
+    if selected_column < 0 or selected_column >= column_count:
+        raise ValueError(
+            f"Train-selected column {selected_column} is outside the {column_count} columns in "
+            f"{experiment_name}/{method_name} from {input_path}."
+        )
+    return selected_column
+
+
+def evaluate_attack_npz(
+    input_path: str | Path,
+    method_filter: dict[str, set[str]],
+    selections_by_artifact: dict[tuple[str, str, str], int],
+    selections_by_method: dict[tuple[str, str], int],
+) -> tuple[str, dict, dict]:
     data = np.load(input_path)
     labels = data["labels"]
     timesteps = data["timesteps"] if "timesteps" in data.files else np.arange(1)
@@ -125,27 +190,33 @@ def evaluate_attack_npz(input_path: str | Path, method_filter: dict[str, set[str
         if values.ndim == 1:
             values = values[:, None]
 
-        calibration_metrics = [
-            evaluate_scores(sliced_labels[calibration_idx], values[calibration_idx, i], lower_score_is_member=True)
-            for i in range(values.shape[1])
-        ]
-        report_metrics = [
-            evaluate_scores(sliced_labels[report_idx], values[report_idx, i], lower_score_is_member=True)
-            for i in range(values.shape[1])
-        ]
-        best_idx = int(np.argmax([row["auc"] for row in calibration_metrics]))
-        best = dict(report_metrics[best_idx])
+        selected_column = selected_column_for_method(
+            experiment_name,
+            input_path,
+            name,
+            values.shape[1],
+            selections_by_artifact,
+            selections_by_method,
+        )
+        report_metrics = evaluate_scores(
+            sliced_labels[report_idx],
+            values[report_idx, selected_column],
+            lower_score_is_member=True,
+        )
+        best = dict(report_metrics)
         best["queries"] = query_count
         results[name] = best
         diagnostics[name] = {
             "slice": SLICE,
             "source": str(input_path),
             "method_key": method_key,
-            "best_timestep": int(timesteps[best_idx]) if best_idx < len(timesteps) else best_idx,
-            "selection": "best test-slice calibration AUC, metrics reported on disjoint test-slice report half",
+            "selected_column": selected_column,
+            "best_timestep": int(timesteps[selected_column]) if selected_column < len(timesteps) else selected_column,
+            "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
             "slice_count": int(slice_idx.size),
             "calibration_count": int(calibration_idx.size),
             "report_count": int(report_idx.size),
+            "test_calibration_count_unused": int(calibration_idx.size),
         }
     return experiment_name, results, diagnostics
 
@@ -172,12 +243,19 @@ def write_scores(
     output_path: str | Path,
     diagnostics_path: str | Path | None = None,
     method_filter_path: str | Path | None = None,
+    train_diagnostics_path: str | Path | None = None,
 ) -> None:
     method_filter = load_method_filter(method_filter_path)
+    selections_by_artifact, selections_by_method = load_train_selections(train_diagnostics_path)
     payload = {"experiments": {}}
     diagnostics_payload = {}
     for input_path in expand_inputs(inputs):
-        experiment_name, results, diagnostics = evaluate_attack_npz(input_path, method_filter)
+        experiment_name, results, diagnostics = evaluate_attack_npz(
+            input_path,
+            method_filter,
+            selections_by_artifact,
+            selections_by_method,
+        )
         if method_filter and experiment_name not in method_filter:
             continue
         experiment = payload["experiments"].setdefault(experiment_name, {"results": {}})
@@ -211,8 +289,9 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores_test.json")
     parser.add_argument("--diagnostics", default="scoring/diagnostics_test.json")
     parser.add_argument("--method-filter", default="scoring/scores_train.json")
+    parser.add_argument("--train-diagnostics", default="scoring/diagnostics_train.json")
     args = parser.parse_args()
-    write_scores(args.input, args.output, args.diagnostics, args.method_filter)
+    write_scores(args.input, args.output, args.diagnostics, args.method_filter, args.train_diagnostics)
 
 
 if __name__ == "__main__":

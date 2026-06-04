@@ -124,6 +124,7 @@ def evaluate_attack_npz(input_path: str | Path) -> tuple[str, dict, dict]:
             "slice": SLICE,
             "source": str(input_path),
             "method_key": method_key,
+            "selected_column": best_idx,
             "best_timestep": int(timesteps[best_idx]) if best_idx < len(timesteps) else best_idx,
             "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
             "slice_count": int(slice_idx.size),

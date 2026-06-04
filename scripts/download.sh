@@ -17,7 +17,8 @@
 
 set -e
 
-cd /home/user
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
 
 mkdir -p data/downloads/cifar-10
 if [ ! -f data/downloads/cifar-10/data_batch_1 ]; then

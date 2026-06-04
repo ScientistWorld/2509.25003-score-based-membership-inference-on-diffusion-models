@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Balanced artifact split; 16 train metrics, 16 test metrics; SimA train/test AUC gaps are -0.93 on CIFAR-10 and +0.38 on CIFAR-100; tpr_at_1_fpr remains noisy but non-saturated."
+notes: "Packaging audit complete; CIFAR fetch URLs verified and download.sh now resolves the clone root from its own path."

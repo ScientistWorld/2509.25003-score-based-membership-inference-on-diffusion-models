@@ -8,7 +8,8 @@
 - Continued-audit fix: timestep selection now uses a deterministic balanced calibration half, with final metrics reported only on the disjoint test half.
 - The first GPU job executed the actual SimA computation end-to-end and produced reusable scores.
 - Continuation audit restored `core_claim`: the implementation computes the paper's predicted-noise norm attack directly, and the current CIFAR-10 score artifact was produced by the method pipeline.
-- The next submission expands the same procedure to paper-scale CIFAR-10 split sizes, CIFAR-100, and the paper's full `t=0:300` attack timestep sweep.
+- The latest paper-scale local-target attempt ran CIFAR-10 and CIFAR-100 25k/25k settings with the paper's full `t=0:300` sweep, but the small locally trained DDPM did not show meaningful membership leakage at that scale.
+- The next submission relabels scaled replacement experiments distinctly and attempts a second scaled CIFAR-100 setting without changing the paper's SimA computation.
 
 ## Results
 
@@ -22,10 +23,14 @@
   - SimA: AUC 96.74, ASR 91.90, TPR@1%FPR 44.60, one query.
   - Loss baseline: AUC 90.69, ASR 84.40, TPR@1%FPR 10.20, one query.
 - Paper Table 1 reports CIFAR-10 DDPM SimA AUC 90.45 and Loss AUC 84.73 on the full released target. The final scaled run reproduces the core claim qualitatively: SimA is a one-query attack, separates members from non-members strongly, and improves over the one-query Loss baseline, especially at low FPR.
+- Paper-scale local target run, 25k members / 25k non-members, 80k training steps, 5k evaluation members and 5k non-members, `t=0:300` sweep:
+  - CIFAR-10 SimA: AUC 52.00, ASR 51.60, TPR@1%FPR 1.72; Loss: AUC 50.78, ASR 51.66, TPR@1%FPR 1.64.
+  - CIFAR-100 SimA: AUC 50.62, ASR 51.46, TPR@1%FPR 1.36; Loss: AUC 51.10, ASR 51.72, TPR@1%FPR 0.80.
+  - This does not support a higher milestone; the small local DDPM appears too under-memorized at paper-scale split size.
 
 ## Remaining
 
-- Next submitted job: rerun CIFAR-10 at the paper's 25k/25k balanced split size and add the paper's CIFAR-100 DDPM membership setting, using a denser `t=0:300` timestep sweep and 80k target-training steps.
+- Next submitted job: rerun the successful scaled CIFAR-10 setting under `cifar10_ddpm_membership_scaled` and add `cifar100_ddpm_membership_scaled`, both using the paper's `t=0:300` timestep sweep.
 - Higher milestones beyond that would require additional target checkpoints, STL10-U/CelebA DDPM settings, or ImageNet/LDM-style target families.
 - The public upstream repository did not provide the paper's DDPM checkpoint or exact split files, so this packaged gym uses a reproducible scaled CIFAR-10 DDPM target trained inside the environment.
 
@@ -42,4 +47,5 @@
 - The 1k/1k EMA job intentionally increased memorization to verify the attack path, but it made the baseline too strong for a meaningful final benchmark.
 - The final run keeps the stronger model and EMA attack while returning to the 2.5k/2.5k split to reduce saturation. This changes only data/model scale, not the training or attack procedure.
 - The evaluator now reports held-out test metrics after calibration-based timestep selection. This is stricter than the previous stored score computation and avoids oracle timestep selection on final labels.
-- The next job uses the full 25k/25k CIFAR-10 and CIFAR-100 split sizes from Table 1, while still training a reproducible local target model because the paper's exact released checkpoints/splits are unavailable. It also switches from the earlier sparse timestep grid to the paper's `t=0:300` sweep.
+- The full 25k/25k CIFAR-10 and CIFAR-100 local-target attempt used Table 1 split sizes and `t=0:300`, but did not reproduce the claim because the compact local target did not leak membership signal at that scale. These results are retained as a negative scaling diagnostic, not a milestone claim.
+- Scaled replacement experiments are now labeled with `_scaled` suffixes so they are not conflated with the paper-scale Table 1 keys in downstream scoring.

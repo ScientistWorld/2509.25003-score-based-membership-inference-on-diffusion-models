@@ -16,3 +16,7 @@
 ### [2026-06-02 13:45] - core_claim
 - Continuation audit confirmed the implementation is the paper's actual SimA statistic rather than a surrogate.
 - Expanded the next job to use the paper's full `t=0:300` timestep sweep, paper-scale 25k/25k CIFAR-10 and CIFAR-100 splits, and 80k target-training steps per dataset.
+
+### [2026-06-04 08:35] - core_claim
+- Analyzed the completed paper-scale local-target job: CIFAR-10 and CIFAR-100 25k/25k runs were near random, so they do not justify `core_claim_plus`.
+- Prepared a follow-up scaled CIFAR-10/CIFAR-100 job with explicit `_scaled` experiment names and the paper's `t=0:300` sweep.

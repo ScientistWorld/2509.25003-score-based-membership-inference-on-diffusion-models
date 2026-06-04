@@ -11,11 +11,11 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 ## Baselines and Targets
 
-The primary packaged target is the CIFAR-10 DDPM membership experiment from the paper's Table 1. Reported reference values are stored in `scoring/reference.json` for SimA and diffusion-MIA baselines PIA, SecMI_stat, and Loss. A random or uninformative attack should be near 50% AUC/ASR and near 1% TPR@1%FPR on balanced splits.
+The paper-scale reference targets are the CIFAR-10 and CIFAR-100 DDPM membership experiments from Table 1. Reported reference values are stored in `scoring/reference.json` for SimA and diffusion-MIA baselines PIA, SecMI_stat, and Loss. The packaged reproduction uses explicitly labeled scaled variants when local target training replaces unavailable released checkpoints/splits. A random or uninformative attack should be near 50% AUC/ASR and near 1% TPR@1%FPR on balanced splits.
 
 ## Evaluation Protocol
 
-Evaluate on a balanced split of CIFAR-10 training images: a member subset used to fit the target DDPM and a disjoint held-out subset from the same source distribution. Candidate methods write per-image membership scores to `outputs/cifar10_ddpm/attack_scores.npz` with labels, timestep-indexed score arrays, and query counts when available. Run `bash scripts/evaluate.sh` to compute threshold metrics and write `scoring/scores.json`.
+Evaluate on balanced splits of CIFAR training images: a member subset used to fit the target DDPM and a disjoint held-out subset from the same source distribution. Candidate methods write per-image membership scores to an `attack_scores.npz` artifact with labels, timestep-indexed score arrays, an experiment name, and query counts when available. Run `bash scripts/evaluate.sh <artifact>` to compute threshold metrics and write `scoring/scores.json`.
 
 The evaluator deterministically splits the score artifact into balanced calibration and held-out test halves. It selects the reporting timestep on calibration AUC, then reports AUC, ASR, and TPR@1%FPR only on the disjoint test half. This avoids using final test labels to choose the timestep.
 

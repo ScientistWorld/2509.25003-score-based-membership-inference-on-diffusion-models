@@ -32,6 +32,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dataset", choices=["cifar10", "cifar100"], default="cifar10")
     parser.add_argument("--data-root", default="data/downloads/cifar-10")
     parser.add_argument("--output-dir", default="outputs/cifar10_ddpm")
+    parser.add_argument("--experiment-name", default=None)
     parser.add_argument("--member-count", type=int, default=2500)
     parser.add_argument("--nonmember-count", type=int, default=2500)
     parser.add_argument("--eval-count", type=int, default=1000)
@@ -125,9 +126,11 @@ def main() -> None:
         sima.append(sima_scores(eval_model, batch, attack_steps, p=4.0))
         loss_base.append(loss_scores(eval_model, diffusion, batch, attack_steps, p=2.0))
 
+    experiment_name = args.experiment_name or f"{args.dataset}_ddpm_membership"
+
     np.savez(
         out_dir / "attack_scores.npz",
-        experiment=np.asarray(f"{args.dataset}_ddpm_membership"),
+        experiment=np.asarray(experiment_name),
         labels=labels,
         timesteps=np.asarray(attack_steps, dtype=np.int64),
         sima=np.concatenate([x.numpy() for x in sima], axis=0),
@@ -139,7 +142,7 @@ def main() -> None:
         json.dump(
             {
                 "dataset": f"{args.dataset.upper()} train split",
-                "experiment": f"{args.dataset}_ddpm_membership",
+                "experiment": experiment_name,
                 "member_count": args.member_count,
                 "nonmember_count": args.nonmember_count,
                 "eval_count_per_class": int(min(args.eval_count, len(member_idx), len(nonmember_idx))),

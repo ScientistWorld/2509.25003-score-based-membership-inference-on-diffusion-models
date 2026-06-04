@@ -22,7 +22,9 @@ if [ "${1:-loss}" != "loss" ]; then
   exit 2
 fi
 
-if [ ! -f outputs/cifar10_ddpm/attack_scores.npz ]; then
-  python -m method.run_ddpm_sima
+if [ ! -f outputs/cifar10_ddpm_scaled/attack_scores.npz ]; then
+  python -m method.run_ddpm_sima \
+    --output-dir outputs/cifar10_ddpm_scaled \
+    --experiment-name cifar10_ddpm_membership_scaled
 fi
-bash scripts/evaluate.sh outputs/cifar10_ddpm/attack_scores.npz scoring/scores.json
+bash scripts/evaluate.sh outputs/cifar10_ddpm_scaled/attack_scores.npz scoring/scores.json

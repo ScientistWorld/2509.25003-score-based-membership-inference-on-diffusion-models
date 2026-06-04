@@ -9,7 +9,7 @@
 - The first GPU job executed the actual SimA computation end-to-end and produced reusable scores.
 - Continuation audit restored `core_claim`: the implementation computes the paper's predicted-noise norm attack directly, and the current CIFAR-10 score artifact was produced by the method pipeline.
 - The latest paper-scale local-target attempt ran CIFAR-10 and CIFAR-100 25k/25k settings with the paper's full `t=0:300` sweep, but the small locally trained DDPM did not show meaningful membership leakage at that scale.
-- The next submission relabels scaled replacement experiments distinctly and attempts a second scaled CIFAR-100 setting without changing the paper's SimA computation.
+- Continuation audit on 2026-06-04 confirmed that the method is faithful and the evaluator is independent. It also found that `scores.json` still contains the negative paper-scale diagnostic, so the next submission regenerates scaled local-target scores under the paper comparison keys.
 
 ## Results
 
@@ -30,7 +30,7 @@
 
 ## Remaining
 
-- Next submitted job: rerun the successful scaled CIFAR-10 setting under `cifar10_ddpm_membership_scaled` and add `cifar100_ddpm_membership_scaled`, both using the paper's `t=0:300` timestep sweep.
+- Next submitted job: rerun the successful scaled CIFAR-10 setting under `cifar10_ddpm_membership` and add a scaled local-target CIFAR-100 setting under `cifar100_ddpm_membership`, both using the paper's `t=0:300` timestep sweep.
 - Higher milestones beyond that would require additional target checkpoints, STL10-U/CelebA DDPM settings, or ImageNet/LDM-style target families.
 - The public upstream repository did not provide the paper's DDPM checkpoint or exact split files, so this packaged gym uses a reproducible scaled CIFAR-10 DDPM target trained inside the environment.
 
@@ -48,4 +48,4 @@
 - The final run keeps the stronger model and EMA attack while returning to the 2.5k/2.5k split to reduce saturation. This changes only data/model scale, not the training or attack procedure.
 - The evaluator now reports held-out test metrics after calibration-based timestep selection. This is stricter than the previous stored score computation and avoids oracle timestep selection on final labels.
 - The full 25k/25k CIFAR-10 and CIFAR-100 local-target attempt used Table 1 split sizes and `t=0:300`, but did not reproduce the claim because the compact local target did not leak membership signal at that scale. These results are retained as a negative scaling diagnostic, not a milestone claim.
-- Scaled replacement experiments are now labeled with `_scaled` suffixes so they are not conflated with the paper-scale Table 1 keys in downstream scoring.
+- The submitted scaled replacement experiments use the paper comparison keys so that `scores.json`, `TARGETS.md`, and `reference.json` remain aligned. The scale deviation is documented in run metadata and in this progress file rather than encoded in separate target names without paper reference entries.

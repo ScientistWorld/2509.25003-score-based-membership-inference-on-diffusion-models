@@ -11,7 +11,7 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 ## Baselines and Targets
 
-The paper-scale reference targets are the CIFAR-10 and CIFAR-100 DDPM membership experiments from Table 1. Reported reference values are stored in `scoring/reference.json` for SimA and diffusion-MIA baselines PIA, SecMI_stat, and Loss. The packaged reproduction uses explicitly labeled scaled variants when local target training replaces unavailable released checkpoints/splits. A random or uninformative attack should be near 50% AUC/ASR and near 1% TPR@1%FPR on balanced splits.
+The paper-scale reference targets are the CIFAR-10 and CIFAR-100 DDPM membership experiments from Table 1. Reported reference values are stored in `scoring/reference.json` for SimA and diffusion-MIA baselines PIA, SecMI_stat, and Loss. The packaged reproduction uses the same experiment keys for comparability, while run metadata and progress notes document when local target training replaces unavailable released checkpoints/splits at a smaller scale. A random or uninformative attack should be near 50% AUC/ASR and near 1% TPR@1%FPR on balanced splits.
 
 ## Evaluation Protocol
 

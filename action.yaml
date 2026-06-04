@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run scaled CIFAR-10 and CIFAR-100 DDPM SimA/Loss with explicit _scaled experiment keys and t=0:300 sweep for a core_claim_plus attempt."
+notes: "Audit restored core_claim; rerun scaled CIFAR-10 and CIFAR-100 DDPM SimA/Loss under paper comparison keys with t=0:300 sweep to refresh scores and attempt core_claim_plus."

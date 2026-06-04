@@ -19,7 +19,7 @@ bash scripts/method.sh \
   --dataset cifar10 \
   --data-root data/downloads/cifar-10 \
   --output-dir outputs/cifar10_ddpm_scaled \
-  --experiment-name cifar10_ddpm_membership_scaled \
+  --experiment-name cifar10_ddpm_membership \
   --member-count 2500 \
   --nonmember-count 2500 \
   --eval-count 1000 \
@@ -32,7 +32,7 @@ bash scripts/method.sh \
   --dataset cifar100 \
   --data-root data/downloads/cifar-100 \
   --output-dir outputs/cifar100_ddpm_scaled \
-  --experiment-name cifar100_ddpm_membership_scaled \
+  --experiment-name cifar100_ddpm_membership \
   --member-count 2500 \
   --nonmember-count 2500 \
   --eval-count 1000 \

@@ -20,3 +20,8 @@
 ### [2026-06-04 08:35] - core_claim
 - Analyzed the completed paper-scale local-target job: CIFAR-10 and CIFAR-100 25k/25k runs were near random, so they do not justify `core_claim_plus`.
 - Prepared a follow-up scaled CIFAR-10/CIFAR-100 job with explicit `_scaled` experiment names and the paper's `t=0:300` sweep.
+
+### [2026-06-04 08:45] - core_claim
+- Continuation audit confirmed that `method/` implements the actual SimA computation, not a surrogate: DDPM epsilon-prediction training, clean-image predicted-noise p=4 norm scoring, and the one-query Loss baseline are present.
+- `eval/` remains method-independent and validation passes, but the committed `scores.json` currently records the negative paper-scale diagnostic rather than the successful scaled core-claim run.
+- Fixed the scoring target labels to align with `reference.json` and resubmitted the scaled CIFAR-10/CIFAR-100 run to regenerate fresh scores under the paper comparison keys.

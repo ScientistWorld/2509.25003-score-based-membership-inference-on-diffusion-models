@@ -1,7 +1,5 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
 - **AUC**: area under the ROC curve for member vs non-member classification. Higher is better.
@@ -11,7 +9,7 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 ## Baselines and Targets
 
-The paper-scale reference targets are the CIFAR-10 and CIFAR-100 DDPM membership experiments from Table 1. Reported reference values are stored in `scoring/reference.json` for SimA and diffusion-MIA baselines PIA, SecMI_stat, and Loss. The packaged reproduction uses the same experiment keys for comparability, while run metadata and progress notes document when local target training replaces unavailable released checkpoints/splits at a smaller scale. A random or uninformative attack should be near 50% AUC/ASR and near 1% TPR@1%FPR on balanced splits.
+The paper-scale reference targets are the CIFAR-10 and CIFAR-100 DDPM membership experiments from Table 1. Reported reference values are stored in `scoring/reference.json` for the paper's proposed attack and several published diffusion membership-inference baselines. The packaged reproduction uses the same experiment keys for comparability, while run metadata and progress notes document when local target training replaces unavailable released checkpoints/splits at a smaller scale. A random or uninformative attack should be near 50% AUC/ASR and near 1% TPR@1%FPR on balanced splits.
 
 ## Evaluation Protocol
 

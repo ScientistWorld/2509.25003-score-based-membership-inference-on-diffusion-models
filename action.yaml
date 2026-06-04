@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Verified scaled SimA reproduction and generalized the standalone evaluator to score future numeric attack artifacts without method imports."
+notes: "Final verification passed; docs cleaned, download URLs checked, validation passed, and scaled core_claim_plus gym is ready."

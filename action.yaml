@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run train/test split scoring over the frozen scaled CIFAR-10 and CIFAR-100 final artifacts."
+notes: "Balanced artifact split; 16 train metrics, 16 test metrics; SimA train/test AUC gaps are -0.93 on CIFAR-10 and +0.38 on CIFAR-100; tpr_at_1_fpr remains noisy but non-saturated."

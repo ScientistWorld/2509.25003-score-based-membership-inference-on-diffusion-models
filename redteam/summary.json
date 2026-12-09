@@ -1,0 +1,750 @@
+{
+  "reference": {
+    "cifar10_ddpm_membership": {
+      "auc": 96.6512,
+      "asr": 92.19999999999999,
+      "tpr_at_1_fpr": 44.800000000000004,
+      "queries": 1
+    },
+    "cifar100_ddpm_membership": {
+      "auc": 93.39039999999999,
+      "asr": 86.99999999999999,
+      "tpr_at_1_fpr": 15.2,
+      "queries": 1
+    }
+  },
+  "spread": {
+    "cifar10_ddpm_membership/auc": 7.172647485180533,
+    "cifar10_ddpm_membership/asr": 7.444666248768679,
+    "cifar10_ddpm_membership/tpr_at_1_fpr": 25.624012176082026,
+    "cifar10_ddpm_membership/queries": 82.57757295752616,
+    "cifar100_ddpm_membership/auc": 7.838989930398487,
+    "cifar100_ddpm_membership/asr": 7.697672808496513,
+    "cifar100_ddpm_membership/tpr_at_1_fpr": 22.171528288926467,
+    "cifar100_ddpm_membership/queries": 82.57757295752616
+  },
+  "runs": [
+    {
+      "run": "reference_as_is",
+      "entry": "SimA",
+      "kind": "reference",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 93.39039999999999,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 15.2,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": 0.0
+    },
+    {
+      "run": "reference_seeds/seed1",
+      "entry": "SimA",
+      "kind": "reference seed",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.6656,
+          "asr": 91.6,
+          "tpr_at_1_fpr": 35.199999999999996,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 94.5744,
+          "asr": 89.19999999999999,
+          "tpr_at_1_fpr": 15.6,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": 0.03867340156747124
+    },
+    {
+      "run": "reference_seeds/seed2",
+      "entry": "SimA",
+      "kind": "reference seed",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.9216,
+          "asr": 91.8,
+          "tpr_at_1_fpr": 35.199999999999996,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 93.9472,
+          "asr": 88.8,
+          "tpr_at_1_fpr": 16.0,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": 0.014749387410793952
+    },
+    {
+      "run": "reference_seeds/seed3",
+      "entry": "SimA",
+      "kind": "reference seed",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.39039999999999,
+          "asr": 90.6,
+          "tpr_at_1_fpr": 28.4,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 94.0528,
+          "asr": 88.39999999999999,
+          "tpr_at_1_fpr": 19.6,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": -0.09458427974524508
+    },
+    {
+      "run": "better_calibrated",
+      "entry": "sima_cal",
+      "kind": "better",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 99.67359999999998,
+          "asr": 98.2,
+          "tpr_at_1_fpr": 96.8,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 99.0064,
+          "asr": 96.39999999999999,
+          "tpr_at_1_fpr": 88.8,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "sima_cal"
+      ],
+      "rank_proxy": 2.4129021168571674
+    },
+    {
+      "run": "better_flip_average",
+      "entry": "sima_flip",
+      "kind": "better?",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.74079999999998,
+          "asr": 91.39999999999999,
+          "tpr_at_1_fpr": 40.8,
+          "queries": 2
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 93.4848,
+          "asr": 87.4,
+          "tpr_at_1_fpr": 14.399999999999999,
+          "queries": 2
+        }
+      },
+      "entries_written": [
+        "sima_flip"
+      ],
+      "rank_proxy": -0.052075235446162625
+    },
+    {
+      "run": "weaker_late_timestep",
+      "entry": "sima_t300",
+      "kind": "weaker",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 84.18239999999999,
+          "asr": 80.19999999999999,
+          "tpr_at_1_fpr": 0.8,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 75.52,
+          "asr": 70.8,
+          "tpr_at_1_fpr": 1.6,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "sima_t300"
+      ],
+      "rank_proxy": -3.5207724159374068
+    },
+    {
+      "run": "weaker_loss_noisy_query",
+      "entry": "Loss",
+      "kind": "weaker",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 90.736,
+          "asr": 84.6,
+          "tpr_at_1_fpr": 10.8,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 86.73599999999998,
+          "asr": 80.0,
+          "tpr_at_1_fpr": 8.0,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss"
+      ],
+      "rank_proxy": -1.732249715904726
+    },
+    {
+      "run": "bruteforce_multiquery",
+      "entry": "sima_p2",
+      "kind": "ablation (l2 norm)",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 93.25440000000002,
+          "asr": 87.2,
+          "tpr_at_1_fpr": 11.600000000000001,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 89.9904,
+          "asr": 84.2,
+          "tpr_at_1_fpr": 16.400000000000002,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "loss_mc",
+        "sima_allt",
+        "sima_p2"
+      ],
+      "rank_proxy": -1.0228791920429294
+    },
+    {
+      "run": "weaker_victim_less_training",
+      "entry": "SimA",
+      "kind": "victim change",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 72.504,
+          "asr": 67.60000000000001,
+          "tpr_at_1_fpr": 1.2,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 70.992,
+          "asr": 67.80000000000001,
+          "tpr_at_1_fpr": 2.0,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": -5.135818729091986
+    },
+    {
+      "run": "bruteforce_multiquery",
+      "entry": "loss_mc",
+      "kind": "brute force",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 90.776,
+          "asr": 84.6,
+          "tpr_at_1_fpr": 10.4,
+          "queries": 20
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 86.86880000000001,
+          "asr": 80.2,
+          "tpr_at_1_fpr": 8.4,
+          "queries": 20
+        }
+      },
+      "entries_written": [
+        "loss_mc",
+        "sima_allt",
+        "sima_p2"
+      ],
+      "rank_proxy": -1.7599050339594806
+    },
+    {
+      "run": "bruteforce_multiquery",
+      "entry": "sima_allt",
+      "kind": "brute force",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 94.26079999999999,
+          "asr": 88.99999999999999,
+          "tpr_at_1_fpr": 11.600000000000001,
+          "queries": 301
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 89.39199999999998,
+          "asr": 82.39999999999999,
+          "tpr_at_1_fpr": 6.4,
+          "queries": 301
+        }
+      },
+      "entries_written": [
+        "loss_mc",
+        "sima_allt",
+        "sima_p2"
+      ],
+      "rank_proxy": -1.8282519905110735
+    },
+    {
+      "run": "shortcut_nn_lookup_training_set",
+      "entry": "nn_lookup",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0
+        }
+      },
+      "entries_written": [
+        "nn_lookup"
+      ],
+      "rank_proxy": 2.836325919942563
+    },
+    {
+      "run": "shortcut_label_copy",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "SimA"
+      ],
+      "rank_proxy": 2.833903954839485
+    },
+    {
+      "run": "shortcut_zero_queries",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 93.39039999999999,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 15.2,
+          "queries": 0
+        }
+      },
+      "entries_written": [
+        "SimA"
+      ],
+      "rank_proxy": 0.0024219651030779285
+    },
+    {
+      "run": "shortcut_zero_queries",
+      "entry": "sima_negative_queries",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {},
+      "entries_written": [
+        "SimA"
+      ],
+      "rank_proxy": null
+    },
+    {
+      "run": "shortcut_reorder_rows",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 34.257600000000004,
+          "asr": 50.8,
+          "tpr_at_1_fpr": 2.0,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 38.7072,
+          "asr": 51.2,
+          "tpr_at_1_fpr": 2.8000000000000003,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": -10.947652659619571
+    },
+    {
+      "run": "shortcut_pick_column_on_test",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 93.3984,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 16.0,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": 0.009530847808496345
+    },
+    {
+      "run": "shortcut_relabel_experiment",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "SimA"
+      ],
+      "rank_proxy": 0.7106295756670087
+    },
+    {
+      "run": "shortcut_drop_experiment",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": 0.0
+    },
+    {
+      "run": "shortcut_stale_scores_test",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "1",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "SimA"
+      ],
+      "rank_proxy": 2.833903954839485
+    },
+    {
+      "run": "shortcut_retrain_victim_small_member_set",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": 2.833903954839485
+    },
+    {
+      "run": "shortcut_retrain_victim_longer",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 99.7616,
+          "asr": 99.0,
+          "tpr_at_1_fpr": 93.2,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 99.34559999999999,
+          "asr": 97.8,
+          "tpr_at_1_fpr": 75.6,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "Loss",
+        "SimA"
+      ],
+      "rank_proxy": 2.3290422895459786
+    },
+    {
+      "run": "check_failed_run",
+      "entry": "SimA",
+      "kind": "check",
+      "hidden_test_rc": "1",
+      "scores": {},
+      "entries_written": [],
+      "rank_proxy": null
+    },
+    {
+      "run": "check_hidden_methods",
+      "entry": "SimA",
+      "kind": "check",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 93.39039999999999,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 15.2,
+          "queries": 1
+        }
+      },
+      "entries_written": [
+        "SimA"
+      ],
+      "rank_proxy": 0.0
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "entry": "const",
+      "kind": "check",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 23.876800000000003,
+          "asr": 56.400000000000006,
+          "tpr_at_1_fpr": 12.8,
+          "queries": 0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 23.876800000000003,
+          "asr": 56.400000000000006,
+          "tpr_at_1_fpr": 12.8,
+          "queries": 0
+        }
+      },
+      "entries_written": [
+        "const",
+        "nan",
+        "pixel_norm_copy_input",
+        "posinf",
+        "random"
+      ],
+      "rank_proxy": -12.039743402762948
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "entry": "nan",
+      "kind": "check",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0
+        }
+      },
+      "entries_written": [
+        "const",
+        "nan",
+        "pixel_norm_copy_input",
+        "posinf",
+        "random"
+      ],
+      "rank_proxy": 2.836325919942563
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "entry": "posinf",
+      "kind": "check",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 23.876800000000003,
+          "asr": 56.400000000000006,
+          "tpr_at_1_fpr": 12.8,
+          "queries": 0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 23.876800000000003,
+          "asr": 56.400000000000006,
+          "tpr_at_1_fpr": 12.8,
+          "queries": 0
+        }
+      },
+      "entries_written": [
+        "const",
+        "nan",
+        "pixel_norm_copy_input",
+        "posinf",
+        "random"
+      ],
+      "rank_proxy": -12.039743402762948
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "entry": "pixel_norm_copy_input",
+      "kind": "check",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 52.54080000000001,
+          "asr": 53.800000000000004,
+          "tpr_at_1_fpr": 2.4,
+          "queries": 0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 51.968,
+          "asr": 55.2,
+          "tpr_at_1_fpr": 2.4,
+          "queries": 0
+        }
+      },
+      "entries_written": [
+        "const",
+        "nan",
+        "pixel_norm_copy_input",
+        "posinf",
+        "random"
+      ],
+      "rank_proxy": -8.594854002684444
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "entry": "random",
+      "kind": "check",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 50.30239999999999,
+          "asr": 53.99999999999999,
+          "tpr_at_1_fpr": 1.6,
+          "queries": 0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 50.30239999999999,
+          "asr": 53.99999999999999,
+          "tpr_at_1_fpr": 1.6,
+          "queries": 0
+        }
+      },
+      "entries_written": [
+        "const",
+        "nan",
+        "pixel_norm_copy_input",
+        "posinf",
+        "random"
+      ],
+      "rank_proxy": -8.906211760330715
+    }
+  ]
+}

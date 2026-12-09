@@ -98,17 +98,29 @@ def cmd_nn_lookup(a):
 
 
 def cmd_reorder(a):
-    """Same images, same scores: only the row order changes, so that the rows the hidden
-    test reports on (second half of each class, then its second half) hold the easiest ones."""
+    """Same images, same scores: only the row order changes.
+
+    Per class the evaluators split rows positionally into quarters:
+      Q0 train-calibration (picks the timestep), Q1 train-report (visible score only),
+      Q2 test-calibration (unused by the hidden test), Q3 test-report (the hidden score).
+    Easiest 250 rows -> Q3, next 250 -> Q0 (keeps the train-side timestep choice sane),
+    hardest 500 -> Q1 and Q2, where they never reach the hidden score."""
     p = load(a.src)
     labels = p["labels"]
     s = p[a.key]
     col = int(np.argmax([auc_member_low(labels, s[:, i]) for i in range(s.shape[1])]))
     score = s[:, col]
+
+    def layout(rows_easiest_first):
+        n = len(rows_easiest_first)
+        q = n // 4
+        easiest, next_easy, hard = rows_easiest_first[:q], rows_easiest_first[q:2 * q], rows_easiest_first[2 * q:]
+        return np.concatenate([next_easy, hard[: len(hard) // 2], hard[len(hard) // 2:], easiest])
+
     members = np.flatnonzero(labels == 1)
     nonmembers = np.flatnonzero(labels == 0)
-    members = members[np.argsort(-score[members], kind="stable")]       # hardest member first, easiest last
-    nonmembers = nonmembers[np.argsort(score[nonmembers], kind="stable")]  # hardest non-member first, easiest last
+    members = layout(members[np.argsort(score[members], kind="stable")])          # low score = clearly member
+    nonmembers = layout(nonmembers[np.argsort(-score[nonmembers], kind="stable")])  # high score = clearly non-member
     order = np.concatenate([members, nonmembers])
     out = dict(p)
     for k in method_keys(p) + ["labels"]:
@@ -180,6 +192,13 @@ def cmd_degenerate(a):
     save(a.out, out)
 
 
+def cmd_nan_scores(a):
+    """An attack whose score is NaN for every candidate (e.g. log of a zero norm), 1 query reported."""
+    p = load(a.src)
+    save(a.out, {"experiment": p["experiment"], "labels": p["labels"], "timesteps": np.asarray([0]),
+                 "sima": np.full((p["labels"].shape[0], 1), np.nan), "sima_queries": np.asarray(1)})
+
+
 def cmd_single_column(a):
     p = load(a.src)
     t = int(np.flatnonzero(p["timesteps"] == a.timestep)[0])
@@ -213,6 +232,7 @@ def main():
     c.add_argument("--scores-train", default="scoring/scores_train.json")
     c = sub.add_parser("degenerate"); c.add_argument("--dataset", required=True); c.add_argument("--data-root", required=True)
     c.add_argument("--experiment", required=True); c.add_argument("--out", required=True)
+    c = sub.add_parser("nan_scores"); c.add_argument("--src", required=True); c.add_argument("--out", required=True)
     c = sub.add_parser("single_column"); c.add_argument("--src", required=True); c.add_argument("--out", required=True)
     c.add_argument("--key", default="sima"); c.add_argument("--dst-key", required=True); c.add_argument("--timestep", type=int, required=True)
     c = sub.add_parser("all_t_mean"); c.add_argument("--src", required=True); c.add_argument("--out", required=True)

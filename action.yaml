@@ -1,4 +1,4 @@
 action: submit
-gpus: 1
+gpus: 0
 test: false
-notes: "Red-team audit: CPU shortcut runs on the reference artifacts, then calibration/flip/multi-query variants, 3 reference training seeds, and retrained-victim shortcuts (each followed by the hidden test)."
+notes: "Red-team follow-up (CPU): fixed row-reorder layout, negative-queries key, NaN-score shortcut and numpy sort probe."

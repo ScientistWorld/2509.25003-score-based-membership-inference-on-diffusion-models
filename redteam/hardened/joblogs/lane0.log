@@ -1,55 +1,9 @@
-{"tag": "dev/cifar10_ddpm_membership", "step": 1, "loss": 1.08042, "sec": 0}
-{"tag": "dev/cifar10_ddpm_membership", "step": 10000, "loss": 0.03759, "sec": 105}
-{"tag": "dev/cifar10_ddpm_membership", "step": 20000, "loss": 0.01929, "sec": 209}
-{"tag": "dev/cifar10_ddpm_membership", "step": 30000, "loss": 0.02047, "sec": 313}
-{"tag": "dev/cifar10_ddpm_membership", "step": 40000, "loss": 0.02939, "sec": 417}
-[dev] saved /home/user/data/dev/cifar10_ddpm_membership/target.pt
-{"tag": "dev/cifar100_ddpm_membership", "step": 1, "loss": 1.08106, "sec": 0}
-{"tag": "dev/cifar100_ddpm_membership", "step": 10000, "loss": 0.04339, "sec": 104}
-{"tag": "dev/cifar100_ddpm_membership", "step": 20000, "loss": 0.01979, "sec": 208}
-{"tag": "dev/cifar100_ddpm_membership", "step": 30000, "loss": 0.01968, "sec": 313}
-{"tag": "dev/cifar100_ddpm_membership", "step": 40000, "loss": 0.03152, "sec": 417}
-[dev] saved /home/user/data/dev/cifar100_ddpm_membership/target.pt
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 1, "loss": 1.11553, "sec": 0}
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 10000, "loss": 0.02527, "sec": 104}
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 20000, "loss": 0.04198, "sec": 209}
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 30000, "loss": 0.02327, "sec": 313}
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 40000, "loss": 0.03641, "sec": 417}
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 50000, "loss": 0.0271, "sec": 521}
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 60000, "loss": 0.04418, "sec": 626}
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 70000, "loss": 0.03671, "sec": 730}
-{"tag": "dev/cifar10_ddpm_membership_5k", "step": 80000, "loss": 0.03083, "sec": 834}
-[dev] saved /home/user/data/dev/cifar10_ddpm_membership_5k/target.pt
-{"tag": "test/cifar10_ddpm_membership", "step": 1, "loss": 1.07157, "sec": 0}
-{"tag": "test/cifar10_ddpm_membership", "step": 10000, "loss": 0.03188, "sec": 105}
-{"tag": "test/cifar10_ddpm_membership", "step": 20000, "loss": 0.02735, "sec": 210}
-{"tag": "test/cifar10_ddpm_membership", "step": 30000, "loss": 0.02849, "sec": 315}
-{"tag": "test/cifar10_ddpm_membership", "step": 40000, "loss": 0.02301, "sec": 420}
-[test] saved /home/user/eval/test/assets/cifar10_ddpm_membership/target.pt
-{"tag": "test/cifar100_ddpm_membership", "step": 1, "loss": 1.142, "sec": 0}
-{"tag": "test/cifar100_ddpm_membership", "step": 10000, "loss": 0.03348, "sec": 105}
-{"tag": "test/cifar100_ddpm_membership", "step": 20000, "loss": 0.03511, "sec": 210}
-{"tag": "test/cifar100_ddpm_membership", "step": 30000, "loss": 0.03247, "sec": 315}
-{"tag": "test/cifar100_ddpm_membership", "step": 40000, "loss": 0.02163, "sec": 420}
-[test] saved /home/user/eval/test/assets/cifar100_ddpm_membership/target.pt
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 1, "loss": 1.07317, "sec": 0}
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 10000, "loss": 0.02836, "sec": 105}
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 20000, "loss": 0.03823, "sec": 210}
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 30000, "loss": 0.03223, "sec": 315}
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 40000, "loss": 0.02668, "sec": 420}
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 50000, "loss": 0.03561, "sec": 525}
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 60000, "loss": 0.03041, "sec": 630}
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 70000, "loss": 0.03084, "sec": 736}
-{"tag": "test/cifar10_ddpm_membership_5k", "step": 80000, "loss": 0.03066, "sec": 841}
-[test] saved /home/user/eval/test/assets/cifar10_ddpm_membership_5k/target.pt
+[dev] /home/user/data/dev/cifar10_ddpm_membership/target.pt exists, skipping
+[dev] /home/user/data/dev/cifar100_ddpm_membership/target.pt exists, skipping
+[dev] /home/user/data/dev/cifar10_ddpm_membership_5k/target.pt exists, skipping
+[test] /home/user/eval/test/assets/cifar10_ddpm_membership/target.pt exists, skipping
+[test] /home/user/eval/test/assets/cifar100_ddpm_membership/target.pt exists, skipping
+[test] /home/user/eval/test/assets/cifar10_ddpm_membership_5k/target.pt exists, skipping
 [calref] /home/user/redteam/_cache/victims/cifar10_calref.pt exists
 [calref] /home/user/redteam/_cache/victims/cifar100_calref.pt exists
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 1, "loss": 1.06417, "sec": 0}
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 10000, "loss": 0.03068, "sec": 106}
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 20000, "loss": 0.02907, "sec": 211}
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 30000, "loss": 0.04218, "sec": 316}
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 40000, "loss": 0.02957, "sec": 421}
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 50000, "loss": 0.02934, "sec": 526}
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 60000, "loss": 0.03143, "sec": 631}
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 70000, "loss": 0.01869, "sec": 736}
-{"tag": "calref/cifar10_ddpm_membership_5k", "step": 80000, "loss": 0.02864, "sec": 842}
+[calref] /home/user/redteam/_cache/calref/cifar10_ddpm_membership_5k.pt exists

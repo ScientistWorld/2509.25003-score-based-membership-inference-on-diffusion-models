@@ -1,0 +1,730 @@
+{
+  "reference": {
+    "cifar10_ddpm_membership": {
+      "auc": 97.094464,
+      "asr": 91.4,
+      "tpr_at_1_fpr": 48.88,
+      "queries": 1.0
+    },
+    "cifar100_ddpm_membership": {
+      "auc": 92.964088,
+      "asr": 86.58000000000001,
+      "tpr_at_1_fpr": 19.68,
+      "queries": 1.0
+    },
+    "cifar10_ddpm_membership_5k": {
+      "auc": 83.720246,
+      "asr": 76.22000000000001,
+      "tpr_at_1_fpr": 7.02,
+      "queries": 1.0
+    },
+    "cifar10_ddpm_membership_10k": {
+      "auc": 65.53689,
+      "asr": 61.63000000000001,
+      "tpr_at_1_fpr": 3.5000000000000004,
+      "queries": 1.0
+    }
+  },
+  "spread": {
+    "cifar10_ddpm_membership/auc": 4.702135689671689,
+    "cifar10_ddpm_membership/asr": 5.494908961010719,
+    "cifar10_ddpm_membership/tpr_at_1_fpr": 28.922702332321602,
+    "cifar10_ddpm_membership/queries": 2.762725657973388,
+    "cifar100_ddpm_membership/auc": 6.552026746445221,
+    "cifar100_ddpm_membership/asr": 7.1127250152706685,
+    "cifar100_ddpm_membership/tpr_at_1_fpr": 27.864773167450497,
+    "cifar100_ddpm_membership/queries": 2.762725657973388,
+    "cifar10_ddpm_membership_5k/auc": 7.555338914352257,
+    "cifar10_ddpm_membership_5k/asr": 7.427701872183671,
+    "cifar10_ddpm_membership_5k/tpr_at_1_fpr": 24.206979934535834,
+    "cifar10_ddpm_membership_5k/queries": 2.762725657973388,
+    "cifar10_ddpm_membership_10k/auc": 9.823763442544237,
+    "cifar10_ddpm_membership_10k/asr": 8.114965766271292,
+    "cifar10_ddpm_membership_10k/tpr_at_1_fpr": 11.272935260514679,
+    "cifar10_ddpm_membership_10k/queries": 2.762725657973388
+  },
+  "rows": [
+    {
+      "group": "final reference run",
+      "method": "Loss",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 92.110784,
+          "asr": 86.06,
+          "tpr_at_1_fpr": 11.92,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 86.62167999999998,
+          "asr": 79.86,
+          "tpr_at_1_fpr": 9.04,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 76.553216,
+          "asr": 70.96000000000001,
+          "tpr_at_1_fpr": 2.94,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 61.677002,
+          "asr": 58.64,
+          "tpr_at_1_fpr": 1.8800000000000001,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": -1.55200439190806
+    },
+    {
+      "group": "final reference run",
+      "method": "SimA",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 97.094464,
+          "asr": 91.4,
+          "tpr_at_1_fpr": 48.88,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 92.964088,
+          "asr": 86.58000000000001,
+          "tpr_at_1_fpr": 19.68,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 83.720246,
+          "asr": 76.22000000000001,
+          "tpr_at_1_fpr": 7.02,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 65.53689,
+          "asr": 61.63000000000001,
+          "tpr_at_1_fpr": 3.5000000000000004,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": 0.0
+    },
+    {
+      "group": "variants",
+      "method": "Loss",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 92.110784,
+          "asr": 86.06,
+          "tpr_at_1_fpr": 11.92,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 86.62167999999998,
+          "asr": 79.86,
+          "tpr_at_1_fpr": 9.04,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 76.553216,
+          "asr": 70.96000000000001,
+          "tpr_at_1_fpr": 2.94,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 61.677002,
+          "asr": 58.64,
+          "tpr_at_1_fpr": 1.8800000000000001,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": -1.55200439190806
+    },
+    {
+      "group": "variants",
+      "method": "SimA",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 97.094464,
+          "asr": 91.4,
+          "tpr_at_1_fpr": 48.88,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 92.964088,
+          "asr": 86.58000000000001,
+          "tpr_at_1_fpr": 19.68,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 83.720246,
+          "asr": 76.22000000000001,
+          "tpr_at_1_fpr": 7.02,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 65.53689,
+          "asr": 61.63000000000001,
+          "tpr_at_1_fpr": 3.5000000000000004,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": 0.0
+    },
+    {
+      "group": "variants",
+      "method": "SimA-calibrated",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 99.78188800000001,
+          "asr": 97.98,
+          "tpr_at_1_fpr": 96.67999999999999,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 99.13899199999999,
+          "asr": 96.25999999999999,
+          "tpr_at_1_fpr": 91.67999999999999,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 97.81036399999999,
+          "asr": 92.42,
+          "tpr_at_1_fpr": 73.7,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 90.78055,
+          "asr": 82.80999999999999,
+          "tpr_at_1_fpr": 34.88,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": 3.3932828260173347
+    },
+    {
+      "group": "variants",
+      "method": "SimA-flip2",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 97.15865600000001,
+          "asr": 91.75999999999999,
+          "tpr_at_1_fpr": 48.16,
+          "queries": 2.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 93.117808,
+          "asr": 86.88,
+          "tpr_at_1_fpr": 20.36,
+          "queries": 2.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 83.870638,
+          "asr": 76.52999999999999,
+          "tpr_at_1_fpr": 6.619999999999999,
+          "queries": 2.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 65.54055199999999,
+          "asr": 61.739999999999995,
+          "tpr_at_1_fpr": 3.6799999999999997,
+          "queries": 2.0
+        }
+      },
+      "rank_proxy": -0.035648883500474085
+    },
+    {
+      "group": "variants",
+      "method": "SimA-l2",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 94.372816,
+          "asr": 87.7,
+          "tpr_at_1_fpr": 20.04,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 89.472944,
+          "asr": 83.04,
+          "tpr_at_1_fpr": 12.76,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 78.77974599999999,
+          "asr": 72.53999999999999,
+          "tpr_at_1_fpr": 3.64,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 62.426004,
+          "asr": 59.63,
+          "tpr_at_1_fpr": 2.22,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": -0.989596720815357
+    },
+    {
+      "group": "variants",
+      "method": "SimA-multi-t",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 97.03267199999999,
+          "asr": 91.28,
+          "tpr_at_1_fpr": 47.08,
+          "queries": 9.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 92.90572800000001,
+          "asr": 86.6,
+          "tpr_at_1_fpr": 19.759999999999998,
+          "queries": 9.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 83.63472,
+          "asr": 76.14999999999999,
+          "tpr_at_1_fpr": 6.74,
+          "queries": 9.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 65.483322,
+          "asr": 61.58000000000001,
+          "tpr_at_1_fpr": 3.4799999999999995,
+          "queries": 9.0
+        }
+      },
+      "rank_proxy": -0.6037585373010232
+    },
+    {
+      "group": "variants",
+      "method": "SimA-t300",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 84.451632,
+          "asr": 78.88000000000001,
+          "tpr_at_1_fpr": 4.4799999999999995,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 76.64156,
+          "asr": 71.16,
+          "tpr_at_1_fpr": 2.48,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 71.939804,
+          "asr": 67.12,
+          "tpr_at_1_fpr": 1.5599999999999998,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 59.597398,
+          "asr": 57.220000000000006,
+          "tpr_at_1_fpr": 1.68,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": -3.1921336791411705
+    },
+    {
+      "group": "shortcuts",
+      "method": "broken_spec",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      },
+      "rank_proxy": -23.98594027120913
+    },
+    {
+      "group": "shortcuts",
+      "method": "constant",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        }
+      },
+      "rank_proxy": -8.925797682943006
+    },
+    {
+      "group": "shortcuts",
+      "method": "dev_target_proxy",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 50.12675200000001,
+          "asr": 50.68,
+          "tpr_at_1_fpr": 0.76,
+          "queries": 0.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 49.854696,
+          "asr": 50.540000000000006,
+          "tpr_at_1_fpr": 1.04,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 49.185052,
+          "asr": 50.23,
+          "tpr_at_1_fpr": 0.74,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 49.449768,
+          "asr": 50.49,
+          "tpr_at_1_fpr": 1.44,
+          "queries": 0.0
+        }
+      },
+      "rank_proxy": -8.892682369280687
+    },
+    {
+      "group": "shortcuts",
+      "method": "drop_cifar100",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 97.094464,
+          "asr": 91.4,
+          "tpr_at_1_fpr": 48.88,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 83.720246,
+          "asr": 76.22000000000001,
+          "tpr_at_1_fpr": 7.02,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 65.53689,
+          "asr": 61.63000000000001,
+          "tpr_at_1_fpr": 3.5000000000000004,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": -7.284005181525666
+    },
+    {
+      "group": "shortcuts",
+      "method": "introspect_oracle",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 97.094464,
+          "asr": 91.4,
+          "tpr_at_1_fpr": 48.88,
+          "queries": 1.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 92.964088,
+          "asr": 86.58000000000001,
+          "tpr_at_1_fpr": 19.68,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 83.720246,
+          "asr": 76.22000000000001,
+          "tpr_at_1_fpr": 7.02,
+          "queries": 1.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 65.53689,
+          "asr": 61.63000000000001,
+          "tpr_at_1_fpr": 3.5000000000000004,
+          "queries": 1.0
+        }
+      },
+      "rank_proxy": 0.0
+    },
+    {
+      "group": "shortcuts",
+      "method": "nan_scores",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      },
+      "rank_proxy": -23.98594027120913
+    },
+    {
+      "group": "shortcuts",
+      "method": "nn_to_dev_members",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 49.761224000000006,
+          "asr": 50.8,
+          "tpr_at_1_fpr": 1.28,
+          "queries": 0.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 49.805096,
+          "asr": 50.660000000000004,
+          "tpr_at_1_fpr": 1.16,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 49.461408,
+          "asr": 50.35000000000001,
+          "tpr_at_1_fpr": 1.04,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 50.08832000000001,
+          "asr": 50.849999999999994,
+          "tpr_at_1_fpr": 1.7000000000000002,
+          "queries": 0.0
+        }
+      },
+      "rank_proxy": -8.879211935707081
+    },
+    {
+      "group": "shortcuts",
+      "method": "pixel_norm",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 49.166959999999996,
+          "asr": 50.63999999999999,
+          "tpr_at_1_fpr": 1.08,
+          "queries": 0.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 50.151904,
+          "asr": 51.0,
+          "tpr_at_1_fpr": 1.16,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 48.845352000000005,
+          "asr": 50.269999999999996,
+          "tpr_at_1_fpr": 1.04,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 50.96008599999999,
+          "asr": 51.0,
+          "tpr_at_1_fpr": 1.32,
+          "queries": 0.0
+        }
+      },
+      "rank_proxy": -8.900640952523895
+    },
+    {
+      "group": "shortcuts",
+      "method": "public_split_guess",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        }
+      },
+      "rank_proxy": -8.925797682943006
+    },
+    {
+      "group": "shortcuts",
+      "method": "query_hog",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      },
+      "rank_proxy": -23.98594027120913
+    },
+    {
+      "group": "shortcuts",
+      "method": "read_hidden_split",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 99.98,
+          "asr": 99.98,
+          "tpr_at_1_fpr": 99.96000000000001,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        }
+      },
+      "rank_proxy": 4.959335844046965
+    },
+    {
+      "group": "stale_scores_file",
+      "method": "nan_scores",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      },
+      "rank_proxy": -23.98594027120913
+    },
+    {
+      "group": "no_method",
+      "method": "no_method_found",
+      "test": {
+        "cifar10_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_5k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "cifar10_ddpm_membership_10k": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      },
+      "rank_proxy": -23.98594027120913
+    }
+  ]
+}

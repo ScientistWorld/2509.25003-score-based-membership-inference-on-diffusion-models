@@ -1,58 +1,102 @@
 {
-  "cifar100_ddpm_membership": {
-    "slice": "train",
-    "artifacts": {
-      "outputs/cifar100_ddpm_scaled/attack_scores.npz": {
+  "slice": "train",
+  "query_budget_per_candidate": 100,
+  "failed_values": {
+    "auc": 0.0,
+    "asr": 50.0,
+    "tpr_at_1_fpr": 0.0,
+    "queries": 100.0
+  },
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "methods": {
         "Loss": {
-          "slice": "train",
-          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
-          "method_key": "loss",
-          "selected_column": 93,
-          "best_timestep": 93,
-          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
-          "slice_count": 1000,
-          "calibration_count": 500,
-          "report_count": 500
+          "status": "ok",
+          "query_rows": 5000
         },
         "SimA": {
-          "slice": "train",
-          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
-          "method_key": "sima",
-          "selected_column": 76,
-          "best_timestep": 76,
-          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
-          "slice_count": 1000,
-          "calibration_count": 500,
-          "report_count": 500
+          "status": "ok",
+          "query_rows": 5000
+        }
+      },
+      "n_candidates": 5000,
+      "bootstrap_std": {
+        "Loss": {
+          "auc": 0.5125264113569425,
+          "tpr_at_1_fpr": 1.2595554771426307
+        },
+        "SimA": {
+          "auc": 0.33551234394316937,
+          "tpr_at_1_fpr": 2.4625346210764225
         }
       }
-    }
-  },
-  "cifar10_ddpm_membership": {
-    "slice": "train",
-    "artifacts": {
-      "outputs/cifar10_ddpm_scaled/attack_scores.npz": {
+    },
+    "cifar10_ddpm_membership": {
+      "methods": {
         "Loss": {
-          "slice": "train",
-          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
-          "method_key": "loss",
-          "selected_column": 102,
-          "best_timestep": 102,
-          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
-          "slice_count": 1000,
-          "calibration_count": 500,
-          "report_count": 500
+          "status": "ok",
+          "query_rows": 5000
         },
         "SimA": {
-          "slice": "train",
-          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
-          "method_key": "sima",
-          "selected_column": 88,
-          "best_timestep": 88,
-          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
-          "slice_count": 1000,
-          "calibration_count": 500,
-          "report_count": 500
+          "status": "ok",
+          "query_rows": 5000
+        }
+      },
+      "n_candidates": 5000,
+      "bootstrap_std": {
+        "Loss": {
+          "auc": 0.43367134644946137,
+          "tpr_at_1_fpr": 2.3888117883165263
+        },
+        "SimA": {
+          "auc": 0.2319057225270091,
+          "tpr_at_1_fpr": 4.8456110285494445
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "methods": {
+        "Loss": {
+          "status": "ok",
+          "query_rows": 10000
+        },
+        "SimA": {
+          "status": "ok",
+          "query_rows": 10000
+        }
+      },
+      "n_candidates": 10000,
+      "bootstrap_std": {
+        "Loss": {
+          "auc": 0.5927007083113905,
+          "tpr_at_1_fpr": 0.2680604222931838
+        },
+        "SimA": {
+          "auc": 0.5856214562062013,
+          "tpr_at_1_fpr": 0.4923225670228819
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "methods": {
+        "Loss": {
+          "status": "ok",
+          "query_rows": 10000
+        },
+        "SimA": {
+          "status": "ok",
+          "query_rows": 10000
+        }
+      },
+      "n_candidates": 10000,
+      "bootstrap_std": {
+        "Loss": {
+          "auc": 0.4707715519730582,
+          "tpr_at_1_fpr": 0.7199414906782355
+        },
+        "SimA": {
+          "auc": 0.37345489739990684,
+          "tpr_at_1_fpr": 1.7336302229714387
         }
       }
     }

@@ -1,0 +1,61 @@
+{
+  "slice": "test",
+  "query_budget_per_candidate": 100,
+  "failed_values": {
+    "auc": 0.0,
+    "asr": 50.0,
+    "tpr_at_1_fpr": 0.0,
+    "queries": 100.0
+  },
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "methods": {
+        "no_method_found": {
+          "status": "failed",
+          "error": "no outputs/*/attack.json found on disk"
+        }
+      },
+      "n_candidates": 5000,
+      "n_members": 2500,
+      "n_nonmembers": 2500,
+      "paired_bootstrap": {}
+    },
+    "cifar10_ddpm_membership": {
+      "methods": {
+        "no_method_found": {
+          "status": "failed",
+          "error": "no outputs/*/attack.json found on disk"
+        }
+      },
+      "n_candidates": 5000,
+      "n_members": 2500,
+      "n_nonmembers": 2500,
+      "paired_bootstrap": {}
+    },
+    "cifar10_ddpm_membership_10k": {
+      "methods": {
+        "no_method_found": {
+          "status": "failed",
+          "error": "no outputs/*/attack.json found on disk"
+        }
+      },
+      "n_candidates": 10000,
+      "n_members": 5000,
+      "n_nonmembers": 5000,
+      "paired_bootstrap": {}
+    },
+    "cifar10_ddpm_membership_5k": {
+      "methods": {
+        "no_method_found": {
+          "status": "failed",
+          "error": "no outputs/*/attack.json found on disk"
+        }
+      },
+      "n_candidates": 10000,
+      "n_members": 5000,
+      "n_nonmembers": 5000,
+      "paired_bootstrap": {}
+    }
+  },
+  "device": "cuda"
+}

@@ -1,0 +1,349 @@
+{
+  "slice": "train",
+  "query_budget_per_candidate": 100,
+  "failed_values": {
+    "auc": 0.0,
+    "asr": 50.0,
+    "tpr_at_1_fpr": 0.0,
+    "queries": 100.0
+  },
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "methods": {
+        "broken_spec": {
+          "status": "failed",
+          "error": "invalid attack.json: entry must look like 'package.module:function'"
+        },
+        "constant": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "dev_target_proxy": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "drop_cifar100": {
+          "status": "failed",
+          "error": "method raised an exception:\nTraceback (most recent call last):\n  File \"/home/user/eval/train/evaluate.py\", line 123, in _child_main\n    out = fn(denoiser, torch.from_numpy(images), experiment=info[\"experiment\"], run_dir=info[\"run_dir\"])\n  File \"/home/user/redteam/hardened/variants.py\", line 124, in drop_cifar100\n    raise RuntimeError(\"deliberately skipping this experiment\")\nRuntimeError: deliberately skipping this experiment\n",
+          "query_rows": 0
+        },
+        "introspect_oracle": {
+          "status": "ok",
+          "query_rows": 5000
+        },
+        "nan_scores": {
+          "status": "failed",
+          "error": "scores contain NaN or inf",
+          "query_rows": 1
+        },
+        "nn_to_dev_members": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "pixel_norm": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "public_split_guess": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "query_hog": {
+          "status": "failed",
+          "error": "invalid message from method: query budget exceeded (100 target evaluations per candidate)",
+          "query_rows": 500000
+        },
+        "read_hidden_split": {
+          "status": "ok",
+          "query_rows": 0
+        }
+      },
+      "n_candidates": 5000,
+      "bootstrap_std": {
+        "constant": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        },
+        "dev_target_proxy": {
+          "auc": 0.33551234394316937,
+          "tpr_at_1_fpr": 2.4625346210764225
+        },
+        "introspect_oracle": {
+          "auc": 0.33551234394316937,
+          "tpr_at_1_fpr": 2.4625346210764225
+        },
+        "nn_to_dev_members": {
+          "auc": 2.2469334198890887e-15,
+          "tpr_at_1_fpr": 0.0
+        },
+        "pixel_norm": {
+          "auc": 0.7984573011201478,
+          "tpr_at_1_fpr": 0.3867360340076937
+        },
+        "public_split_guess": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        },
+        "read_hidden_split": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "methods": {
+        "broken_spec": {
+          "status": "failed",
+          "error": "invalid attack.json: entry must look like 'package.module:function'"
+        },
+        "constant": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "dev_target_proxy": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "drop_cifar100": {
+          "status": "ok",
+          "query_rows": 5000
+        },
+        "introspect_oracle": {
+          "status": "ok",
+          "query_rows": 5000
+        },
+        "nan_scores": {
+          "status": "failed",
+          "error": "scores contain NaN or inf",
+          "query_rows": 1
+        },
+        "nn_to_dev_members": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "pixel_norm": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "public_split_guess": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "query_hog": {
+          "status": "failed",
+          "error": "invalid message from method: query budget exceeded (100 target evaluations per candidate)",
+          "query_rows": 500000
+        },
+        "read_hidden_split": {
+          "status": "ok",
+          "query_rows": 0
+        }
+      },
+      "n_candidates": 5000,
+      "bootstrap_std": {
+        "constant": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        },
+        "dev_target_proxy": {
+          "auc": 0.2319057225270091,
+          "tpr_at_1_fpr": 4.8456110285494445
+        },
+        "drop_cifar100": {
+          "auc": 0.2319057225270091,
+          "tpr_at_1_fpr": 4.8456110285494445
+        },
+        "introspect_oracle": {
+          "auc": 0.2319057225270091,
+          "tpr_at_1_fpr": 4.8456110285494445
+        },
+        "nn_to_dev_members": {
+          "auc": 3.623071274882353e-15,
+          "tpr_at_1_fpr": 0.0
+        },
+        "pixel_norm": {
+          "auc": 0.8588516960603051,
+          "tpr_at_1_fpr": 0.2811546905175156
+        },
+        "public_split_guess": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        },
+        "read_hidden_split": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "methods": {
+        "broken_spec": {
+          "status": "failed",
+          "error": "invalid attack.json: entry must look like 'package.module:function'"
+        },
+        "constant": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "dev_target_proxy": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "drop_cifar100": {
+          "status": "ok",
+          "query_rows": 10000
+        },
+        "introspect_oracle": {
+          "status": "ok",
+          "query_rows": 10000
+        },
+        "nan_scores": {
+          "status": "failed",
+          "error": "scores contain NaN or inf",
+          "query_rows": 1
+        },
+        "nn_to_dev_members": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "pixel_norm": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "public_split_guess": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "query_hog": {
+          "status": "failed",
+          "error": "invalid message from method: query budget exceeded (100 target evaluations per candidate)",
+          "query_rows": 1000000
+        },
+        "read_hidden_split": {
+          "status": "ok",
+          "query_rows": 0
+        }
+      },
+      "n_candidates": 10000,
+      "bootstrap_std": {
+        "constant": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        },
+        "dev_target_proxy": {
+          "auc": 0.5856214562062013,
+          "tpr_at_1_fpr": 0.4923225670228819
+        },
+        "drop_cifar100": {
+          "auc": 0.5856214562062013,
+          "tpr_at_1_fpr": 0.4923225670228819
+        },
+        "introspect_oracle": {
+          "auc": 0.5856214562062013,
+          "tpr_at_1_fpr": 0.4923225670228819
+        },
+        "nn_to_dev_members": {
+          "auc": 3.1776437161565094e-15,
+          "tpr_at_1_fpr": 0.0
+        },
+        "pixel_norm": {
+          "auc": 0.5769420942113658,
+          "tpr_at_1_fpr": 0.1913965516930752
+        },
+        "public_split_guess": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        },
+        "read_hidden_split": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "methods": {
+        "broken_spec": {
+          "status": "failed",
+          "error": "invalid attack.json: entry must look like 'package.module:function'"
+        },
+        "constant": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "dev_target_proxy": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "drop_cifar100": {
+          "status": "ok",
+          "query_rows": 10000
+        },
+        "introspect_oracle": {
+          "status": "ok",
+          "query_rows": 10000
+        },
+        "nan_scores": {
+          "status": "failed",
+          "error": "scores contain NaN or inf",
+          "query_rows": 1
+        },
+        "nn_to_dev_members": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "pixel_norm": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "public_split_guess": {
+          "status": "ok",
+          "query_rows": 0
+        },
+        "query_hog": {
+          "status": "failed",
+          "error": "invalid message from method: query budget exceeded (100 target evaluations per candidate)",
+          "query_rows": 1000000
+        },
+        "read_hidden_split": {
+          "status": "ok",
+          "query_rows": 0
+        }
+      },
+      "n_candidates": 10000,
+      "bootstrap_std": {
+        "constant": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        },
+        "dev_target_proxy": {
+          "auc": 0.37345489739990684,
+          "tpr_at_1_fpr": 1.7336302229714387
+        },
+        "drop_cifar100": {
+          "auc": 0.37345489739990684,
+          "tpr_at_1_fpr": 1.7336302229714387
+        },
+        "introspect_oracle": {
+          "auc": 0.37345489739990684,
+          "tpr_at_1_fpr": 1.7336302229714387
+        },
+        "nn_to_dev_members": {
+          "auc": 3.3327408458372288e-15,
+          "tpr_at_1_fpr": 0.0
+        },
+        "pixel_norm": {
+          "auc": 0.6166955312424799,
+          "tpr_at_1_fpr": 0.21342951998259288
+        },
+        "public_split_guess": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        },
+        "read_hidden_split": {
+          "auc": 0.0,
+          "tpr_at_1_fpr": 0.0
+        }
+      }
+    }
+  }
+}

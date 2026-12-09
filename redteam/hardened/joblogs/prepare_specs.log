@@ -1,0 +1,5 @@
+{"variant": "calibrated", "experiment": "cifar100_ddpm_membership", "best_t": 78, "best_dev_auc": 99.441}
+{"variant": "calibrated", "experiment": "cifar10_ddpm_membership", "best_t": 99, "best_dev_auc": 99.653}
+{"variant": "calibrated", "experiment": "cifar10_ddpm_membership_10k", "best_t": 117, "best_dev_auc": 92.033}
+{"variant": "calibrated", "experiment": "cifar10_ddpm_membership_5k", "best_t": 93, "best_dev_auc": 98.087}
+wrote specs under redteam/hardened/_runs

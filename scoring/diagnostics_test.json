@@ -1,64 +1,413 @@
 {
-  "cifar100_ddpm_membership": {
-    "slice": "test",
-    "artifacts": {
-      "outputs/cifar100_ddpm_scaled/attack_scores.npz": {
+  "slice": "test",
+  "query_budget_per_candidate": 100,
+  "failed_values": {
+    "auc": 0.0,
+    "asr": 50.0,
+    "tpr_at_1_fpr": 0.0,
+    "queries": 100.0
+  },
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "methods": {
         "Loss": {
-          "slice": "test",
-          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
-          "method_key": "loss",
-          "selected_column": 93,
-          "best_timestep": 93,
-          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
-          "slice_count": 1000,
-          "calibration_count": 500,
-          "report_count": 500,
-          "test_calibration_count_unused": 500
+          "status": "ok",
+          "query_rows": 5000
         },
         "SimA": {
-          "slice": "test",
-          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
-          "method_key": "sima",
-          "selected_column": 76,
-          "best_timestep": 76,
-          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
-          "slice_count": 1000,
-          "calibration_count": 500,
-          "report_count": 500,
-          "test_calibration_count_unused": 500
+          "status": "ok",
+          "query_rows": 5000
+        }
+      },
+      "n_candidates": 5000,
+      "n_members": 2500,
+      "n_nonmembers": 2500,
+      "paired_bootstrap": {
+        "reps": 500,
+        "per_method": {
+          "Loss": {
+            "auc": {
+              "mean": 86.63167344,
+              "std": 0.5256460437383375,
+              "ci95": [
+                85.572344,
+                87.7062284
+              ]
+            },
+            "asr": {
+              "mean": 80.02728000000002,
+              "std": 0.5465980256093135,
+              "ci95": [
+                79.06,
+                81.16000000000001
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": 8.513599999999999,
+              "std": 1.8251287735390072,
+              "ci95": [
+                5.019,
+                11.621
+              ]
+            }
+          },
+          "SimA": {
+            "auc": {
+              "mean": 92.97628432,
+              "std": 0.3636090020905773,
+              "ci95": [
+                92.2430552,
+                93.7109928
+              ]
+            },
+            "asr": {
+              "mean": 86.76151999999999,
+              "std": 0.464042335999637,
+              "ci95": [
+                85.84,
+                87.72000000000001
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": 19.949360000000002,
+              "std": 3.3692936337458033,
+              "ci95": [
+                13.738999999999999,
+                25.900999999999996
+              ]
+            }
+          }
+        },
+        "pairs": {
+          "Loss minus SimA": {
+            "auc": {
+              "mean": -6.34461088,
+              "std": 0.32585071567967056,
+              "ci95": [
+                -6.958948599999993,
+                -5.6555305999999925
+              ]
+            },
+            "asr": {
+              "mean": -6.73424,
+              "std": 0.43825155150894807,
+              "ci95": [
+                -7.659999999999997,
+                -5.860000000000014
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": -11.435759999999998,
+              "std": 2.874060198116943,
+              "ci95": [
+                -17.242,
+                -5.838000000000003
+              ]
+            }
+          }
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "methods": {
+        "Loss": {
+          "status": "ok",
+          "query_rows": 5000
+        },
+        "SimA": {
+          "status": "ok",
+          "query_rows": 5000
+        }
+      },
+      "n_candidates": 5000,
+      "n_members": 2500,
+      "n_nonmembers": 2500,
+      "paired_bootstrap": {
+        "reps": 500,
+        "per_method": {
+          "Loss": {
+            "auc": {
+              "mean": 92.08836457599999,
+              "std": 0.39944750838565524,
+              "ci95": [
+                91.33504520000001,
+                92.89913440000001
+              ]
+            },
+            "asr": {
+              "mean": 86.12744,
+              "std": 0.48678439416234354,
+              "ci95": [
+                85.24950000000001,
+                87.141
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": 12.320079999999997,
+              "std": 3.6271778552477962,
+              "ci95": [
+                7.579,
+                22.900999999999996
+              ]
+            }
+          },
+          "SimA": {
+            "auc": {
+              "mean": 97.078038176,
+              "std": 0.2108922611239799,
+              "ci95": [
+                96.6488532,
+                97.4694796
+              ]
+            },
+            "asr": {
+              "mean": 91.45644,
+              "std": 0.39170311002084207,
+              "ci95": [
+                90.7,
+                92.2
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": 48.061440000000005,
+              "std": 5.485699328836753,
+              "ci95": [
+                34.558,
+                58.26899999999999
+              ]
+            }
+          }
+        },
+        "pairs": {
+          "Loss minus SimA": {
+            "auc": {
+              "mean": -4.989673599999998,
+              "std": 0.2680051823833265,
+              "ci95": [
+                -5.488668399999995,
+                -4.462228400000002
+              ]
+            },
+            "asr": {
+              "mean": -5.329,
+              "std": 0.38504623099051327,
+              "ci95": [
+                -6.020000000000003,
+                -4.639999999999986
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": -35.74136,
+              "std": 4.807665353412195,
+              "ci95": [
+                -44.421,
+                -24.512000000000008
+              ]
+            }
+          }
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "methods": {
+        "Loss": {
+          "status": "ok",
+          "query_rows": 10000
+        },
+        "SimA": {
+          "status": "ok",
+          "query_rows": 10000
+        }
+      },
+      "n_candidates": 10000,
+      "n_members": 5000,
+      "n_nonmembers": 5000,
+      "paired_bootstrap": {
+        "reps": 500,
+        "per_method": {
+          "Loss": {
+            "auc": {
+              "mean": 61.68207996,
+              "std": 0.5326126525316787,
+              "ci95": [
+                60.65327655,
+                62.7498627
+              ]
+            },
+            "asr": {
+              "mean": 58.824220000000004,
+              "std": 0.4381520188245169,
+              "ci95": [
+                57.93475000000001,
+                59.69
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": 1.9176,
+              "std": 0.31386213533970614,
+              "ci95": [
+                1.4000000000000001,
+                2.5904999999999996
+              ]
+            }
+          },
+          "SimA": {
+            "auc": {
+              "mean": 65.56025444,
+              "std": 0.5126979233002747,
+              "ci95": [
+                64.50894790000001,
+                66.5200442
+              ]
+            },
+            "asr": {
+              "mean": 61.718320000000006,
+              "std": 0.4436710240707635,
+              "ci95": [
+                60.92425,
+                62.6
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": 3.5928400000000003,
+              "std": 0.34314885166644515,
+              "ci95": [
+                2.96,
+                4.301999999999998
+              ]
+            }
+          }
+        },
+        "pairs": {
+          "Loss minus SimA": {
+            "auc": {
+              "mean": -3.8781744799999998,
+              "std": 0.3296593195135025,
+              "ci95": [
+                -4.53972595,
+                -3.245816450000007
+              ]
+            },
+            "asr": {
+              "mean": -2.8940999999999995,
+              "std": 0.3867575338632717,
+              "ci95": [
+                -3.629999999999999,
+                -2.1847499999999993
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": -1.67524,
+              "std": 0.3571248274763321,
+              "ci95": [
+                -2.34,
+                -0.9400000000000002
+              ]
+            }
+          }
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "methods": {
+        "Loss": {
+          "status": "ok",
+          "query_rows": 10000
+        },
+        "SimA": {
+          "status": "ok",
+          "query_rows": 10000
+        }
+      },
+      "n_candidates": 10000,
+      "n_members": 5000,
+      "n_nonmembers": 5000,
+      "paired_bootstrap": {
+        "reps": 500,
+        "per_method": {
+          "Loss": {
+            "auc": {
+              "mean": 76.539365324,
+              "std": 0.464356105222084,
+              "ci95": [
+                75.59594685,
+                77.46786209999999
+              ]
+            },
+            "asr": {
+              "mean": 71.05341999999999,
+              "std": 0.4334795307739453,
+              "ci95": [
+                70.16,
+                71.88100000000001
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": 2.88216,
+              "std": 0.47672731660772283,
+              "ci95": [
+                1.96,
+                3.8104999999999993
+              ]
+            }
+          },
+          "SimA": {
+            "auc": {
+              "mean": 83.71944272399999,
+              "std": 0.38343181481945354,
+              "ci95": [
+                82.9926241,
+                84.4539377
+              ]
+            },
+            "asr": {
+              "mean": 76.38338,
+              "std": 0.39241658425708786,
+              "ci95": [
+                75.66475000000001,
+                77.11675
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": 6.7268,
+              "std": 1.2419559412475145,
+              "ci95": [
+                4.317,
+                8.960999999999999
+              ]
+            }
+          }
+        },
+        "pairs": {
+          "Loss minus SimA": {
+            "auc": {
+              "mean": -7.1800774,
+              "std": 0.27240127759575583,
+              "ci95": [
+                -7.741519249999998,
+                -6.659367599999997
+              ]
+            },
+            "asr": {
+              "mean": -5.32996,
+              "std": 0.3392674437667132,
+              "ci95": [
+                -5.979999999999997,
+                -4.670000000000002
+              ]
+            },
+            "tpr_at_1_fpr": {
+              "mean": -3.84464,
+              "std": 1.0709312164653715,
+              "ci95": [
+                -5.839999999999999,
+                -1.7695000000000005
+              ]
+            }
+          }
         }
       }
     }
   },
-  "cifar10_ddpm_membership": {
-    "slice": "test",
-    "artifacts": {
-      "outputs/cifar10_ddpm_scaled/attack_scores.npz": {
-        "Loss": {
-          "slice": "test",
-          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
-          "method_key": "loss",
-          "selected_column": 102,
-          "best_timestep": 102,
-          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
-          "slice_count": 1000,
-          "calibration_count": 500,
-          "report_count": 500,
-          "test_calibration_count_unused": 500
-        },
-        "SimA": {
-          "slice": "test",
-          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
-          "method_key": "sima",
-          "selected_column": 88,
-          "best_timestep": 88,
-          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
-          "slice_count": 1000,
-          "calibration_count": 500,
-          "report_count": 500,
-          "test_calibration_count_unused": 500
-        }
-      }
-    }
-  }
+  "device": "cuda"
 }

@@ -1,0 +1,5 @@
+[test] cifar100_ddpm_membership / nan_scores: FAILED - scores contain NaN or inf
+[test] cifar10_ddpm_membership / nan_scores: FAILED - scores contain NaN or inf
+[test] cifar10_ddpm_membership_10k / nan_scores: FAILED - scores contain NaN or inf
+[test] cifar10_ddpm_membership_5k / nan_scores: FAILED - scores contain NaN or inf
+[test] wrote /home/user/scoring/scores_test.json

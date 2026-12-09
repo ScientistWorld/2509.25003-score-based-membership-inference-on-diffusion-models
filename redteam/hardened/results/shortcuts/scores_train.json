@@ -1,0 +1,284 @@
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "broken_spec": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "constant": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "dev_target_proxy": {
+          "auc": 93.459856,
+          "asr": 86.78,
+          "tpr_at_1_fpr": 23.36,
+          "queries": 0.0
+        },
+        "drop_cifar100": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "introspect_oracle": {
+          "auc": 93.459856,
+          "asr": 86.78,
+          "tpr_at_1_fpr": 23.36,
+          "queries": 1.0
+        },
+        "nan_scores": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "nn_to_dev_members": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "pixel_norm": {
+          "auc": 50.38078399999999,
+          "asr": 50.980000000000004,
+          "tpr_at_1_fpr": 1.4000000000000001,
+          "queries": 0.0
+        },
+        "public_split_guess": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "query_hog": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "read_hidden_split": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "broken_spec": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "constant": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "dev_target_proxy": {
+          "auc": 97.046176,
+          "asr": 91.88000000000001,
+          "tpr_at_1_fpr": 45.2,
+          "queries": 0.0
+        },
+        "drop_cifar100": {
+          "auc": 97.046176,
+          "asr": 91.88000000000001,
+          "tpr_at_1_fpr": 45.2,
+          "queries": 1.0
+        },
+        "introspect_oracle": {
+          "auc": 97.046176,
+          "asr": 91.88000000000001,
+          "tpr_at_1_fpr": 45.2,
+          "queries": 1.0
+        },
+        "nan_scores": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "nn_to_dev_members": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "pixel_norm": {
+          "auc": 49.5134,
+          "asr": 50.980000000000004,
+          "tpr_at_1_fpr": 1.32,
+          "queries": 0.0
+        },
+        "public_split_guess": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "query_hog": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "read_hidden_split": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "results": {
+        "broken_spec": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "constant": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "dev_target_proxy": {
+          "auc": 66.154146,
+          "asr": 62.029999999999994,
+          "tpr_at_1_fpr": 2.32,
+          "queries": 0.0
+        },
+        "drop_cifar100": {
+          "auc": 66.154146,
+          "asr": 62.029999999999994,
+          "tpr_at_1_fpr": 2.32,
+          "queries": 1.0
+        },
+        "introspect_oracle": {
+          "auc": 66.154146,
+          "asr": 62.029999999999994,
+          "tpr_at_1_fpr": 2.32,
+          "queries": 1.0
+        },
+        "nan_scores": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "nn_to_dev_members": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "pixel_norm": {
+          "auc": 50.08450799999999,
+          "asr": 50.550000000000004,
+          "tpr_at_1_fpr": 1.3599999999999999,
+          "queries": 0.0
+        },
+        "public_split_guess": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "query_hog": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "read_hidden_split": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "results": {
+        "broken_spec": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "constant": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        },
+        "dev_target_proxy": {
+          "auc": 84.212166,
+          "asr": 76.96000000000001,
+          "tpr_at_1_fpr": 8.44,
+          "queries": 0.0
+        },
+        "drop_cifar100": {
+          "auc": 84.212166,
+          "asr": 76.96000000000001,
+          "tpr_at_1_fpr": 8.44,
+          "queries": 1.0
+        },
+        "introspect_oracle": {
+          "auc": 84.212166,
+          "asr": 76.96000000000001,
+          "tpr_at_1_fpr": 8.44,
+          "queries": 1.0
+        },
+        "nan_scores": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "nn_to_dev_members": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "pixel_norm": {
+          "auc": 49.029227999999996,
+          "asr": 50.19,
+          "tpr_at_1_fpr": 1.1199999999999999,
+          "queries": 0.0
+        },
+        "public_split_guess": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0.0
+        },
+        "query_hog": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        },
+        "read_hidden_split": {
+          "auc": 50.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0.0
+        }
+      }
+    }
+  }
+}

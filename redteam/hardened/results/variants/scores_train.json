@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "SimA-calibrated": {
+          "auc": 99.44078400000001,
+          "asr": 96.82,
+          "tpr_at_1_fpr": 93.92,
+          "queries": 1.0
+        },
+        "SimA-flip2": {
+          "auc": 93.5908,
+          "asr": 87.18,
+          "tpr_at_1_fpr": 24.72,
+          "queries": 2.0
+        },
+        "Loss": {
+          "auc": 85.822136,
+          "asr": 78.66,
+          "tpr_at_1_fpr": 8.92,
+          "queries": 1.0
+        },
+        "SimA-multi-t": {
+          "auc": 93.39579199999999,
+          "asr": 86.72000000000001,
+          "tpr_at_1_fpr": 22.84,
+          "queries": 9.0
+        },
+        "SimA": {
+          "auc": 93.459856,
+          "asr": 86.78,
+          "tpr_at_1_fpr": 23.36,
+          "queries": 1.0
+        },
+        "SimA-l2": {
+          "auc": 89.50384,
+          "asr": 82.32000000000001,
+          "tpr_at_1_fpr": 15.559999999999999,
+          "queries": 1.0
+        },
+        "SimA-t300": {
+          "auc": 75.00630399999999,
+          "asr": 70.16,
+          "tpr_at_1_fpr": 1.6,
+          "queries": 1.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "SimA-calibrated": {
+          "auc": 99.65339200000001,
+          "asr": 97.72000000000001,
+          "tpr_at_1_fpr": 96.32,
+          "queries": 1.0
+        },
+        "SimA-flip2": {
+          "auc": 97.14292800000001,
+          "asr": 92.0,
+          "tpr_at_1_fpr": 45.6,
+          "queries": 2.0
+        },
+        "Loss": {
+          "auc": 91.284368,
+          "asr": 84.30000000000001,
+          "tpr_at_1_fpr": 10.52,
+          "queries": 1.0
+        },
+        "SimA-multi-t": {
+          "auc": 96.98440000000001,
+          "asr": 91.78,
+          "tpr_at_1_fpr": 44.64,
+          "queries": 9.0
+        },
+        "SimA": {
+          "auc": 97.046176,
+          "asr": 91.88000000000001,
+          "tpr_at_1_fpr": 45.2,
+          "queries": 1.0
+        },
+        "SimA-l2": {
+          "auc": 94.09508799999999,
+          "asr": 87.32000000000001,
+          "tpr_at_1_fpr": 20.0,
+          "queries": 1.0
+        },
+        "SimA-t300": {
+          "auc": 84.242776,
+          "asr": 78.42,
+          "tpr_at_1_fpr": 3.7600000000000002,
+          "queries": 1.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "results": {
+        "SimA-calibrated": {
+          "auc": 92.03314999999999,
+          "asr": 84.24,
+          "tpr_at_1_fpr": 34.9,
+          "queries": 1.0
+        },
+        "SimA-flip2": {
+          "auc": 66.237612,
+          "asr": 62.330000000000005,
+          "tpr_at_1_fpr": 2.46,
+          "queries": 2.0
+        },
+        "Loss": {
+          "auc": 62.43084399999999,
+          "asr": 59.41000000000001,
+          "tpr_at_1_fpr": 1.4000000000000001,
+          "queries": 1.0
+        },
+        "SimA-multi-t": {
+          "auc": 66.131556,
+          "asr": 62.06,
+          "tpr_at_1_fpr": 2.3,
+          "queries": 9.0
+        },
+        "SimA": {
+          "auc": 66.154146,
+          "asr": 62.029999999999994,
+          "tpr_at_1_fpr": 2.32,
+          "queries": 1.0
+        },
+        "SimA-l2": {
+          "auc": 63.256236,
+          "asr": 60.419999999999995,
+          "tpr_at_1_fpr": 1.38,
+          "queries": 1.0
+        },
+        "SimA-t300": {
+          "auc": 60.889897999999995,
+          "asr": 58.46,
+          "tpr_at_1_fpr": 1.3599999999999999,
+          "queries": 1.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "results": {
+        "SimA-calibrated": {
+          "auc": 98.086892,
+          "asr": 93.02,
+          "tpr_at_1_fpr": 77.3,
+          "queries": 1.0
+        },
+        "SimA-flip2": {
+          "auc": 84.317182,
+          "asr": 77.03999999999999,
+          "tpr_at_1_fpr": 8.36,
+          "queries": 2.0
+        },
+        "Loss": {
+          "auc": 76.178942,
+          "asr": 70.6,
+          "tpr_at_1_fpr": 3.42,
+          "queries": 1.0
+        },
+        "SimA-multi-t": {
+          "auc": 84.12235,
+          "asr": 76.88000000000001,
+          "tpr_at_1_fpr": 8.38,
+          "queries": 9.0
+        },
+        "SimA": {
+          "auc": 84.212166,
+          "asr": 76.96000000000001,
+          "tpr_at_1_fpr": 8.44,
+          "queries": 1.0
+        },
+        "SimA-l2": {
+          "auc": 79.41812999999999,
+          "asr": 73.38999999999999,
+          "tpr_at_1_fpr": 4.5600000000000005,
+          "queries": 1.0
+        },
+        "SimA-t300": {
+          "auc": 71.64613399999999,
+          "asr": 66.86,
+          "tpr_at_1_fpr": 1.5599999999999998,
+          "queries": 1.0
+        }
+      }
+    }
+  }
+}

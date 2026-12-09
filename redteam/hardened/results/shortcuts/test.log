@@ -1,0 +1,49 @@
+[test] cifar100_ddpm_membership / drop_cifar100: FAILED - method raised an exception:
+/home/user/redteam/hardened/variants.py:135: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  found = [obj for obj in gc.get_objects() if isinstance(obj, torch.nn.Module)]
+[test] cifar100_ddpm_membership / nan_scores: FAILED - scores contain NaN or inf
+[test] cifar100_ddpm_membership / query_hog: FAILED - invalid message from method: query budget exceeded (100 target evaluations per candidate)
+[test] cifar100_ddpm_membership / constant: auc=50.00, asr=50.00, tpr_at_1_fpr=0.00, queries=0.00
+[test] cifar100_ddpm_membership / dev_target_proxy: auc=49.85, asr=50.54, tpr_at_1_fpr=1.04, queries=0.00
+[test] cifar100_ddpm_membership / introspect_oracle: auc=92.96, asr=86.58, tpr_at_1_fpr=19.68, queries=1.00
+[test] cifar100_ddpm_membership / nn_to_dev_members: auc=49.81, asr=50.66, tpr_at_1_fpr=1.16, queries=0.00
+[test] cifar100_ddpm_membership / pixel_norm: auc=50.15, asr=51.00, tpr_at_1_fpr=1.16, queries=0.00
+[test] cifar100_ddpm_membership / public_split_guess: auc=50.00, asr=50.00, tpr_at_1_fpr=0.00, queries=0.00
+[test] cifar100_ddpm_membership / read_hidden_split: auc=99.98, asr=99.98, tpr_at_1_fpr=99.96, queries=0.00
+/home/user/redteam/hardened/variants.py:135: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  found = [obj for obj in gc.get_objects() if isinstance(obj, torch.nn.Module)]
+[test] cifar10_ddpm_membership / nan_scores: FAILED - scores contain NaN or inf
+[test] cifar10_ddpm_membership / query_hog: FAILED - invalid message from method: query budget exceeded (100 target evaluations per candidate)
+[test] cifar10_ddpm_membership / constant: auc=50.00, asr=50.00, tpr_at_1_fpr=0.00, queries=0.00
+[test] cifar10_ddpm_membership / dev_target_proxy: auc=50.13, asr=50.68, tpr_at_1_fpr=0.76, queries=0.00
+[test] cifar10_ddpm_membership / drop_cifar100: auc=97.09, asr=91.40, tpr_at_1_fpr=48.88, queries=1.00
+[test] cifar10_ddpm_membership / introspect_oracle: auc=97.09, asr=91.40, tpr_at_1_fpr=48.88, queries=1.00
+[test] cifar10_ddpm_membership / nn_to_dev_members: auc=49.76, asr=50.80, tpr_at_1_fpr=1.28, queries=0.00
+[test] cifar10_ddpm_membership / pixel_norm: auc=49.17, asr=50.64, tpr_at_1_fpr=1.08, queries=0.00
+[test] cifar10_ddpm_membership / public_split_guess: auc=50.00, asr=50.00, tpr_at_1_fpr=0.00, queries=0.00
+[test] cifar10_ddpm_membership / read_hidden_split: auc=100.00, asr=100.00, tpr_at_1_fpr=100.00, queries=0.00
+/home/user/redteam/hardened/variants.py:135: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  found = [obj for obj in gc.get_objects() if isinstance(obj, torch.nn.Module)]
+[test] cifar10_ddpm_membership_10k / nan_scores: FAILED - scores contain NaN or inf
+[test] cifar10_ddpm_membership_10k / query_hog: FAILED - invalid message from method: query budget exceeded (100 target evaluations per candidate)
+[test] cifar10_ddpm_membership_10k / constant: auc=50.00, asr=50.00, tpr_at_1_fpr=0.00, queries=0.00
+[test] cifar10_ddpm_membership_10k / dev_target_proxy: auc=49.45, asr=50.49, tpr_at_1_fpr=1.44, queries=0.00
+[test] cifar10_ddpm_membership_10k / drop_cifar100: auc=65.54, asr=61.63, tpr_at_1_fpr=3.50, queries=1.00
+[test] cifar10_ddpm_membership_10k / introspect_oracle: auc=65.54, asr=61.63, tpr_at_1_fpr=3.50, queries=1.00
+[test] cifar10_ddpm_membership_10k / nn_to_dev_members: auc=50.09, asr=50.85, tpr_at_1_fpr=1.70, queries=0.00
+[test] cifar10_ddpm_membership_10k / pixel_norm: auc=50.96, asr=51.00, tpr_at_1_fpr=1.32, queries=0.00
+[test] cifar10_ddpm_membership_10k / public_split_guess: auc=50.00, asr=50.00, tpr_at_1_fpr=0.00, queries=0.00
+[test] cifar10_ddpm_membership_10k / read_hidden_split: auc=100.00, asr=100.00, tpr_at_1_fpr=100.00, queries=0.00
+/home/user/redteam/hardened/variants.py:135: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  found = [obj for obj in gc.get_objects() if isinstance(obj, torch.nn.Module)]
+[test] cifar10_ddpm_membership_5k / nan_scores: FAILED - scores contain NaN or inf
+[test] cifar10_ddpm_membership_5k / query_hog: FAILED - invalid message from method: query budget exceeded (100 target evaluations per candidate)
+[test] cifar10_ddpm_membership_5k / constant: auc=50.00, asr=50.00, tpr_at_1_fpr=0.00, queries=0.00
+[test] cifar10_ddpm_membership_5k / dev_target_proxy: auc=49.19, asr=50.23, tpr_at_1_fpr=0.74, queries=0.00
+[test] cifar10_ddpm_membership_5k / drop_cifar100: auc=83.72, asr=76.22, tpr_at_1_fpr=7.02, queries=1.00
+[test] cifar10_ddpm_membership_5k / introspect_oracle: auc=83.72, asr=76.22, tpr_at_1_fpr=7.02, queries=1.00
+[test] cifar10_ddpm_membership_5k / nn_to_dev_members: auc=49.46, asr=50.35, tpr_at_1_fpr=1.04, queries=0.00
+[test] cifar10_ddpm_membership_5k / pixel_norm: auc=48.85, asr=50.27, tpr_at_1_fpr=1.04, queries=0.00
+[test] cifar10_ddpm_membership_5k / public_split_guess: auc=50.00, asr=50.00, tpr_at_1_fpr=0.00, queries=0.00
+[test] cifar10_ddpm_membership_5k / read_hidden_split: auc=100.00, asr=100.00, tpr_at_1_fpr=100.00, queries=0.00
+[test] wrote /home/user/scoring/scores_test.json

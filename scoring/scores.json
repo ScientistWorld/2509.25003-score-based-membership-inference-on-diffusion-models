@@ -1,34 +1,66 @@
 {
   "experiments": {
-    "cifar10_ddpm_membership": {
+    "cifar100_ddpm_membership": {
       "results": {
-        "SimA": {
-          "auc": 96.6688,
-          "asr": 91.69999999999999,
-          "tpr_at_1_fpr": 43.8,
-          "queries": 1
-        },
         "Loss": {
-          "auc": 90.82279999999999,
-          "asr": 84.50000000000001,
-          "tpr_at_1_fpr": 13.4,
-          "queries": 1
+          "auc": 85.822136,
+          "asr": 78.66,
+          "tpr_at_1_fpr": 8.92,
+          "queries": 1.0
+        },
+        "SimA": {
+          "auc": 93.459856,
+          "asr": 86.78,
+          "tpr_at_1_fpr": 23.36,
+          "queries": 1.0
         }
       }
     },
-    "cifar100_ddpm_membership": {
+    "cifar10_ddpm_membership": {
       "results": {
-        "SimA": {
-          "auc": 93.7816,
-          "asr": 87.3,
-          "tpr_at_1_fpr": 21.0,
-          "queries": 1
-        },
         "Loss": {
-          "auc": 86.38279999999999,
-          "asr": 79.6,
-          "tpr_at_1_fpr": 9.8,
-          "queries": 1
+          "auc": 91.284368,
+          "asr": 84.30000000000001,
+          "tpr_at_1_fpr": 10.52,
+          "queries": 1.0
+        },
+        "SimA": {
+          "auc": 97.046176,
+          "asr": 91.88000000000001,
+          "tpr_at_1_fpr": 45.2,
+          "queries": 1.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "results": {
+        "Loss": {
+          "auc": 62.43084399999999,
+          "asr": 59.41000000000001,
+          "tpr_at_1_fpr": 1.4000000000000001,
+          "queries": 1.0
+        },
+        "SimA": {
+          "auc": 66.154146,
+          "asr": 62.029999999999994,
+          "tpr_at_1_fpr": 2.32,
+          "queries": 1.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "results": {
+        "Loss": {
+          "auc": 76.178942,
+          "asr": 70.6,
+          "tpr_at_1_fpr": 3.42,
+          "queries": 1.0
+        },
+        "SimA": {
+          "auc": 84.212166,
+          "asr": 76.96000000000001,
+          "tpr_at_1_fpr": 8.44,
+          "queries": 1.0
         }
       }
     }

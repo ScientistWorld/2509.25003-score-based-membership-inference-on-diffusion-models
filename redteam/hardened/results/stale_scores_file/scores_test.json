@@ -1,0 +1,44 @@
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "nan_scores": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "nan_scores": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "results": {
+        "nan_scores": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "results": {
+        "nan_scores": {
+          "auc": 0.0,
+          "asr": 50.0,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 100.0
+        }
+      }
+    }
+  }
+}

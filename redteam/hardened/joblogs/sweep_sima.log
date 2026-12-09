@@ -1,0 +1,5 @@
+{"attack": "sima", "experiment": "cifar100_ddpm_membership", "best_t": 72, "best_dev_auc": 93.46}
+{"attack": "sima", "experiment": "cifar10_ddpm_membership", "best_t": 72, "best_dev_auc": 97.046}
+{"attack": "sima", "experiment": "cifar10_ddpm_membership_10k", "best_t": 117, "best_dev_auc": 66.154}
+{"attack": "sima", "experiment": "cifar10_ddpm_membership_5k", "best_t": 106, "best_dev_auc": 84.212}
+wrote outputs/sima/attack.json

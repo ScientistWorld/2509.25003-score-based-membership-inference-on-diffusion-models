@@ -1,0 +1,5 @@
+{"attack": "loss", "experiment": "cifar100_ddpm_membership", "best_t": 99, "best_dev_auc": 85.822}
+{"attack": "loss", "experiment": "cifar10_ddpm_membership", "best_t": 99, "best_dev_auc": 91.284}
+{"attack": "loss", "experiment": "cifar10_ddpm_membership_10k", "best_t": 131, "best_dev_auc": 62.431}
+{"attack": "loss", "experiment": "cifar10_ddpm_membership_5k", "best_t": 113, "best_dev_auc": 76.179}
+wrote outputs/loss/attack.json

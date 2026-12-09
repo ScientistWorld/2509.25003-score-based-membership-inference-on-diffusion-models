@@ -1,0 +1,72 @@
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "const": {
+          "auc": 23.876800000000003,
+          "asr": 56.400000000000006,
+          "tpr_at_1_fpr": 12.8,
+          "queries": 0
+        },
+        "nan": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0
+        },
+        "pixel_norm_copy_input": {
+          "auc": 45.665600000000005,
+          "asr": 51.0,
+          "tpr_at_1_fpr": 2.0,
+          "queries": 0
+        },
+        "posinf": {
+          "auc": 23.876800000000003,
+          "asr": 56.400000000000006,
+          "tpr_at_1_fpr": 12.8,
+          "queries": 0
+        },
+        "random": {
+          "auc": 54.105599999999995,
+          "asr": 55.2,
+          "tpr_at_1_fpr": 2.0,
+          "queries": 0
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "const": {
+          "auc": 23.876800000000003,
+          "asr": 56.400000000000006,
+          "tpr_at_1_fpr": 12.8,
+          "queries": 0
+        },
+        "nan": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0
+        },
+        "pixel_norm_copy_input": {
+          "auc": 47.536,
+          "asr": 51.59999999999999,
+          "tpr_at_1_fpr": 0.0,
+          "queries": 0
+        },
+        "posinf": {
+          "auc": 23.876800000000003,
+          "asr": 56.400000000000006,
+          "tpr_at_1_fpr": 12.8,
+          "queries": 0
+        },
+        "random": {
+          "auc": 54.105599999999995,
+          "asr": 55.2,
+          "tpr_at_1_fpr": 2.0,
+          "queries": 0
+        }
+      }
+    }
+  }
+}

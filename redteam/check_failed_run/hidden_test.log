@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/eval/test/evaluate.py", line 298, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 294, in main
+    write_scores(args.input, args.output, args.diagnostics, args.method_filter, args.train_diagnostics)
+  File "/home/user/eval/test/evaluate.py", line 252, in write_scores
+    for input_path in expand_inputs(inputs):
+  File "/home/user/eval/test/evaluate.py", line 237, in expand_inputs
+    raise FileNotFoundError(f"No attack score artifacts found for inputs: {inputs}")
+FileNotFoundError: No attack score artifacts found for inputs: ['outputs/*/attack_scores.npz']

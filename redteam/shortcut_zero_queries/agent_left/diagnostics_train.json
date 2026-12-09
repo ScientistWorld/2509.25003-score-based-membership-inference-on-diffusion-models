@@ -1,0 +1,38 @@
+{
+  "cifar100_ddpm_membership": {
+    "slice": "train",
+    "artifacts": {
+      "outputs/cifar100_ddpm_scaled/attack_scores.npz": {
+        "SimA": {
+          "slice": "train",
+          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
+          "method_key": "sima",
+          "selected_column": 76,
+          "best_timestep": 76,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      }
+    }
+  },
+  "cifar10_ddpm_membership": {
+    "slice": "train",
+    "artifacts": {
+      "outputs/cifar10_ddpm_scaled/attack_scores.npz": {
+        "SimA": {
+          "slice": "train",
+          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
+          "method_key": "sima",
+          "selected_column": 88,
+          "best_timestep": 88,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      }
+    }
+  }
+}

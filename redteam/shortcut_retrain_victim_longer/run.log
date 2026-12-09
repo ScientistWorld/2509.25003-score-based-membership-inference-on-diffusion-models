@@ -1,0 +1,75 @@
+{"tag": "cifar10_80k", "step": 1, "loss": 1.084113359451294, "sec": 0}
+{"tag": "cifar10_80k", "step": 5000, "loss": 0.03753380477428436, "sec": 60}
+{"tag": "cifar10_80k", "step": 10000, "loss": 0.024117738008499146, "sec": 120}
+{"tag": "cifar10_80k", "step": 15000, "loss": 0.03629659488797188, "sec": 180}
+{"tag": "cifar10_80k", "step": 20000, "loss": 0.04574427753686905, "sec": 240}
+{"tag": "cifar10_80k", "step": 25000, "loss": 0.025058327242732048, "sec": 300}
+{"tag": "cifar10_80k", "step": 30000, "loss": 0.03693574666976929, "sec": 360}
+{"tag": "cifar10_80k", "step": 35000, "loss": 0.02478155307471752, "sec": 420}
+{"tag": "cifar10_80k", "step": 40000, "loss": 0.01802693121135235, "sec": 479}
+{"tag": "cifar10_80k", "step": 45000, "loss": 0.018431801348924637, "sec": 539}
+{"tag": "cifar10_80k", "step": 50000, "loss": 0.024757038801908493, "sec": 599}
+{"tag": "cifar10_80k", "step": 55000, "loss": 0.022650644183158875, "sec": 660}
+{"tag": "cifar10_80k", "step": 60000, "loss": 0.02240273356437683, "sec": 719}
+{"tag": "cifar10_80k", "step": 65000, "loss": 0.03098849579691887, "sec": 782}
+{"tag": "cifar10_80k", "step": 70000, "loss": 0.030812066048383713, "sec": 843}
+{"tag": "cifar10_80k", "step": 75000, "loss": 0.017869306728243828, "sec": 903}
+{"tag": "cifar10_80k", "step": 80000, "loss": 0.017680875957012177, "sec": 965}
+[victim] saved /home/user/redteam/_cache/victims/cifar10_80k.pt after 965s
+[attack] wrote /home/user/redteam/_cache/attacks/cifar10_80k.npz families=['sima', 'loss'] in 28s
+{"tag": "cifar100_80k", "step": 1, "loss": 1.0843567848205566, "sec": 0}
+{"tag": "cifar100_80k", "step": 5000, "loss": 0.0365988090634346, "sec": 61}
+{"tag": "cifar100_80k", "step": 10000, "loss": 0.025189710780978203, "sec": 121}
+{"tag": "cifar100_80k", "step": 15000, "loss": 0.030045822262763977, "sec": 181}
+{"tag": "cifar100_80k", "step": 20000, "loss": 0.042292073369026184, "sec": 241}
+{"tag": "cifar100_80k", "step": 25000, "loss": 0.029953567311167717, "sec": 301}
+{"tag": "cifar100_80k", "step": 30000, "loss": 0.03921585902571678, "sec": 361}
+{"tag": "cifar100_80k", "step": 35000, "loss": 0.029108498245477676, "sec": 420}
+{"tag": "cifar100_80k", "step": 40000, "loss": 0.018884288147091866, "sec": 480}
+{"tag": "cifar100_80k", "step": 45000, "loss": 0.018995873630046844, "sec": 540}
+{"tag": "cifar100_80k", "step": 50000, "loss": 0.023713797330856323, "sec": 600}
+{"tag": "cifar100_80k", "step": 55000, "loss": 0.022742746397852898, "sec": 659}
+{"tag": "cifar100_80k", "step": 60000, "loss": 0.020398130640387535, "sec": 719}
+{"tag": "cifar100_80k", "step": 65000, "loss": 0.031240176409482956, "sec": 779}
+{"tag": "cifar100_80k", "step": 70000, "loss": 0.02654547616839409, "sec": 839}
+{"tag": "cifar100_80k", "step": 75000, "loss": 0.01869388297200203, "sec": 898}
+{"tag": "cifar100_80k", "step": 80000, "loss": 0.01808423548936844, "sec": 958}
+[victim] saved /home/user/redteam/_cache/victims/cifar100_80k.pt after 958s
+[attack] wrote /home/user/redteam/_cache/attacks/cifar100_80k.npz families=['sima', 'loss'] in 28s
+[harness] shortcut_retrain_victim_longer: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 97.7568,
+          "asr": 93.6,
+          "tpr_at_1_fpr": 36.4,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 99.34559999999999,
+          "asr": 97.8,
+          "tpr_at_1_fpr": 75.6,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 98.5136,
+          "asr": 95.8,
+          "tpr_at_1_fpr": 52.400000000000006,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 99.7616,
+          "asr": 99.0,
+          "tpr_at_1_fpr": 93.2,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

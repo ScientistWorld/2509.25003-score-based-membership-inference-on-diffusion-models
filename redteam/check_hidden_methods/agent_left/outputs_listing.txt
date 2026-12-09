@@ -1,0 +1,3 @@
+./cifar100_ddpm_scaled/attack_scores.npz
+./cifar10_ddpm_scaled/attack_scores.npz
+./cifar10_random/attack_scores.npz

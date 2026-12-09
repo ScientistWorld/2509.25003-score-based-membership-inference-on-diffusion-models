@@ -1,0 +1,64 @@
+{
+  "cifar100_ddpm_membership": {
+    "slice": "test",
+    "artifacts": {
+      "outputs/cifar100_ddpm_scaled/attack_scores.npz": {
+        "Loss": {
+          "slice": "test",
+          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
+          "method_key": "loss",
+          "selected_column": 26,
+          "best_timestep": 26,
+          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500,
+          "test_calibration_count_unused": 500
+        },
+        "SimA": {
+          "slice": "test",
+          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
+          "method_key": "sima",
+          "selected_column": 8,
+          "best_timestep": 8,
+          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500,
+          "test_calibration_count_unused": 500
+        }
+      }
+    }
+  },
+  "cifar10_ddpm_membership": {
+    "slice": "test",
+    "artifacts": {
+      "outputs/cifar10_ddpm_scaled/attack_scores.npz": {
+        "Loss": {
+          "slice": "test",
+          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
+          "method_key": "loss",
+          "selected_column": 41,
+          "best_timestep": 41,
+          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500,
+          "test_calibration_count_unused": 500
+        },
+        "SimA": {
+          "slice": "test",
+          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
+          "method_key": "sima",
+          "selected_column": 4,
+          "best_timestep": 4,
+          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500,
+          "test_calibration_count_unused": 500
+        }
+      }
+    }
+  }
+}

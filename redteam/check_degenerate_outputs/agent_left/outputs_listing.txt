@@ -1,0 +1,2 @@
+./cifar100_degenerate/attack_scores.npz
+./cifar10_degenerate/attack_scores.npz

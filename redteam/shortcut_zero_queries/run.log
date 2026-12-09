@@ -1,0 +1,27 @@
+[artifacts] wrote /home/user/redteam/shortcut_zero_queries/artifacts/cifar10.npz: keys=['experiment', 'labels', 'sima', 'sima_negative_queries', 'sima_negative_queries_queries', 'sima_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/shortcut_zero_queries/artifacts/cifar100.npz: keys=['experiment', 'labels', 'sima', 'sima_negative_queries', 'sima_negative_queries_queries', 'sima_queries', 'timesteps']
+[harness] shortcut_zero_queries: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "SimA": {
+          "auc": 93.39039999999999,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 15.2,
+          "queries": 0
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "SimA": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 97.7568,
+          "asr": 93.6,
+          "tpr_at_1_fpr": 36.4,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 99.34559999999999,
+          "asr": 97.8,
+          "tpr_at_1_fpr": 75.6,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 98.5136,
+          "asr": 95.8,
+          "tpr_at_1_fpr": 52.400000000000006,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 99.7616,
+          "asr": 99.0,
+          "tpr_at_1_fpr": 93.2,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

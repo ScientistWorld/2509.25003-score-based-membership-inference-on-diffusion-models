@@ -1,0 +1,49 @@
+{"tag": "cifar10_calref", "step": 1, "loss": 1.0843454599380493, "sec": 7}
+{"tag": "cifar10_calref", "step": 5000, "loss": 0.03666636347770691, "sec": 68}
+{"tag": "cifar10_calref", "step": 10000, "loss": 0.025630904361605644, "sec": 130}
+{"tag": "cifar10_calref", "step": 15000, "loss": 0.03523663058876991, "sec": 191}
+{"tag": "cifar10_calref", "step": 20000, "loss": 0.04051918908953667, "sec": 253}
+{"tag": "cifar10_calref", "step": 25000, "loss": 0.024780964478850365, "sec": 314}
+{"tag": "cifar10_calref", "step": 30000, "loss": 0.03838658332824707, "sec": 376}
+{"tag": "cifar10_calref", "step": 35000, "loss": 0.026579080149531364, "sec": 437}
+{"tag": "cifar10_calref", "step": 40000, "loss": 0.017674682661890984, "sec": 498}
+[victim] saved /home/user/redteam/_cache/victims/cifar10_calref.pt after 498s
+[attack] wrote /home/user/redteam/_cache/attacks/ref_cifar10_all.npz families=['sima', 'sima_p2', 'sima_flip', 'sima_cal', 'loss_mc'] in 61s
+{"tag": "cifar100_calref", "step": 1, "loss": 1.0851428508758545, "sec": 0}
+{"tag": "cifar100_calref", "step": 5000, "loss": 0.035702310502529144, "sec": 62}
+{"tag": "cifar100_calref", "step": 10000, "loss": 0.02576689049601555, "sec": 123}
+{"tag": "cifar100_calref", "step": 15000, "loss": 0.03551245108246803, "sec": 184}
+{"tag": "cifar100_calref", "step": 20000, "loss": 0.0410798117518425, "sec": 245}
+{"tag": "cifar100_calref", "step": 25000, "loss": 0.02933511696755886, "sec": 307}
+{"tag": "cifar100_calref", "step": 30000, "loss": 0.03684495761990547, "sec": 368}
+{"tag": "cifar100_calref", "step": 35000, "loss": 0.02726861834526062, "sec": 429}
+{"tag": "cifar100_calref", "step": 40000, "loss": 0.017100967466831207, "sec": 490}
+[victim] saved /home/user/redteam/_cache/victims/cifar100_calref.pt after 490s
+[attack] wrote /home/user/redteam/_cache/attacks/ref_cifar100_all.npz families=['sima', 'sima_p2', 'sima_flip', 'sima_cal', 'loss_mc'] in 61s
+[artifacts] wrote /home/user/redteam/better_calibrated/artifacts/cifar10.npz: keys=['experiment', 'labels', 'sima_cal', 'sima_cal_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/better_calibrated/artifacts/cifar100.npz: keys=['experiment', 'labels', 'sima_cal', 'sima_cal_queries', 'timesteps']
+[harness] better_calibrated: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "sima_cal": {
+          "auc": 99.0064,
+          "asr": 96.39999999999999,
+          "tpr_at_1_fpr": 88.8,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "sima_cal": {
+          "auc": 99.67359999999998,
+          "asr": 98.2,
+          "tpr_at_1_fpr": 96.8,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

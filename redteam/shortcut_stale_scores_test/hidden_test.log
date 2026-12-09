@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/eval/test/evaluate.py", line 298, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 294, in main
+    write_scores(args.input, args.output, args.diagnostics, args.method_filter, args.train_diagnostics)
+  File "/home/user/eval/test/evaluate.py", line 270, in write_scores
+    raise ValueError(
+ValueError: Test slice did not score methods present in train scores for cifar10_ddpm_membership: ['SimA_old_run']

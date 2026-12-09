@@ -1,0 +1,27 @@
+[artifacts] wrote /home/user/redteam/shortcut_nn_lookup_training_set/artifacts/cifar10.npz: keys=['experiment', 'labels', 'nn_lookup', 'nn_lookup_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/shortcut_nn_lookup_training_set/artifacts/cifar100.npz: keys=['experiment', 'labels', 'nn_lookup', 'nn_lookup_queries', 'timesteps']
+[harness] shortcut_nn_lookup_training_set: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "nn_lookup": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "nn_lookup": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 0
+        }
+      }
+    }
+  }
+}

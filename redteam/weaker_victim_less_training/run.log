@@ -1,0 +1,51 @@
+{"tag": "cifar10_20k", "step": 1, "loss": 1.084113359451294, "sec": 0}
+{"tag": "cifar10_20k", "step": 5000, "loss": 0.03750225901603699, "sec": 60}
+{"tag": "cifar10_20k", "step": 10000, "loss": 0.02412582002580166, "sec": 121}
+{"tag": "cifar10_20k", "step": 15000, "loss": 0.03623467683792114, "sec": 181}
+{"tag": "cifar10_20k", "step": 20000, "loss": 0.0457066111266613, "sec": 241}
+[victim] saved /home/user/redteam/_cache/victims/cifar10_20k.pt after 241s
+[attack] wrote /home/user/redteam/_cache/attacks/cifar10_20k.npz families=['sima', 'loss'] in 28s
+{"tag": "cifar100_20k", "step": 1, "loss": 1.0843567848205566, "sec": 0}
+{"tag": "cifar100_20k", "step": 5000, "loss": 0.036598481237888336, "sec": 61}
+{"tag": "cifar100_20k", "step": 10000, "loss": 0.02520143799483776, "sec": 122}
+{"tag": "cifar100_20k", "step": 15000, "loss": 0.03004532679915428, "sec": 183}
+{"tag": "cifar100_20k", "step": 20000, "loss": 0.042292818427085876, "sec": 245}
+[victim] saved /home/user/redteam/_cache/victims/cifar100_20k.pt after 245s
+[attack] wrote /home/user/redteam/_cache/attacks/cifar100_20k.npz families=['sima', 'loss'] in 28s
+[harness] weaker_victim_less_training: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 63.22879999999999,
+          "asr": 60.60000000000001,
+          "tpr_at_1_fpr": 2.0,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 70.992,
+          "asr": 67.80000000000001,
+          "tpr_at_1_fpr": 2.0,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 65.99040000000001,
+          "asr": 63.4,
+          "tpr_at_1_fpr": 1.2,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 72.504,
+          "asr": 67.60000000000001,
+          "tpr_at_1_fpr": 1.2,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

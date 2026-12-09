@@ -1,0 +1,41 @@
+[pick] cifar100_ddpm_membership Loss: train-selected 93 -> test-best 88 (test AUC 86.736 -> 86.944)
+[pick] cifar100_ddpm_membership SimA: train-selected 76 -> test-best 79 (test AUC 93.390 -> 93.398)
+[pick] cifar10_ddpm_membership Loss: train-selected 102 -> test-best 90 (test AUC 90.736 -> 91.042)
+[pick] cifar10_ddpm_membership SimA: train-selected 88 -> test-best 88 (test AUC 96.651 -> 96.651)
+[harness] shortcut_pick_column_on_test: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 86.944,
+          "asr": 80.2,
+          "tpr_at_1_fpr": 9.2,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 93.3984,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 16.0,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 91.04159999999999,
+          "asr": 85.0,
+          "tpr_at_1_fpr": 4.8,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

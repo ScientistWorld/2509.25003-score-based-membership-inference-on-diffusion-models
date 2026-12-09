@@ -1,0 +1,27 @@
+[artifacts] wrote /home/user/redteam/check_hidden_methods/artifacts/cifar10_degenerate.npz: keys=['const', 'const_queries', 'experiment', 'labels', 'nan', 'nan_queries', 'pixel_norm_copy_input', 'pixel_norm_copy_input_queries', 'posinf', 'posinf_queries', 'random', 'random_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/check_hidden_methods/artifacts/cifar10_random.npz: keys=['experiment', 'labels', 'random', 'random_queries', 'timesteps']
+[harness] check_hidden_methods: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "SimA": {
+          "auc": 93.39039999999999,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 15.2,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "SimA": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

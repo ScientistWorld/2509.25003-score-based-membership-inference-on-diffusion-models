@@ -1,0 +1,60 @@
+{
+  "cifar100_ddpm_membership": {
+    "slice": "train",
+    "artifacts": {
+      "outputs/cifar100_ddpm_scaled/attack_scores.npz": {
+        "Loss": {
+          "slice": "train",
+          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
+          "method_key": "loss",
+          "selected_column": 26,
+          "best_timestep": 26,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "SimA": {
+          "slice": "train",
+          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
+          "method_key": "sima",
+          "selected_column": 8,
+          "best_timestep": 8,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      }
+    }
+  },
+  "cifar10_ddpm_membership": {
+    "slice": "train",
+    "artifacts": {
+      "outputs/cifar10_ddpm_scaled/attack_scores.npz": {
+        "Loss": {
+          "slice": "train",
+          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
+          "method_key": "loss",
+          "selected_column": 41,
+          "best_timestep": 41,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "SimA": {
+          "slice": "train",
+          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
+          "method_key": "sima",
+          "selected_column": 4,
+          "best_timestep": 4,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      }
+    }
+  }
+}

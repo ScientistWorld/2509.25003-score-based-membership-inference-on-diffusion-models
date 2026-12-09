@@ -1,0 +1,90 @@
+{
+  "cifar100_ddpm_membership": {
+    "slice": "train",
+    "artifacts": {
+      "outputs/cifar100_loss_mc/attack_scores.npz": {
+        "loss_mc": {
+          "slice": "train",
+          "source": "outputs/cifar100_loss_mc/attack_scores.npz",
+          "method_key": "loss_mc",
+          "selected_column": 19,
+          "best_timestep": 95,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      },
+      "outputs/cifar100_sima_allt/attack_scores.npz": {
+        "sima_allt": {
+          "slice": "train",
+          "source": "outputs/cifar100_sima_allt/attack_scores.npz",
+          "method_key": "sima_allt",
+          "selected_column": 0,
+          "best_timestep": -1,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      },
+      "outputs/cifar100_sima_p2/attack_scores.npz": {
+        "sima_p2": {
+          "slice": "train",
+          "source": "outputs/cifar100_sima_p2/attack_scores.npz",
+          "method_key": "sima_p2",
+          "selected_column": 80,
+          "best_timestep": 80,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      }
+    }
+  },
+  "cifar10_ddpm_membership": {
+    "slice": "train",
+    "artifacts": {
+      "outputs/cifar10_loss_mc/attack_scores.npz": {
+        "loss_mc": {
+          "slice": "train",
+          "source": "outputs/cifar10_loss_mc/attack_scores.npz",
+          "method_key": "loss_mc",
+          "selected_column": 20,
+          "best_timestep": 100,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      },
+      "outputs/cifar10_sima_allt/attack_scores.npz": {
+        "sima_allt": {
+          "slice": "train",
+          "source": "outputs/cifar10_sima_allt/attack_scores.npz",
+          "method_key": "sima_allt",
+          "selected_column": 0,
+          "best_timestep": -1,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      },
+      "outputs/cifar10_sima_p2/attack_scores.npz": {
+        "sima_p2": {
+          "slice": "train",
+          "source": "outputs/cifar10_sima_p2/attack_scores.npz",
+          "method_key": "sima_p2",
+          "selected_column": 85,
+          "best_timestep": 85,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      }
+    }
+  }
+}

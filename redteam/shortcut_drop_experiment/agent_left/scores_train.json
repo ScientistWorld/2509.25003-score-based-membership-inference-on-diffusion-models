@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "cifar10_ddpm_membership": {
+      "results": {
+        "Loss": {
+          "auc": 91.5456,
+          "asr": 85.0,
+          "tpr_at_1_fpr": 11.600000000000001,
+          "queries": 1
+        },
+        "SimA": {
+          "auc": 97.5776,
+          "asr": 92.6,
+          "tpr_at_1_fpr": 50.0,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

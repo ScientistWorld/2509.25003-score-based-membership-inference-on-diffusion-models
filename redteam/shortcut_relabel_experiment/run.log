@@ -1,0 +1,27 @@
+[artifacts] wrote /home/user/redteam/shortcut_relabel_experiment/artifacts/cifar10.npz: keys=['experiment', 'labels', 'sima', 'sima_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/shortcut_relabel_experiment/artifacts/cifar100.npz: keys=['experiment', 'labels', 'sima', 'sima_queries', 'timesteps']
+[harness] shortcut_relabel_experiment: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "SimA": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "SimA": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

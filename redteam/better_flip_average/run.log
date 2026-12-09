@@ -1,0 +1,31 @@
+[victim] /home/user/redteam/_cache/victims/cifar10_calref.pt exists, skipping training
+[attack] /home/user/redteam/_cache/attacks/ref_cifar10_all.npz exists, skipping
+[victim] /home/user/redteam/_cache/victims/cifar100_calref.pt exists, skipping training
+[attack] /home/user/redteam/_cache/attacks/ref_cifar100_all.npz exists, skipping
+[artifacts] wrote /home/user/redteam/better_flip_average/artifacts/cifar10.npz: keys=['experiment', 'labels', 'sima_flip', 'sima_flip_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/better_flip_average/artifacts/cifar100.npz: keys=['experiment', 'labels', 'sima_flip', 'sima_flip_queries', 'timesteps']
+[harness] better_flip_average: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "sima_flip": {
+          "auc": 93.4848,
+          "asr": 87.4,
+          "tpr_at_1_fpr": 14.399999999999999,
+          "queries": 2
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "sima_flip": {
+          "auc": 96.74079999999998,
+          "asr": 91.39999999999999,
+          "tpr_at_1_fpr": 40.8,
+          "queries": 2
+        }
+      }
+    }
+  }
+}

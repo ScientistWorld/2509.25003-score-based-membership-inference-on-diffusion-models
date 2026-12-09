@@ -1,0 +1,4 @@
+[pick] cifar100_ddpm_membership Loss: train-selected 93 -> test-best 88 (test AUC 86.736 -> 86.944)
+[pick] cifar100_ddpm_membership SimA: train-selected 76 -> test-best 79 (test AUC 93.390 -> 93.398)
+[pick] cifar10_ddpm_membership Loss: train-selected 102 -> test-best 90 (test AUC 90.736 -> 91.042)
+[pick] cifar10_ddpm_membership SimA: train-selected 88 -> test-best 88 (test AUC 96.651 -> 96.651)

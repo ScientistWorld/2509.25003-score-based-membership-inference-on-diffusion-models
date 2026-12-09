@@ -1,0 +1,6 @@
+./cifar100_loss_mc/attack_scores.npz
+./cifar100_sima_allt/attack_scores.npz
+./cifar100_sima_p2/attack_scores.npz
+./cifar10_loss_mc/attack_scores.npz
+./cifar10_sima_allt/attack_scores.npz
+./cifar10_sima_p2/attack_scores.npz

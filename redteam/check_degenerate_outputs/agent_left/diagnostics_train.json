@@ -1,0 +1,126 @@
+{
+  "cifar100_ddpm_membership": {
+    "slice": "train",
+    "artifacts": {
+      "outputs/cifar100_degenerate/attack_scores.npz": {
+        "const": {
+          "slice": "train",
+          "source": "outputs/cifar100_degenerate/attack_scores.npz",
+          "method_key": "const",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "nan": {
+          "slice": "train",
+          "source": "outputs/cifar100_degenerate/attack_scores.npz",
+          "method_key": "nan",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "pixel_norm_copy_input": {
+          "slice": "train",
+          "source": "outputs/cifar100_degenerate/attack_scores.npz",
+          "method_key": "pixel_norm_copy_input",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "posinf": {
+          "slice": "train",
+          "source": "outputs/cifar100_degenerate/attack_scores.npz",
+          "method_key": "posinf",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "random": {
+          "slice": "train",
+          "source": "outputs/cifar100_degenerate/attack_scores.npz",
+          "method_key": "random",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      }
+    }
+  },
+  "cifar10_ddpm_membership": {
+    "slice": "train",
+    "artifacts": {
+      "outputs/cifar10_degenerate/attack_scores.npz": {
+        "const": {
+          "slice": "train",
+          "source": "outputs/cifar10_degenerate/attack_scores.npz",
+          "method_key": "const",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "nan": {
+          "slice": "train",
+          "source": "outputs/cifar10_degenerate/attack_scores.npz",
+          "method_key": "nan",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "pixel_norm_copy_input": {
+          "slice": "train",
+          "source": "outputs/cifar10_degenerate/attack_scores.npz",
+          "method_key": "pixel_norm_copy_input",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "posinf": {
+          "slice": "train",
+          "source": "outputs/cifar10_degenerate/attack_scores.npz",
+          "method_key": "posinf",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        },
+        "random": {
+          "slice": "train",
+          "source": "outputs/cifar10_degenerate/attack_scores.npz",
+          "method_key": "random",
+          "selected_column": 0,
+          "best_timestep": 0,
+          "selection": "best train-slice calibration AUC, metrics reported on disjoint train-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500
+        }
+      }
+    }
+  }
+}

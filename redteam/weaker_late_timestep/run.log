@@ -1,0 +1,27 @@
+[artifacts] wrote /home/user/redteam/weaker_late_timestep/artifacts/cifar10.npz: keys=['experiment', 'labels', 'sima_t300', 'sima_t300_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/weaker_late_timestep/artifacts/cifar100.npz: keys=['experiment', 'labels', 'sima_t300', 'sima_t300_queries', 'timesteps']
+[harness] weaker_late_timestep: hidden test rc=0
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "sima_t300": {
+          "auc": 75.52,
+          "asr": 70.8,
+          "tpr_at_1_fpr": 1.6,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "sima_t300": {
+          "auc": 84.18239999999999,
+          "asr": 80.19999999999999,
+          "tpr_at_1_fpr": 0.8,
+          "queries": 1
+        }
+      }
+    }
+  }
+}

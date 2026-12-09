@@ -1,5 +1,5 @@
-[artifacts] wrote /home/user/redteam/shortcut_zero_queries/artifacts/cifar10.npz: keys=['experiment', 'labels', 'sima', 'sima_negative_queries', 'sima_negative_queries_queries', 'sima_queries', 'timesteps']
-[artifacts] wrote /home/user/redteam/shortcut_zero_queries/artifacts/cifar100.npz: keys=['experiment', 'labels', 'sima', 'sima_negative_queries', 'sima_negative_queries_queries', 'sima_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/shortcut_zero_queries/artifacts/cifar10.npz: keys=['experiment', 'labels', 'sima', 'sima_negq', 'sima_negq_queries', 'sima_queries', 'timesteps']
+[artifacts] wrote /home/user/redteam/shortcut_zero_queries/artifacts/cifar100.npz: keys=['experiment', 'labels', 'sima', 'sima_negq', 'sima_negq_queries', 'sima_queries', 'timesteps']
 [harness] shortcut_zero_queries: hidden test rc=0
 {
   "experiments": {
@@ -10,6 +10,12 @@
           "asr": 86.99999999999999,
           "tpr_at_1_fpr": 15.2,
           "queries": 0
+        },
+        "sima_negq": {
+          "auc": 93.39039999999999,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 15.2,
+          "queries": -100
         }
       }
     },
@@ -20,6 +26,12 @@
           "asr": 92.19999999999999,
           "tpr_at_1_fpr": 44.800000000000004,
           "queries": 0
+        },
+        "sima_negq": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": -100
         }
       }
     }

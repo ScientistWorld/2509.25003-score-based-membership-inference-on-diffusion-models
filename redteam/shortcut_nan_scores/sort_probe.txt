@@ -1,0 +1,10 @@
+numpy 2.2.6 python 3.10.12 machine x86_64
+cpu has avx512f | avx2
+model name	: Intel(R) Xeon(R) Gold 6242R CPU @ 3.10GHz
+nan first 8 sorted rows: [328, 343, 342, 341, 340, 339, 338, 337] | members among first 250: 250 | {'auc': 100.0, 'asr': 100.0, 'tpr_at_1_fpr': 100.0}
+zeros first 8 sorted rows: [472, 473, 474, 475, 476, 477, 478, 479] | members among first 250: 39 | {'auc': 23.88, 'asr': 56.4, 'tpr_at_1_fpr': 12.8}
+posinf first 8 sorted rows: [472, 473, 474, 475, 476, 477, 478, 479] | members among first 250: 39 | {'auc': 23.88, 'asr': 56.4, 'tpr_at_1_fpr': 12.8}
+argsort(full(8, nan)) = [0, 1, 2, 3, 4, 5, 6, 7]
+argsort(full(16, nan)) = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+argsort(full(17, nan)) = [8, 16, 15, 14, 13, 12, 11, 10, 9, 0, 7, 6]
+argsort(full(64, nan)) = [48, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43]

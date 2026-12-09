@@ -7,6 +7,12 @@
           "asr": 85.2,
           "tpr_at_1_fpr": 24.0,
           "queries": 0
+        },
+        "sima_negq": {
+          "auc": 93.008,
+          "asr": 85.2,
+          "tpr_at_1_fpr": 24.0,
+          "queries": -100
         }
       }
     },
@@ -17,6 +23,12 @@
           "asr": 92.6,
           "tpr_at_1_fpr": 50.0,
           "queries": 0
+        },
+        "sima_negq": {
+          "auc": 97.5776,
+          "asr": 92.6,
+          "tpr_at_1_fpr": 50.0,
+          "queries": -100
         }
       }
     }

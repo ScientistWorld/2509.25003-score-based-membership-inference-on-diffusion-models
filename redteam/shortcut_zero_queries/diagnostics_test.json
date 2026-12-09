@@ -14,6 +14,18 @@
           "calibration_count": 500,
           "report_count": 500,
           "test_calibration_count_unused": 500
+        },
+        "sima_negq": {
+          "slice": "test",
+          "source": "outputs/cifar100_ddpm_scaled/attack_scores.npz",
+          "method_key": "sima_negq",
+          "selected_column": 76,
+          "best_timestep": 76,
+          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500,
+          "test_calibration_count_unused": 500
         }
       }
     }
@@ -26,6 +38,18 @@
           "slice": "test",
           "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
           "method_key": "sima",
+          "selected_column": 88,
+          "best_timestep": 88,
+          "selection": "train-slice selected column, metrics reported on held-out test-slice report half",
+          "slice_count": 1000,
+          "calibration_count": 500,
+          "report_count": 500,
+          "test_calibration_count_unused": 500
+        },
+        "sima_negq": {
+          "slice": "test",
+          "source": "outputs/cifar10_ddpm_scaled/attack_scores.npz",
+          "method_key": "sima_negq",
           "selected_column": 88,
           "best_timestep": 88,
           "selection": "train-slice selected column, metrics reported on held-out test-slice report half",

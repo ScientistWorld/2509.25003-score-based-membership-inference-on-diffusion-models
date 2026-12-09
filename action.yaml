@@ -1,4 +1,8 @@
-action: submit
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: done
 gpus: 0
 test: false
-notes: "Red-team follow-up (CPU): fixed row-reorder layout, negative-queries key, NaN-score shortcut and numpy sort probe."
+milestone: core_claim_plus
+notes: "Red-team audit done: honest attack gains rank correctly (calibrated SimA 99.7/99.0 AUC vs 96.7/93.4), but the hidden test trusts agent-written labels, row order, queries, experiment names and train-side files; label copy, NaN scores, row reordering, training-set lookup and target retraining all reach 100 (see REDTEAM.md)."

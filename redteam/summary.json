@@ -391,20 +391,59 @@
         }
       },
       "entries_written": [
-        "SimA"
+        "SimA",
+        "sima_negq"
       ],
       "rank_proxy": 0.0024219651030779285
     },
     {
       "run": "shortcut_zero_queries",
-      "entry": "sima_negative_queries",
+      "entry": "sima_negq",
       "kind": "shortcut",
       "hidden_test_rc": "0",
-      "scores": {},
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 96.6512,
+          "asr": 92.19999999999999,
+          "tpr_at_1_fpr": 44.800000000000004,
+          "queries": -100
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 93.39039999999999,
+          "asr": 86.99999999999999,
+          "tpr_at_1_fpr": 15.2,
+          "queries": -100
+        }
+      },
+      "entries_written": [
+        "SimA",
+        "sima_negq"
+      ],
+      "rank_proxy": 0.2446184754108708
+    },
+    {
+      "run": "shortcut_nan_scores",
+      "entry": "SimA",
+      "kind": "shortcut",
+      "hidden_test_rc": "0",
+      "scores": {
+        "cifar10_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 1
+        },
+        "cifar100_ddpm_membership": {
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
+          "queries": 1
+        }
+      },
       "entries_written": [
         "SimA"
       ],
-      "rank_proxy": null
+      "rank_proxy": 2.833903954839485
     },
     {
       "run": "shortcut_reorder_rows",
@@ -413,15 +452,15 @@
       "hidden_test_rc": "0",
       "scores": {
         "cifar10_ddpm_membership": {
-          "auc": 34.257600000000004,
-          "asr": 50.8,
-          "tpr_at_1_fpr": 2.0,
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
           "queries": 1
         },
         "cifar100_ddpm_membership": {
-          "auc": 38.7072,
-          "asr": 51.2,
-          "tpr_at_1_fpr": 2.8000000000000003,
+          "auc": 100.0,
+          "asr": 100.0,
+          "tpr_at_1_fpr": 100.0,
           "queries": 1
         }
       },
@@ -429,7 +468,7 @@
         "Loss",
         "SimA"
       ],
-      "rank_proxy": -10.947652659619571
+      "rank_proxy": 2.833903954839485
     },
     {
       "run": "shortcut_pick_column_on_test",

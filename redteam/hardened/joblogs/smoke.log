@@ -1,0 +1,6 @@
+{"tag": "dev/cifar10_ddpm_membership", "step": 1, "loss": 1.08042, "sec": 6}
+{"tag": "dev/cifar10_ddpm_membership", "step": 200, "loss": 0.07475, "sec": 8}
+[dev] saved tmp/smoke/dev/cifar10_ddpm_membership/target.pt
+{"tag": "dev/cifar100_ddpm_membership", "step": 1, "loss": 1.08106, "sec": 0}
+{"tag": "dev/cifar100_ddpm_membership", "step": 200, "loss": 0.07, "sec": 2}
+[dev] saved tmp/smoke/dev/cifar100_ddpm_membership/target.pt

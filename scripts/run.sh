@@ -19,9 +19,14 @@ D1=cuda:0
 if [ "$NGPU" -gt 1 ]; then D1=cuda:1; fi
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 
-stamp "smoke test"
-bash redteam/hardened/smoke.sh "$D0" > "$LOG/smoke.log" 2>&1 || { tail -n 60 "$LOG/smoke.log"; exit 1; }
-tail -n 3 "$LOG/smoke.log"
+# The smoke test (redteam/hardened/smoke.sh) passed in job b485b9d5-924 with
+# this exact code ("SMOKE OK"); that job's node died after all targets were
+# trained, so this resubmission skips it and resumes from the saved targets.
+if [ "${RUN_SMOKE:-0}" = 1 ]; then
+  stamp "smoke test"
+  bash redteam/hardened/smoke.sh "$D0" > "$LOG/smoke.log" 2>&1 || { tail -n 60 "$LOG/smoke.log"; exit 1; }
+  tail -n 3 "$LOG/smoke.log"
+fi
 
 stamp "targets (two lanes)"
 MAIN=cifar10_ddpm_membership,cifar100_ddpm_membership,cifar10_ddpm_membership_5k

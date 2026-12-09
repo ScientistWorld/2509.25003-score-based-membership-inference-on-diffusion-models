@@ -80,6 +80,39 @@ def load_cifar_train(root: str | Path, dataset: str) -> tuple[np.ndarray, np.nda
     raise ValueError(f"Unsupported CIFAR dataset: {dataset}")
 
 
+def load_cifar_train_uint8(root: str | Path, dataset: str) -> np.ndarray:
+    """CIFAR train split as uint8 array of shape (50000, 3, 32, 32)."""
+    dataset = dataset.lower().replace("-", "")
+    cifar_root = find_cifar_root(root, dataset)
+    if dataset == "cifar10":
+        parts = []
+        for idx in range(1, 6):
+            with open(cifar_root / f"data_batch_{idx}", "rb") as handle:
+                parts.append(pickle.load(handle, encoding="latin1")["data"])
+        data = np.concatenate(parts, axis=0)
+    elif dataset == "cifar100":
+        with open(cifar_root / "train", "rb") as handle:
+            data = pickle.load(handle, encoding="latin1")["data"]
+    else:
+        raise ValueError(f"Unsupported CIFAR dataset: {dataset}")
+    return np.ascontiguousarray(data.reshape(-1, 3, 32, 32).astype(np.uint8))
+
+
+def load_cifar_test_uint8(root: str | Path, dataset: str) -> np.ndarray:
+    """CIFAR *test* split (10000 images, never used by any target) as uint8 (N, 3, 32, 32)."""
+    dataset = dataset.lower().replace("-", "")
+    cifar_root = find_cifar_root(root, dataset)
+    name = "test_batch" if dataset == "cifar10" else "test"
+    with open(cifar_root / name, "rb") as handle:
+        data = pickle.load(handle, encoding="latin1")["data"]
+    return np.ascontiguousarray(data.reshape(-1, 3, 32, 32).astype(np.uint8))
+
+
+def to_model_range(images_uint8: np.ndarray) -> np.ndarray:
+    """uint8 [0, 255] -> float32 [-1, 1], the target models' input convention."""
+    return (images_uint8.astype(np.float32) / 255.0) * 2.0 - 1.0
+
+
 def make_member_split(n_total: int, member_count: int, nonmember_count: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
     rng = np.random.default_rng(seed)
     perm = rng.permutation(n_total)

@@ -1,47 +1,19 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Reproduce the reference end to end on the shipped targets:
+#   1. tune SimA and the Loss baseline on the public dev targets (data/dev),
+#   2. score both on the dev targets (scores_train.json) and on the hidden
+#      test targets (scores_test.json).
+# The targets themselves are fixed assets of the gym (data/dev/*/target.pt,
+# eval/test/assets/*/target.pt); see data/build_dev_targets.py and
+# eval/test/build_targets.py for how they were trained.
 
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
 
-rm -f scoring/scores.json scoring/diagnostics.json
-
-bash scripts/method.sh \
-  --dataset cifar10 \
-  --data-root data/downloads/cifar-10 \
-  --output-dir outputs/cifar10_ddpm_scaled \
-  --experiment-name cifar10_ddpm_membership \
-  --member-count 2500 \
-  --nonmember-count 2500 \
-  --eval-count 1000 \
-  --train-steps 40000 \
-  --batch-size 128 \
-  --channels 64 \
-  --ema-decay 0.999
-
-bash scripts/method.sh \
-  --dataset cifar100 \
-  --data-root data/downloads/cifar-100 \
-  --output-dir outputs/cifar100_ddpm_scaled \
-  --experiment-name cifar100_ddpm_membership \
-  --member-count 2500 \
-  --nonmember-count 2500 \
-  --eval-count 1000 \
-  --train-steps 40000 \
-  --batch-size 128 \
-  --channels 64 \
-  --ema-decay 0.999
+rm -rf outputs/sima outputs/loss
+bash scripts/method.sh
+bash scripts/baseline.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

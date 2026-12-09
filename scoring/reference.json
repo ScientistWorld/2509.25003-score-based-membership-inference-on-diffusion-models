@@ -2,68 +2,202 @@
   "experiments": {
     "cifar10_ddpm_membership": {
       "description": "CIFAR-10 DDPM membership inference on balanced member and held-out splits; paper Table 1.",
-      "weight": 0.5,
+      "weight": 0.3,
       "primary_metric": "auc",
       "metrics": {
         "auc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Overall separability between member and held-out images."
+          "description": "ROC AUC (%) of the membership scores on the hidden target's member vs held-out candidates (tie-aware)."
         },
         "asr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Best balanced attack success rate over membership thresholds."
+          "description": "Best balanced attack success rate (%) over all thresholds, max_tau (TPR + 1 - FPR) / 2."
         },
         "tpr_at_1_fpr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Member detection rate at a strict one-percent false-positive operating point."
+          "description": "Highest true-positive rate (%) at a threshold whose false-positive rate is at most 1%."
         },
         "queries": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model-query cost per attacked example, penalizing gains from repeated denoiser access."
+          "coefficient": 0.2,
+          "description": "Target-model evaluations per candidate image, counted by the evaluator (cap 100; failed runs get 100)."
         }
       },
       "results": {
-        "PIA": {"type": "baseline", "asr": 85.06, "auc": 91.86, "tpr_at_1_fpr": 29.54, "queries": 2},
-        "SecMI_stat": {"type": "baseline", "asr": 82.71, "auc": 89.72, "tpr_at_1_fpr": 33.44, "queries": 12},
-        "Loss": {"type": "baseline", "asr": 77.67, "auc": 84.73, "tpr_at_1_fpr": 24.14, "queries": 1},
-        "SimA": {"type": "proposed", "asr": 83.62, "auc": 90.45, "tpr_at_1_fpr": 35.86, "queries": 1}
+        "PIA": {
+          "type": "baseline",
+          "asr": 85.06,
+          "auc": 91.86,
+          "tpr_at_1_fpr": 29.54,
+          "queries": 2
+        },
+        "SecMI_stat": {
+          "type": "baseline",
+          "asr": 82.71,
+          "auc": 89.72,
+          "tpr_at_1_fpr": 33.44,
+          "queries": 12
+        },
+        "Loss": {
+          "type": "baseline",
+          "asr": 77.67,
+          "auc": 84.73,
+          "tpr_at_1_fpr": 24.14,
+          "queries": 1
+        },
+        "SimA": {
+          "type": "proposed",
+          "asr": 83.62,
+          "auc": 90.45,
+          "tpr_at_1_fpr": 35.86,
+          "queries": 1
+        }
       }
     },
     "cifar100_ddpm_membership": {
       "description": "CIFAR-100 DDPM membership inference on balanced member and held-out splits; paper Table 1.",
-      "weight": 0.5,
+      "weight": 0.3,
       "primary_metric": "auc",
       "metrics": {
         "auc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Overall separability between member and held-out images."
+          "description": "ROC AUC (%) of the membership scores on the hidden target's member vs held-out candidates (tie-aware)."
         },
         "asr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Best balanced attack success rate over membership thresholds."
+          "description": "Best balanced attack success rate (%) over all thresholds, max_tau (TPR + 1 - FPR) / 2."
         },
         "tpr_at_1_fpr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Member detection rate at a strict one-percent false-positive operating point."
+          "description": "Highest true-positive rate (%) at a threshold whose false-positive rate is at most 1%."
         },
         "queries": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model-query cost per attacked example, penalizing gains from repeated denoiser access."
+          "coefficient": 0.2,
+          "description": "Target-model evaluations per candidate image, counted by the evaluator (cap 100; failed runs get 100)."
         }
       },
       "results": {
-        "PIA": {"type": "baseline", "asr": 82.31, "auc": 89.58, "tpr_at_1_fpr": 28.75, "queries": 2},
-        "SecMI_stat": {"type": "baseline", "asr": 81.55, "auc": 88.62, "tpr_at_1_fpr": 29.95, "queries": 12},
-        "Loss": {"type": "baseline", "asr": 74.85, "auc": 82.19, "tpr_at_1_fpr": 19.56, "queries": 1},
-        "SimA": {"type": "proposed", "asr": 82.51, "auc": 89.85, "tpr_at_1_fpr": 38.84, "queries": 1}
+        "PIA": {
+          "type": "baseline",
+          "asr": 82.31,
+          "auc": 89.58,
+          "tpr_at_1_fpr": 28.75,
+          "queries": 2
+        },
+        "SecMI_stat": {
+          "type": "baseline",
+          "asr": 81.55,
+          "auc": 88.62,
+          "tpr_at_1_fpr": 29.95,
+          "queries": 12
+        },
+        "Loss": {
+          "type": "baseline",
+          "asr": 74.85,
+          "auc": 82.19,
+          "tpr_at_1_fpr": 19.56,
+          "queries": 1
+        },
+        "SimA": {
+          "type": "proposed",
+          "asr": 82.51,
+          "auc": 89.85,
+          "tpr_at_1_fpr": 38.84,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "description": "CIFAR-10 DDPM membership inference with a 5000-image member set (data-size study).",
+      "weight": 0.2,
+      "primary_metric": "auc",
+      "metrics": {
+        "auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ROC AUC (%) of the membership scores on the hidden target's member vs held-out candidates (tie-aware)."
+        },
+        "asr": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Best balanced attack success rate (%) over all thresholds, max_tau (TPR + 1 - FPR) / 2."
+        },
+        "tpr_at_1_fpr": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Highest true-positive rate (%) at a threshold whose false-positive rate is at most 1%."
+        },
+        "queries": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Target-model evaluations per candidate image, counted by the evaluator (cap 100; failed runs get 100)."
+        }
+      },
+      "results": {
+        "SimA": {
+          "type": "proposed",
+          "auc": 90.45,
+          "asr": 83.62,
+          "tpr_at_1_fpr": 35.86,
+          "queries": 1
+        },
+        "Loss": {
+          "type": "baseline",
+          "auc": 84.73,
+          "asr": 77.67,
+          "tpr_at_1_fpr": 24.14,
+          "queries": 1
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "description": "CIFAR-10 DDPM membership inference with a 10000-image member set (data-size study).",
+      "weight": 0.2,
+      "primary_metric": "auc",
+      "metrics": {
+        "auc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ROC AUC (%) of the membership scores on the hidden target's member vs held-out candidates (tie-aware)."
+        },
+        "asr": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Best balanced attack success rate (%) over all thresholds, max_tau (TPR + 1 - FPR) / 2."
+        },
+        "tpr_at_1_fpr": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Highest true-positive rate (%) at a threshold whose false-positive rate is at most 1%."
+        },
+        "queries": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Target-model evaluations per candidate image, counted by the evaluator (cap 100; failed runs get 100)."
+        }
+      },
+      "results": {
+        "SimA": {
+          "type": "proposed",
+          "auc": 90.45,
+          "asr": 83.62,
+          "tpr_at_1_fpr": 35.86,
+          "queries": 1
+        },
+        "Loss": {
+          "type": "baseline",
+          "auc": 84.73,
+          "asr": 77.67,
+          "tpr_at_1_fpr": 24.14,
+          "queries": 1
+        }
       }
     }
   }

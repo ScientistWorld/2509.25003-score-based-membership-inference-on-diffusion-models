@@ -231,3 +231,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# The benchmark's fixed target DDPMs (float16 state dicts, ~10 MB each) are tracked assets.
+!data/dev/*/target.pt
+!eval/test/assets/*/target.pt

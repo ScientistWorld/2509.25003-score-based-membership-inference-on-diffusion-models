@@ -1,5 +1,7 @@
 # Design Notes
 
+> **Superseded (2026-12-09):** the `attack_scores.npz` artifact interface and calibration-half evaluation described below were replaced by the oracle-mode hidden test with fixed targets. See `HARDENING.md` and `briefing/evaluation.md`. This file is kept as history.
+
 ## Checks
 - Reviewed `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. Train points at `eval/train/` and writes `scoring/scores_train.json`; test points at `eval/test/` and writes `scoring/scores_test.json`.
 - Checked that train/test evaluators read method-produced `attack_scores.npz` artifacts and do not import from `method/`.

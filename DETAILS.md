@@ -1,5 +1,7 @@
 # Overview
 
+> **Superseded (2026-12-09):** the `attack_scores.npz` artifact interface and calibration-half evaluation described below were replaced by the oracle-mode hidden test with fixed targets. See `HARDENING.md` and `briefing/evaluation.md`. This file is kept as history.
+
 - **Paper ID:** 2509.25003
 - **Title:** Score-Based Membership Inference on Diffusion Models
 - **Domain:** Generative Modeling / Privacy / Computer Vision

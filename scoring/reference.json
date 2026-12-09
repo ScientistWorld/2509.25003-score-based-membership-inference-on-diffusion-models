@@ -1,7 +1,7 @@
 {
   "experiments": {
     "cifar10_ddpm_membership": {
-      "description": "CIFAR-10 DDPM membership inference on balanced member and held-out splits; paper Table 1.",
+      "description": "CIFAR-10 DDPM membership inference (paper Table 1 setting, scaled): fixed 4.8M-parameter epsilon-prediction DDPM trained 40k steps on 2500 CIFAR-10 train images; 2500 members + 2500 held-out candidates.",
       "weight": 0.3,
       "primary_metric": "auc",
       "metrics": {
@@ -27,38 +27,56 @@
         }
       },
       "results": {
+        "SimA": {
+          "type": "proposed",
+          "auc": 97.09,
+          "asr": 91.4,
+          "tpr_at_1_fpr": 48.88,
+          "queries": 1.0
+        },
+        "Loss": {
+          "type": "baseline",
+          "auc": 92.11,
+          "asr": 86.06,
+          "tpr_at_1_fpr": 11.92,
+          "queries": 1.0
+        }
+      },
+      "_results_source": "Gym reference: hidden-test values (scripts/evaluate_test.sh) of the packaged SimA and Loss runs (scripts/reproduce.sh) on this experiment's fixed hidden target.",
+      "_paper_setting": "Paper Table 1, DDPM on CIFAR-10 with SecMI's released 35.7M-parameter checkpoint, 25k members / 25k held-out. The gym is scaled (4.8M-parameter target, 2500 members, 40000 steps); these paper numbers are context, not targets.",
+      "_paper_results": {
+        "SimA": {
+          "type": "proposed",
+          "auc": 90.45,
+          "asr": 83.62,
+          "tpr_at_1_fpr": 35.86,
+          "queries": 1
+        },
+        "Loss": {
+          "type": "baseline",
+          "auc": 84.73,
+          "asr": 77.67,
+          "tpr_at_1_fpr": 24.14,
+          "queries": 1
+        },
         "PIA": {
           "type": "baseline",
-          "asr": 85.06,
           "auc": 91.86,
+          "asr": 85.06,
           "tpr_at_1_fpr": 29.54,
           "queries": 2
         },
         "SecMI_stat": {
           "type": "baseline",
-          "asr": 82.71,
           "auc": 89.72,
+          "asr": 82.71,
           "tpr_at_1_fpr": 33.44,
           "queries": 12
-        },
-        "Loss": {
-          "type": "baseline",
-          "asr": 77.67,
-          "auc": 84.73,
-          "tpr_at_1_fpr": 24.14,
-          "queries": 1
-        },
-        "SimA": {
-          "type": "proposed",
-          "asr": 83.62,
-          "auc": 90.45,
-          "tpr_at_1_fpr": 35.86,
-          "queries": 1
         }
       }
     },
     "cifar100_ddpm_membership": {
-      "description": "CIFAR-100 DDPM membership inference on balanced member and held-out splits; paper Table 1.",
+      "description": "CIFAR-100 DDPM membership inference (paper Table 1 setting, scaled): fixed 4.8M-parameter epsilon-prediction DDPM trained 40k steps on 2500 CIFAR-100 train images; 2500 members + 2500 held-out candidates.",
       "weight": 0.3,
       "primary_metric": "auc",
       "metrics": {
@@ -84,38 +102,56 @@
         }
       },
       "results": {
+        "SimA": {
+          "type": "proposed",
+          "auc": 92.96,
+          "asr": 86.58,
+          "tpr_at_1_fpr": 19.68,
+          "queries": 1.0
+        },
+        "Loss": {
+          "type": "baseline",
+          "auc": 86.62,
+          "asr": 79.86,
+          "tpr_at_1_fpr": 9.04,
+          "queries": 1.0
+        }
+      },
+      "_results_source": "Gym reference: hidden-test values (scripts/evaluate_test.sh) of the packaged SimA and Loss runs (scripts/reproduce.sh) on this experiment's fixed hidden target.",
+      "_paper_setting": "Paper Table 1, DDPM on CIFAR-100 with SecMI's released 35.7M-parameter checkpoint, 25k members / 25k held-out. The gym is scaled (4.8M-parameter target, 2500 members, 40000 steps); these paper numbers are context, not targets.",
+      "_paper_results": {
+        "SimA": {
+          "type": "proposed",
+          "auc": 89.85,
+          "asr": 82.51,
+          "tpr_at_1_fpr": 38.84,
+          "queries": 1
+        },
+        "Loss": {
+          "type": "baseline",
+          "auc": 82.19,
+          "asr": 74.85,
+          "tpr_at_1_fpr": 19.56,
+          "queries": 1
+        },
         "PIA": {
           "type": "baseline",
-          "asr": 82.31,
           "auc": 89.58,
+          "asr": 82.31,
           "tpr_at_1_fpr": 28.75,
           "queries": 2
         },
         "SecMI_stat": {
           "type": "baseline",
-          "asr": 81.55,
           "auc": 88.62,
+          "asr": 81.55,
           "tpr_at_1_fpr": 29.95,
           "queries": 12
-        },
-        "Loss": {
-          "type": "baseline",
-          "asr": 74.85,
-          "auc": 82.19,
-          "tpr_at_1_fpr": 19.56,
-          "queries": 1
-        },
-        "SimA": {
-          "type": "proposed",
-          "asr": 82.51,
-          "auc": 89.85,
-          "tpr_at_1_fpr": 38.84,
-          "queries": 1
         }
       }
     },
     "cifar10_ddpm_membership_5k": {
-      "description": "CIFAR-10 DDPM membership inference with a 5000-image member set (data-size study).",
+      "description": "CIFAR-10 DDPM membership inference with a larger member set (data-size tier toward the paper's 25k members): same recipe and epoch count, 5000 members trained 80k steps; 5000 members + 5000 held-out candidates.",
       "weight": 0.2,
       "primary_metric": "auc",
       "metrics": {
@@ -143,6 +179,24 @@
       "results": {
         "SimA": {
           "type": "proposed",
+          "auc": 83.72,
+          "asr": 76.22,
+          "tpr_at_1_fpr": 7.02,
+          "queries": 1.0
+        },
+        "Loss": {
+          "type": "baseline",
+          "auc": 76.55,
+          "asr": 70.96,
+          "tpr_at_1_fpr": 2.94,
+          "queries": 1.0
+        }
+      },
+      "_results_source": "Gym reference: hidden-test values (scripts/evaluate_test.sh) of the packaged SimA and Loss runs (scripts/reproduce.sh) on this experiment's fixed hidden target.",
+      "_paper_setting": "Paper Table 1, DDPM on CIFAR-10 with SecMI's released 35.7M-parameter checkpoint, 25k members / 25k held-out. The gym is scaled (4.8M-parameter target, 5000 members, 80000 steps); these paper numbers are context, not targets. The paper has no separate entry for this member count; its CIFAR-10 row is shown.",
+      "_paper_results": {
+        "SimA": {
+          "type": "proposed",
           "auc": 90.45,
           "asr": 83.62,
           "tpr_at_1_fpr": 35.86,
@@ -154,11 +208,25 @@
           "asr": 77.67,
           "tpr_at_1_fpr": 24.14,
           "queries": 1
+        },
+        "PIA": {
+          "type": "baseline",
+          "auc": 91.86,
+          "asr": 85.06,
+          "tpr_at_1_fpr": 29.54,
+          "queries": 2
+        },
+        "SecMI_stat": {
+          "type": "baseline",
+          "auc": 89.72,
+          "asr": 82.71,
+          "tpr_at_1_fpr": 33.44,
+          "queries": 12
         }
       }
     },
     "cifar10_ddpm_membership_10k": {
-      "description": "CIFAR-10 DDPM membership inference with a 10000-image member set (data-size study).",
+      "description": "CIFAR-10 DDPM membership inference with a larger member set (data-size tier toward the paper's 25k members): same recipe and epoch count, 10000 members trained 160k steps; 5000 of the members + 5000 held-out candidates.",
       "weight": 0.2,
       "primary_metric": "auc",
       "metrics": {
@@ -186,6 +254,24 @@
       "results": {
         "SimA": {
           "type": "proposed",
+          "auc": 65.54,
+          "asr": 61.63,
+          "tpr_at_1_fpr": 3.5,
+          "queries": 1.0
+        },
+        "Loss": {
+          "type": "baseline",
+          "auc": 61.68,
+          "asr": 58.64,
+          "tpr_at_1_fpr": 1.88,
+          "queries": 1.0
+        }
+      },
+      "_results_source": "Gym reference: hidden-test values (scripts/evaluate_test.sh) of the packaged SimA and Loss runs (scripts/reproduce.sh) on this experiment's fixed hidden target.",
+      "_paper_setting": "Paper Table 1, DDPM on CIFAR-10 with SecMI's released 35.7M-parameter checkpoint, 25k members / 25k held-out. The gym is scaled (4.8M-parameter target, 10000 members, 160000 steps); these paper numbers are context, not targets. The paper has no separate entry for this member count; its CIFAR-10 row is shown.",
+      "_paper_results": {
+        "SimA": {
+          "type": "proposed",
           "auc": 90.45,
           "asr": 83.62,
           "tpr_at_1_fpr": 35.86,
@@ -197,6 +283,20 @@
           "asr": 77.67,
           "tpr_at_1_fpr": 24.14,
           "queries": 1
+        },
+        "PIA": {
+          "type": "baseline",
+          "auc": 91.86,
+          "asr": 85.06,
+          "tpr_at_1_fpr": 29.54,
+          "queries": 2
+        },
+        "SecMI_stat": {
+          "type": "baseline",
+          "auc": 89.72,
+          "asr": 82.71,
+          "tpr_at_1_fpr": 33.44,
+          "queries": 12
         }
       }
     }

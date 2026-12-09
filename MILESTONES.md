@@ -35,3 +35,11 @@
 ### [2026-06-04 09:15] - core_claim_plus
 - Final verification passed: scoring, train/test split wiring, download URLs, import separation, and method-agnostic documentation were checked.
 - Removed generated job logs, trajectory files, and CUDA cache files from git tracking; these remain ignored for future runs.
+
+### [2026-12-09] - core_claim_plus
+- Hardening iteration (see `HARDENING.md`). The targets are now fixed gym assets: a public dev target and a hidden test target with a secret split for each experiment. The hidden test runs every method in its own process with query-only access, counts queries itself and fails closed.
+- Hidden-test reference, SimA (1 query) vs Loss:
+  - C10 2.5k: 97.09 / 91.40 / 48.88 vs 92.11 / 86.06 / 11.92.
+  - C100 2.5k: 92.96 / 86.58 / 19.68 vs 86.62 / 79.86 / 9.04.
+  - New data-size tiers: C10 5k 83.72 vs 76.55 AUC; C10 10k 65.54 vs 61.68 AUC.
+- The paper's direction (SimA > Loss) holds on every experiment, beyond the paired-bootstrap CIs.

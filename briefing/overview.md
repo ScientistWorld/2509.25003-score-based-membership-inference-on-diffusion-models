@@ -14,3 +14,7 @@ The paper studies membership inference attacks against image diffusion models. I
 - On CIFAR-10 DDPM, SimA reports 90.45 AUC, 83.62 ASR, and 35.86 TPR@1%FPR with one query.
 - On ImageNet Guided Diffusion, SimA reports 89.77 AUC and 85.73 ASR.
 - On ImageNet LDM, SimA drops to 56.14 AUC, supporting the paper's claim that latent diffusion is harder to attack with score-based MIAs.
+
+## This benchmark (scaled)
+
+Fixed 4.8M-parameter CIFAR-10/100 DDPM targets trained on 2.5k, 5k and 10k members. The attacker gets query-only access to a hidden target with a secret member split, and query cost is counted by the evaluator. See `briefing/problem.md` and `briefing/evaluation.md`. The paper's numbers come from 25k-member, 35.7M-parameter checkpoints and are kept in `scoring/reference.json` under `_paper_results` for context.

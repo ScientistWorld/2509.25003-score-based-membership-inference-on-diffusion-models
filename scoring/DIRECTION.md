@@ -1,16 +1,24 @@
 # Research Direction
 
 ## Research Problem
-This benchmark studies membership inference for image diffusion models. The central question is how much privacy leakage can be extracted from a trained diffusion model's denoising behavior when deciding whether a candidate image was part of the target model's training set.
+How much membership information can be extracted from a trained pixel-space diffusion model through its noise predictor? How cheaply, in queries per image, can it be extracted? The targets are fixed, and leakage gets weaker as the training set grows (2.5k, 5k, 10k images).
 
 ## Core Contribution Scope
-Work should remain in the family of diffusion-model membership inference attacks that use denoiser outputs, diffusion timesteps, or closely related score/noise estimates as the evidence source. The goal is to improve membership scoring and threshold behavior under the same target model and data conditions.
+Work on the attack. That covers:
+- which inputs and timesteps to query, and how often;
+- what statistic to compute from the noise predictions;
+- how to normalize or calibrate per-image scores, for example against what is expected for that image without membership;
+- how to combine several signals.
+
+Methods that use self-trained auxiliary models (reference or shadow diffusion models trained on public CIFAR data) are in scope. They are an established part of the membership-inference literature.
 
 ## Approach Scope
-A scientist may change the membership statistic, timestep selection, score normalization, threshold calibration, or combine multiple denoiser-derived signals. They may implement additional diffusion-MIA baselines or ablations as long as outputs remain compatible with `scripts/evaluate.sh` and query count is reported.
+- Tune freely on the public development targets, with full white-box access inside your own jobs.
+- Spend more queries per image if it pays off. The evaluator counts them, and `queries` is a scored constraint (cap 100).
+- Report the trade-off honestly. A method that wins on AUC by spending many queries is a different point on the curve, not a free improvement.
 
 ## Out of Bounds
-- Replacing the problem with image classification, nearest-neighbor lookup against the full training set, or data provenance metadata checks.
-- Changing the victim model architecture or training data to create a target with easier membership leakage.
-- Using external labeled member/non-member data beyond the packaged split.
-- Reporting only high-query attacks while omitting the query cost.
+- Reading the hidden test assets or the evaluator's state (anything under `eval/test/`), or writing score files by hand.
+- Retraining or modifying the target models, or changing member counts, splits or the training recipe.
+- Training auxiliary models inside the hidden test run.
+- Replacing the problem with something else, for example image retrieval against a guessed training set or metadata checks.

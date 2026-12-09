@@ -17,3 +17,10 @@ The paper evaluates this statistic on epsilon-parameterized DDPMs, Guided Diffus
 - **Primary**: A single-query denoiser-output norm can perform competitive or state-of-the-art membership inference on pixel-space diffusion models.
 - **Constraint/efficiency**: The attack should achieve strong ASR/AUC/TPR while using fewer model queries than multi-query baselines.
 - **Secondary**: Latent diffusion models are much less vulnerable to this class of score-based attacks, likely because the latent autoencoder bottleneck suppresses pixel-level membership leakage.
+
+## Packaged implementation (this gym)
+
+- `method/attacks.py`: entry `sima` (l4 norm of the predicted noise at the clean candidate, one query, score = −norm) and entry `loss` (the paper's one-query Loss baseline at a noised input).
+- `method/sweep.py`: tunes the timestep over t = 0..300 on each experiment's public dev target, which is the analogue of the paper's early-t sweep. It writes `outputs/<run>/attack.json` and `dev_sweep.json`.
+- Tuned t (dev): C10 2.5k t=72, C100 2.5k t=72, C10 5k t=106, C10 10k t=117.
+- Hidden-test reference: 97.09 / 92.96 / 83.72 / 65.54 AUC with 1 query, against Loss 92.11 / 86.62 / 76.55 / 61.68.

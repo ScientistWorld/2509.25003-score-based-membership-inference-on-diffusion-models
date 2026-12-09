@@ -55,3 +55,14 @@
 - The evaluator now reports held-out test metrics after calibration-based timestep selection. This is stricter than the previous stored score computation and avoids oracle timestep selection on final labels.
 - The full 25k/25k CIFAR-10 and CIFAR-100 local-target attempt used Table 1 split sizes and `t=0:300`, but did not reproduce the claim because the compact local target did not leak membership signal at that scale. These results are retained as a negative scaling diagnostic, not a milestone claim.
 - The submitted scaled replacement experiments use the paper comparison keys so that `scores.json`, `TARGETS.md`, and `reference.json` remain aligned. The scale deviation is documented in run metadata and in this progress file rather than encoded in separate target names without paper reference entries.
+
+## Hardening iteration (2026-12-09)
+
+- Replaced the self-reported score-artifact evaluation with an oracle-mode hidden test:
+  - fixed targets in `data/dev/` (public) and `eval/test/assets/` (secret splits);
+  - `outputs/<run>/attack.json` entries are called with a query-counting remote denoiser;
+  - 100-query budget;
+  - worst values on any failure.
+- SimA and Loss are now tuned on the dev targets (`method/sweep.py`) and scored on the hidden targets.
+- Added the CIFAR-10 5k- and 10k-member data-size tiers for headroom.
+- Variant and shortcut evidence: `redteam/hardened/` (`summary.md`, `results/`). Full report: `HARDENING.md`.

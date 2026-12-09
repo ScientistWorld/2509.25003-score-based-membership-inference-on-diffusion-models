@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening resubmission: all dev/test targets and attacker reference models are already trained (previous node died afterwards), so build steps skip. Tune SimA/Loss on dev targets, run variants and shortcut probes through the oracle-mode hidden test, then score the reference alone."

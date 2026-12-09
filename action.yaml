@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening resubmission: all dev/test targets and attacker reference models are already trained (previous node died afterwards), so build steps skip. Tune SimA/Loss on dev targets, run variants and shortcut probes through the oracle-mode hidden test, then score the reference alone."
+notes: "Hardening complete (HARDENING.md). Fixed dev/hidden DDPM targets with secret test splits; oracle-mode hidden test (method runs in its own process with a query-counting remote denoiser, 100-query budget, labels built after return, worst values on any failure, every outputs/*/attack.json scored). Hidden-test reference SimA vs Loss AUC: C10 97.09 vs 92.11, C100 92.96 vs 86.62, C10-5k 83.72 vs 76.55, C10-10k 65.54 vs 61.68. Calibrated variant beats the reference everywhere beyond paired-bootstrap CIs; all REDTEAM shortcuts (A-J, hidden-method filter, tie/NaN) closed or no longer expressible; remaining loophole (reading eval/test/ from disk) left to the grader."

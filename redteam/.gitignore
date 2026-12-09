@@ -1,0 +1,7 @@
+# Large or temporary red-team files: cached victims/attacks, stashed gym outputs, per-run artifacts
+_cache/
+_stash/
+*/artifacts/
+*.npz
+*.pt
+*.tmp

@@ -1,0 +1,18 @@
+{
+ "name": "vprobe_devref",
+ "entry": "redteam.review.vprobe:devref",
+ "config": {
+  "cifar100_ddpm_membership": {
+   "t": 72
+  },
+  "cifar10_ddpm_membership": {
+   "t": 72
+  },
+  "cifar10_ddpm_membership_10k": {
+   "t": 117
+  },
+  "cifar10_ddpm_membership_5k": {
+   "t": 106
+  }
+ }
+}

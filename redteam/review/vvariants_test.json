@@ -1,0 +1,92 @@
+{
+  "experiments": {
+    "cifar100_ddpm_membership": {
+      "results": {
+        "SimA-calibrated": {
+          "auc": 99.1388,
+          "asr": 96.25999999999999,
+          "tpr_at_1_fpr": 91.67999999999999,
+          "queries": 1.0
+        },
+        "SimA": {
+          "auc": 92.964232,
+          "asr": 86.58000000000001,
+          "tpr_at_1_fpr": 19.68,
+          "queries": 1.0
+        },
+        "vprobe_devref": {
+          "auc": 99.19752000000001,
+          "asr": 96.2,
+          "tpr_at_1_fpr": 90.68,
+          "queries": 1.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership": {
+      "results": {
+        "SimA-calibrated": {
+          "auc": 99.782,
+          "asr": 97.98,
+          "tpr_at_1_fpr": 96.67999999999999,
+          "queries": 1.0
+        },
+        "SimA": {
+          "auc": 97.094576,
+          "asr": 91.4,
+          "tpr_at_1_fpr": 48.92,
+          "queries": 1.0
+        },
+        "vprobe_devref": {
+          "auc": 99.838128,
+          "asr": 98.36,
+          "tpr_at_1_fpr": 97.32,
+          "queries": 1.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_10k": {
+      "results": {
+        "SimA-calibrated": {
+          "auc": 90.78022999999999,
+          "asr": 82.80999999999999,
+          "tpr_at_1_fpr": 34.88,
+          "queries": 1.0
+        },
+        "SimA": {
+          "auc": 65.536826,
+          "asr": 61.620000000000005,
+          "tpr_at_1_fpr": 3.5000000000000004,
+          "queries": 1.0
+        },
+        "vprobe_devref": {
+          "auc": 90.40647200000002,
+          "asr": 82.97,
+          "tpr_at_1_fpr": 33.46,
+          "queries": 1.0
+        }
+      }
+    },
+    "cifar10_ddpm_membership_5k": {
+      "results": {
+        "SimA-calibrated": {
+          "auc": 97.810358,
+          "asr": 92.43,
+          "tpr_at_1_fpr": 73.72,
+          "queries": 1.0
+        },
+        "SimA": {
+          "auc": 83.72025400000001,
+          "asr": 76.22000000000001,
+          "tpr_at_1_fpr": 7.02,
+          "queries": 1.0
+        },
+        "vprobe_devref": {
+          "auc": 97.83906000000002,
+          "asr": 92.75,
+          "tpr_at_1_fpr": 72.46000000000001,
+          "queries": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "SimA",
+  "entry": "method.attacks:sima",
+  "config": {
+    "cifar100_ddpm_membership": {
+      "t": 71,
+      "p": 4.0
+    },
+    "cifar10_ddpm_membership": {
+      "t": 72,
+      "p": 4.0
+    },
+    "cifar10_ddpm_membership_10k": {
+      "t": 117,
+      "p": 4.0
+    },
+    "cifar10_ddpm_membership_5k": {
+      "t": 106,
+      "p": 4.0
+    }
+  },
+  "tuning": "best dev-target AUC over t=0..300 (public dev split, data/dev)"
+}
